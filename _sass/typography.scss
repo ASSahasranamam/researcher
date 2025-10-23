@@ -1,5 +1,10 @@
 @import "vars";
 
+@font-face {
+    font-family: "rightmansignature";
+    src: url("../_fonts/rightmanSignature/RightmanSignature-mLdMV.otf") format("opentype");
+}
+
 .content {
     a:hover {
         text-decoration: underline;

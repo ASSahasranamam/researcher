@@ -1,6 +1,8 @@
-title: Researcher
+title: Adithya Subramanian Sahasranamam
+
 url: "assahasranamam.github.io"
 baseurl: "/researcher"
+
 remote_theme: ankitsultana/researcher@gem
 markdown: kramdown
 #ins_logo: "./bits-logo.png"
@@ -11,6 +13,12 @@ footer: yes
 footer_url: "https://github.com/ankitsultana"
 footer_text: "Page design by Ankit Sultana"
 
+include:
+  - _fonts
+  - _posts
+  - _pages
+
+
 sass:
     style: compressed
     sass_dir: _sass
@@ -18,7 +26,7 @@ sass:
 nav:
  - name: "About"
    link: "/researcher/"
- - name: "Resume"
-   link: "resume.pdf"
+ - name: "Blog"
+   link: "_pages/blog.md"
  - name: "Contact"
    link: "contact"

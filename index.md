@@ -1,25 +1,39 @@
 ---
 layout: default
 ---
+> #### <span style="color: red"> Website Under construction </span >
+> <span style="color: red">Bear with me until I finish this! </span >
+</br>
 
 ## About Me
 
-<img class="profile-picture" src="sherlock.jpg">
+<img class="profile-picture" src="photo-011.jpg">
 
-Hi! I am a junior year student of B.E. Computer Science at Birla Institute of Technology and Science, Pilani.
+Hi! I'm Adithya Subramanian Sahasranamam. <\br>
 
-This is a jekyll based resume template. You can find the full source code on [GitHub](https://github.com/bk2dcradle/researcher)
+Call me,<em> Adi</em> 
 
-## Research Interest
+I'm a computational biologist with The Daniel Higginson Lab at Memorial Sloan Kettering Cancer Center, New York.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam finibus ipsum ac erat aliquam dapibus. Vestibulum vehicula placerat ex, a consectetur odio pharetra quis. Mauris id urna ante. Fusce pharetra diam ac nisi aliquet, vel egestas ex iaculis. Pellentesque laoreet cursus tellus sed pellentesque. Praesent a rhoncus elit. Nunc ipsum nisl, consequat sit amet pretium quis, gravida id ipsum.
+<!-- This is a jekyll based resume template. You can find the full source code on [GitHub](https://github.com/bk2dcradle/researcher) -->
+
+## Research Interests
+
+I'm intersted in the design of novel inhibitors targeting DNA Repair proteins in Cancer. 
 
 ## Publications
 
-1. F.Bar, J.Doe: Effects of having a placeholder of a name
-2. S.Holmes, J.Watson: Consequences of living with a sociopath in London
+1. Helmuth, Richard, et al. "Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727." Journal of the American Society of Nephrology 33.11S (2022): 521.
+2. Subramanian Sahasranamam, Adithya, "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843. 
 
-## Typography
+
+### Here's some stuff I find interesting
+
+#### Recommended Reads 
+
+* 
+
+<!-- ## Typography
 
 This is a [link](http://google.com). Something *italics* and something **bold**.
 
@@ -42,4 +56,4 @@ Here is a blockquote
 ## References
 
 * Foo Bar: Head of Department, Placeholder Names, Lorem
-* John Doe: Associate Professor, Department of Computer Science, Ipsum
+* John Doe: Associate Professor, Department of Computer Science, Ipsum -->
