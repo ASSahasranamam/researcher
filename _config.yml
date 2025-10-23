@@ -1,6 +1,6 @@
-title: Adithya Subramanian Sahasranamam
+title: A. Subramanian Sahasranamam
 
-url: "assahasranamam.github.io"
+url: "https://assahasranamam.github.io"
 baseurl: "/researcher"
 
 remote_theme: ankitsultana/researcher@gem
@@ -27,6 +27,6 @@ nav:
  - name: "About"
    link: "/researcher/"
  - name: "Blog"
-   link: "_pages/blog.md"
+   link: "/blog/"
  - name: "Contact"
    link: "contact"
