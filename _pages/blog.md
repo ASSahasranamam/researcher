@@ -1,6 +1,6 @@
 ---
 layout: default
-permalink: /blog/
+permalink: /blog
 ---
 
 > #### <span style="color: red"> Website Under construction </span >
