@@ -26,7 +26,7 @@ sass:
 nav:
  - name: "About"
    link: "/researcher/"
- - name: "Blog"
+ - name: "/Blog/"
    link: "blog"
  - name: "Contact"
-   link: "contact"
+   link: "/contact/"
