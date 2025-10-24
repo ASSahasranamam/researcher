@@ -5,6 +5,14 @@
     src: url("/_fonts/rightmanSignature/RightmanSignature-mLdMV.otf") format("opentype");
 }
 
+#author-name {
+		width: 100%;
+		float: none;
+        font-family: "rightmansignature", "Inconsolata" ;
+        color: $logo_accent;
+        
+	}
+
 .content {
     a:hover {
         text-decoration: underline;
