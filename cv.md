@@ -72,8 +72,7 @@ Memorial Sloan Kettering Cancer Center, 2022
 ## Skills
 
 **Programming & Development:**
-- Python (NumPy, Pandas, Biopython, SciPy)
-- R, MATLAB
+- Python, R, MATLAB
 - Java
 - HTML, CSS, JavaScript, TypeScript
 - CI/CD, Version Control (Git)
@@ -92,11 +91,11 @@ Memorial Sloan Kettering Cancer Center, 2022
 - Transfer Learning, Few-Shot Learning
 
 **Structural Biology & Drug Discovery:**
-- Protein Structure Prediction (AlphaFold, RoseTTAFold)
+- Protein Structure Prediction 
 - Protein-Protein & Protein-Ligand Docking
 - Molecular Dynamics, Free-Energy Perturbations & GBSA
 - High-Throughput Virtual Screening
-- *De Novo* Structure-Based Design/ROTAC/ADC/AOC Design
+- *De Novo* Structure-Based Drug/ADC/PROTAC/AOC Design
 - QSAR/QSPR Modeling
 - Binding Affinity Prediction
 - Pharmacophore Modeling
@@ -117,10 +116,10 @@ Memorial Sloan Kettering Cancer Center, 2022
 - Data Mining & Pattern Recognition
 
 **Wet-Lab Techniques:**
-- ELISA, Cell Culture, Immunoassays
+- ELISA, Cell/Tissue Culture, Immunoassays
 - Cell Adhesion & Migration Assays
 - Electrophysiology, Patch Clamp
-- PCR/qPCR, RT-PCR, ddPCR
+- PCR/qPCR, RPA
 - Western Blotting, IFC & IHC
 - Protein, DNA Purification
 
