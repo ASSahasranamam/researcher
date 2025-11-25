@@ -10,8 +10,8 @@ markdown: kramdown
 tracking_id: #
 
 footer: yes
-footer_url: "https://github.com/ankitsultana"
-footer_text: "Page design by Ankit Sultana"
+footer_url: "https://github.com/assahasranamam"
+footer_text: "Page designed by Ankit Sultana. Heavily modified by Adithya Subramanian Sahasranamam"
 
 include:
   - _fonts
