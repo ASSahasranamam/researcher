@@ -13,6 +13,8 @@ body {
     margin: 0;
     font-family: "Inconsolata";
     height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 a {
     text-decoration: none;
@@ -33,22 +35,30 @@ hr {
  */
 
 #author-name {
-    font-size: 30px;
+    font-size: 28px;
     color: #272727;
-    display: inline-block;
+    line-height: 1;
 }
 .navbar {
-    padding: 50px 0 50px 0;
+    padding: 15px 0 15px 0;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 .navbar-ul {
-    display: inline-block;
+    display: flex;
     margin: 0;
-    padding: 5px 0 5px 0;
+    padding: 0;
     margin-left: 20px;
+    font-size: 16px;
+    line-height: 1;
+    align-items: center;
 }
 .nav-list {
     list-style-type: none;
-    margin: 0 5px 0 10px;
+    margin: 0 8px 0 8px;
 }
 .alignable {
     display: inline-block;
@@ -68,8 +78,106 @@ hr {
     max-width: $max-width;
     margin: auto;
 }
+
+.content h2,
+.content h3,
+.content h4 {
+    color: #FF0000;
+}
+
+.content {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.cv-contact {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cv-contact h2 {
+    margin-bottom: 10px;
+}
+
+.download-btn {
+    display: none;
+    margin: 0 auto 20px auto;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #FF0000;
+    border: 2px solid #FF0000;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: "Inconsolata";
+    font-size: 14px;
+}
+
+.download-btn:hover {
+    background-color: #FF0000;
+    color: white;
+}
+
+.cv-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    page-break-inside: avoid;
+}
+
+.cv-sidebar {
+    flex: 0 0 400px;
+}
+
+.cv-sidebar h2 {
+    margin-top: 0;
+}
+
+.cv-sidebar p {
+    margin-bottom: 15px;
+}
+
+.cv-main {
+    flex: 1;
+}
+
+.cv-main h2:first-child,
+.cv-sidebar h2:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .cv-layout {
+        flex-direction: column;
+    }
+
+    .cv-sidebar {
+        flex: 1;
+        width: 100%;
+    }
+}
 .wrapper {
-    min-height: 100%;
+    flex: 1;
+}
+
+footer {
+    flex-shrink: 0;
+}
+
+#tsparticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1;
 }
 
 /* Institute Image */
@@ -102,16 +210,22 @@ hr {
 @media (max-width: 500px) {
 	.navbar {
 		text-align: center;
-		padding: 50px 0px 0px 0px;
+		padding: 20px 0px 10px 0px;
+		flex-direction: column;
+		align-items: center;
 	}
-	
+
+	#author-name {
+		margin-bottom: 15px;
+	}
+
 	#navlist {
 		padding: 10px 0 10px 0;
 		margin: 0;
-		display: block;
-		float: none;
+		display: flex;
 		text-align: center;
 		width: 100%;
+		justify-content: center;
 	}
 	#navlist li.alignable {
 		display: inline-block;
@@ -122,6 +236,129 @@ hr {
 	#navlist li.nav-list {
 		margin: 0;
 	}
+}
+
+/* Blog Styles */
+
+.blog-list {
+    margin-top: 30px;
+}
+
+.blog-post-preview {
+    margin-bottom: 30px;
+}
+
+.blog-post-preview .post-title {
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+.blog-post-preview .post-title a {
+    color: #FF0000;
+    text-decoration: none;
+}
+
+.blog-post-preview .post-title a:hover {
+    color: $logo_accent;
+    text-decoration: none;
+}
+
+.post-meta {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.post-excerpt {
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.read-more {
+    color: $accent;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+.post-separator {
+    margin: 40px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Individual Post Styles */
+
+.post {
+    margin-top: 30px;
+}
+
+.post-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.post-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #272727;
+}
+
+.post-content {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.post-tags {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.post-tags .tag {
+    display: inline-block;
+    background-color: #f0f0f0;
+    padding: 4px 12px;
+    margin-right: 8px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.post-nav {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.post-nav a {
+    color: $accent;
+    text-decoration: none;
+    max-width: 45%;
+}
+
+.post-nav a:hover {
+    text-decoration: underline;
+}
+
+.post-nav .prev {
+    text-align: left;
+}
+
+.post-nav .next {
+    text-align: right;
 }
 
 @import "typography";

@@ -2,16 +2,15 @@
 
 @font-face {
     font-family: "rightmansignature";
-    src: url("_fonts/rightmanSignature/RightmanSignature-mLdMV.otf") format("opentype");
+    src: url('../_fonts/rightmanSignature/RightmanSignature-mLdMV.otf') format("opentype");
 }
 
 #author-name {
-		width: 100%;
-		float: none;
-        font-family: "rightmansignature", "Inconsolata" ;
-        color: $logo_accent;
-        
-	}
+    font-family: "rightmansignature", "Inconsolata", serif;
+    color: $logo_accent;
+    font-size: 48px;
+    line-height: 1.2;
+}
 
 .content {
     a:hover {
@@ -50,20 +49,25 @@
         font-style: italic;
     }
     .profile-picture {
-        height: $image-size;
-        width: $image-size;
+        width: 100%;
+        max-width: 300px;
+        height: auto;
         position: relative;
-        margin: -10px 0 0 15px;
-        float: right;
-        border-radius: 50%;
+        margin: 0 0 20px 0;
+        float: none;
+        border-radius: 8px;
+        display: block;
         p & {
             padding: 0;
             margin: 0;
         }
-        @media (max-width: $small-width) {
-            img {
-                margin-top: -5px;
-            }
+        @media (min-width: $small-width) {
+            float: right;
+            margin: -10px 0 20px 20px;
+            max-width: 280px;
+        }
+        @media (min-width: $med-width) {
+            max-width: 320px;
         }
     }
     img {

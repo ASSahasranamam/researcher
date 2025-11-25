@@ -3,17 +3,28 @@ layout: default
 permalink: /blog
 ---
 
-> #### <span style="color: red"> Website Under construction </span >
-> <span style="color: red">Bear with me until I finish this! </span >
-</br>
-
-<ul>
+<div class="blog-list">
   {% for post in site.posts %}
-    <li>
-      <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-    </li>
+    <article class="blog-post-preview">
+      <h2 class="post-title">
+        <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+      </h2>
+      <p class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+        {% if post.author %} • {{ post.author }}{% endif %}
+      </p>
+      {% if post.excerpt %}
+      <div class="post-excerpt">
+        {{ post.excerpt | strip_html | truncatewords: 50 }}
+      </div>
+      {% endif %}
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read more →</a>
+    </article>
+    {% if forloop.last == false %}
+    <hr class="post-separator">
+    {% endif %}
   {% endfor %}
-</ul>
+</div>
 
 
 
