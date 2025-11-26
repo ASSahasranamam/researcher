@@ -15,6 +15,10 @@ Call me, <em>Adi</em>.
 
 I'm a computational biologist with The Daniel Higginson Lab at Memorial Sloan Kettering Cancer Center, New York.
 
+With a background in software architecture, I build end-to-end ML pipelines—from data engineering through model deployment. My toolkit spans deep learning, reinforcement learning, and generative architectures including diffusion models and graph neural networks for molecular applications.
+
+Outside the lab, I'm a coffee enthusiast chasing the perfect pour-over, and I find clarity on the water and in the mountains. When I need speed instead of stillness, NASCAR & F1 scratch that itch.
+
 <!-- This is a jekyll based resume template. You can find the full source code on [GitHub](https://github.com/bk2dcradle/researcher) -->
 
 ## Research Interests
