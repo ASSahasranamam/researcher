@@ -86,7 +86,7 @@ Memorial Sloan Kettering Cancer Center, 2022
 **AI/ML & Deep Learning:**
 - TensorFlow, PyTorch
 - Generative AI & LLM development
-- Neural Networks, CNNs, RNNs, GANs Transformers
+- Neural Networks, CNNs, RNNs, GANs,Diffusion Models & Transformers
 - Model Optimization & Hyperparameter Tuning
 - Transfer Learning, Few-Shot Learning
 
