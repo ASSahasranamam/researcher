@@ -28,7 +28,8 @@ My research focuses on elucidating DNA double-strand break repair mechanisms and
 ## Publications
 
 1. Helmuth, Richard, et al. "Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727." Journal of the American Society of Nephrology 33.11S (2022): 521.
-2. Subramanian Sahasranamam, Adithya. "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843. 
+2. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [Abstract 238: Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR Annual Meeting 2026. *Cancer Research* 86(7_Supplement):238 (2026). Near-complete LIG4 degradation at ~10 nM in cancer cells (U2OS, H1299) while sparing normal cells; suppresses NHEJ repair without activating HR; enhances radiosensitization.
+3. Subramanian Sahasranamam, Adithya. "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843. 
 
 
 ### Here's some stuff I find interesting

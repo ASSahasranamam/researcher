@@ -4,3 +4,6 @@ _site
 .DS_Store
 .jekyll-cache
 /Zety.png
+node_modules/
+cvBackup.md
+Adithya_Subramanian_Resume.pdf
