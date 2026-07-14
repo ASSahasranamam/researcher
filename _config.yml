@@ -7,7 +7,8 @@ remote_theme: ankitsultana/researcher@gem
 markdown: kramdown
 #ins_logo: "./bits-logo.png"
 
-tracking_id: #
+# Google Analytics 4 measurement ID (e.g. G-XXXXXXXXXX). Leave blank to disable tracking.
+tracking_id: G-FWDQDG4QJM
 
 footer: yes
 footer_url: "https://github.com/assahasranamam"

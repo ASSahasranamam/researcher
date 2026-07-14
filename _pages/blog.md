@@ -13,7 +13,11 @@ permalink: /blog
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
         {% if post.author %} • {{ post.author }}{% endif %}
       </p>
-      {% if post.excerpt %}
+      {% if post.summary %}
+      <div class="post-excerpt">
+        {{ post.summary }}
+      </div>
+      {% elsif post.excerpt %}
       <div class="post-excerpt">
         {{ post.excerpt | strip_html | truncatewords: 50 }}
       </div>

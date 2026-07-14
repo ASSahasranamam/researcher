@@ -2,83 +2,48 @@
 layout: default
 ---
 
-[//]: # (> #### <span style="color: red"> Website Under Construction </span>)
-[//]: # (> <span style="color: red">Bear with me until I finish this!</span>)
-
 ## About Me
 
 <img class="profile-picture" src="photo-011.jpg">
 
-Hi! I'm Adithya Subramanian Sahasranamam.
+Hi! I'm **Adithya Subramanian Sahasranamam**.
 
-Call me, <em>Adi</em>.
+Call me, *Adi*.
 
-I'm a computational biologist with The Daniel Higginson Lab at Memorial Sloan Kettering Cancer Center, New York.
+I'm a computational biologist in the Higginson Lab at **Memorial Sloan Kettering**, working where **radiation oncology meets drug design** — DNA repair as a target, not an afterthought. Most of my day is degraders and radiosensitizers (PROTACs, oligonucleotide conjugates) for nodes that resist small-molecule chemistry, plus the generative ML stack to propose and triage candidates before anything hits the bench.
 
-With a background in software architecture, I build end-to-end ML pipelines—from data engineering through model deployment. My toolkit spans deep learning, reinforcement learning, and generative architectures including diffusion models and graph neural networks for molecular applications.
+Before biology, I came up through **software architecture** — so I still build like an engineer: SLURM pipelines, diffusion and graph models for de novo design, FastAPI services, and code that survives handoff to someone else.
 
-Outside the lab, I'm a coffee enthusiast chasing the perfect pour-over, and I find clarity on the water and in the mountains. When I need speed instead of stillness, NASCAR & F1 scratch that itch.
+Outside the lab, I'm a coffee enthusiast chasing the perfect pour-over, and I find clarity on the water, in the mountains and over a board of chess. When I need speed instead of stillness, NASCAR & F1 scratch that itch.
 
-<!-- This is a jekyll based resume template. You can find the full source code on [GitHub](https://github.com/bk2dcradle/researcher) -->
+Collaborations and questions welcome on [LinkedIn](https://linkedin.com/in/adiss) and [GitHub](https://github.com/assahasranamam).
+
+## Bookmarks
+
+Not a field survey — things I reopen when designing degraders, building pipelines, or deciding what ML should own vs what a chemist still has to judge.
+
+- [PROTAC targeted protein degraders (Békés et al.)](https://doi.org/10.1038/s41573-021-00343-6) — the framing I use whenever someone asks "why degradation instead of inhibition?"
+- [Evo 2](https://www.science.org/doi/10.1126/science.ado9336) — genome-scale sequence modeling; reframes druggability when your warhead is a **32-bp oligo**, not a small molecule.
+- [RNA-targeted therapeutics (Crooke et al.)](https://doi.org/10.1038/nrd.2017.179) — delivery, chemistry, tissue targeting — the reference for our AOC work.
+- **Chess Skill in Man and Machine** (Levy & Newborn) — engines changed chess; same question in drug design: what gets automated, what stays human.
+- **Winning** (Jack Welch) — operator thinking: priorities, candor, getting hard things done in big institutions (labs included).
+- [The Cathedral and the Bazaar](http://www.catb.org/~esr/writings/cathedral-bazaar/) (Eric Raymond) — release early, iterate with users; how I treat internal pipelines that wet lab actually depends on.
 
 ## Research Interests
 
-My research focuses on elucidating DNA double-strand break repair mechanisms and developing AI-driven therapeutics for cancer. I employ deep learning and reinforcement learning approaches for computational design of novel inhibitors targeting critical DNA repair proteins including ATM, Ligase IV, DNA-PKc, Rad51, and Ku70/80. My work integrates structural biology, molecular docking, and bioinformatics to identify druggable sites and optimize therapeutic candidates—including small molecules, PROTACs, and antibody-drug conjugates—aimed at selectively disrupting Non-Homologous End Joining and Alternative End Joining pathways in cancer cells. I also develop and maintain bioinformatics pipelines for high-throughput sequencing data that employ unsupervised learning models to characterize DNA repair patterns, helping to elucidate the precise roles of repair proteins in cellular mechanisms. 
+- **AI for drug development** — generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.
+- **DNA repair pathways** — how cancer cells choose between **NHEJ**, **HR**, and **Alt-EJ** under replication stress and after ionizing radiation — and when they fail to compensate.
+- **Degraders & radiosensitization** — PROTACs, oligonucleotide warheads, and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM); design for pathway-specific suppression, not global repair collapse.
+- **Sequencing & bioinformatics** — Snakemake/Nextflow pipelines for Illumina and Nanopore; unsupervised models to map repair phenotypes back to protein function.
+
+## Latest on the blog
+
+**[Targeted degradation of DNA Ligase IV through a dsDNA-based PROTAC (AACR 2026) →](/blog/2026/04/01/aacr-2026-lig4-protac-poster.html)**  
+First-in-class **dsDNA PROTAC** (NHEJ-P): near-complete **LIG4 degradation at ~10 nM**, ~**50%** NHEJ suppression, cancer-selective radiosensitization — no Alt-EJ or HR compensation. Poster, data, and implications. [All posts →](/blog)
 
 ## Publications
 
-1. Helmuth, Richard, et al. "Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727." Journal of the American Society of Nephrology 33.11S (2022): 521.
-2. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [Abstract 238: Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR Annual Meeting 2026. *Cancer Research* 86(7_Supplement):238 (2026). Near-complete LIG4 degradation at ~10 nM in cancer cells (U2OS, H1299) while sparing normal cells; suppresses NHEJ repair without activating HR; enhances radiosensitization.
-3. Subramanian Sahasranamam, Adithya. "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843. 
+1. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [LIG4 dsDNA PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR 2026, *Cancer Research* 86(7_Supplement):238. [Write-up →](/blog/2026/04/01/aacr-2026-lig4-protac-poster.html)
+2. Helmuth, Richard, et al. "Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727." Journal of the American Society of Nephrology 33.11S (2022): 521.
+3. Subramanian Sahasranamam, Adithya. "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843.
 
-
-### Here's some stuff I find interesting
-
-#### Recommended Reads
-
-* [AlphaFold 3](https://www.nature.com/articles/s41586-024-07487-w) - Accurate structure prediction of biomolecular interactions with AlphaFold 3
-* [Evo 2](https://www.science.org/doi/10.1126/science.ado9336) - Sequence modeling and design from molecular to genome scale with Evo
-* [Reinvent 4](https://jcheminf.biomedcentral.com/articles/10.1186/s13321-024-00812-5) - REINVENT4: Modern AI-driven generative molecule design
-* [Boltzmann Generators (BoltzGen)](https://www.science.org/doi/10.1126/science.aaw1147) - Boltzmann generators: Sampling equilibrium states of many-body systems with deep learning
-* [Chai-1](https://www.chaidiscovery.com/blog/introducing-chai-1) - Multi-modal foundation model for molecular structure prediction
-
-#### Books on Software Development
-
-* **Clean Code** by Robert C. Martin - A handbook of agile software craftsmanship
-* **Design Patterns: Elements of Reusable Object-Oriented Software** by Gang of Four - Essential patterns for software design
-* **The Pragmatic Programmer** by David Thomas and Andrew Hunt - From journeyman to master
-* **Refactoring** by Martin Fowler - Improving the design of existing code
-* **Test Driven Development: By Example** by Kent Beck - A practical guide to TDD methodology
-
-#### Essays
-
-* [How to Do Great Work](http://www.paulgraham.com/greatwork.html) by Paul Graham - On finding and doing meaningful work
-* [Beating the Averages](http://www.paulgraham.com/avg.html) by Paul Graham - Why Lisp gives a competitive advantage
-* [The Cathedral and the Bazaar](http://www.catb.org/~esr/writings/cathedral-bazaar/) by Eric Raymond - On open source development methodologies
-* [What You'll Wish You'd Known](http://www.paulgraham.com/hs.html) by Paul Graham - Advice for ambitious young people
-* [Teach Yourself Programming in Ten Years](https://norvig.com/21-days.html) by Peter Norvig - Why learning programming takes time 
-
-<!-- ## Typography
-
-This is a [link](http://google.com). Something *italics* and something **bold**.
-
-Here is a table
-
-Year | Award | Category
------|-------|--------
-2014 | Emmy  | Won Outstanding Lead Actor in a miniseries or a movie
-2015 | BAFTA | Nominated for Best Leading Actor for Sherlock
-2014 | Satellite | Won Best Actor miniseries or television film
-
-Here is a horizontal rule
-
----
-
-Here is a blockquote
-
-> To a great mind, nothing is little
-
-## References
-
-* Foo Bar: Head of Department, Placeholder Names, Lorem
-* John Doe: Associate Professor, Department of Computer Science, Ipsum -->
