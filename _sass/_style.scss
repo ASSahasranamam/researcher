@@ -72,6 +72,41 @@ hr {
     float: right;
 }
 
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 4px 0;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border: 2px solid #FF0F00;
+    border-radius: 8px;
+    color: #FF0F00 !important;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none !important;
+    background: #fff;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-btn:hover {
+    background: #FF0F00;
+    border-color: #FF0F00;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
 /* Divs */
 
 .container {
