@@ -44,18 +44,24 @@
 
     <!-- Favicon: a small SVG monogram in the signature blue. -->
     <link rel="icon" href="{{ site.baseurl }}/favicon.svg" type="image/svg+xml">
+    <!-- Browser UI (mobile address bar) takes the paper colour. -->
+    <meta name="theme-color" content="#fbfcfc">
 
     {%- comment -%}
-      Fonts. Source Serif 4 is the new reading face (variable optical size
-      8–60, weights 400/600 + italic); Inconsolata is kept for labels.
-      preconnect shortens the first font request; display=swap avoids
-      invisible text while fonts load.
+      Fonts for the "Lab notebook" design:
+        Literata (reading face, variable opsz 7-72, weights 400-700 + italic)
+          https://fonts.google.com/specimen/Literata
+        Barlow Condensed (label face: headings, nav, dates; 500/600)
+          https://fonts.google.com/specimen/Barlow+Condensed
+      Source Serif 4 and Inconsolata from the previous design are no
+      longer requested. preconnect shortens the first font request and
+      display=swap avoids invisible text while fonts load.
       Source: web.dev, "Optimize WebFont loading and rendering"
       https://web.dev/articles/optimize-webfont-loading
     {%- endcomment -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
 
     {%- comment -%}
@@ -77,47 +83,56 @@
     <meta name="twitter:image" content="{{ share_image }}">
 </head>
 <body{% if page.wide %} class="page-wide"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Decorative particle field; hidden from assistive technology. -->
     <div id="tsparticles" aria-hidden="true"></div>
     <div class="wrapper">
-        <nav class="navbar container" aria-label="Main">
-            {% if site.ins_logo %}
-                <img id="ins-logo" src="{{ site.ins_logo }}" alt="" />
-            {% endif %}
-            <a id="author-name" class="alignable pull-left" href="{{ site.url }}{{ site.baseurl }}/">{{ site.title }}</a>
-            {%- comment -%}
-              Separators are drawn in CSS (.nav-list + .nav-list::before), and
-              aria-current marks the page you are on. A link is "current"
-              when it is the page itself, or for /blog when you are on a post.
-            {%- endcomment -%}
-            <ul id="navlist" class="alignable pull-right navbar-ul">
-                {% for x in site.nav %}
-                    {% assign current = false %}
-                    {%- comment -%} Liquid cannot apply filters inside `if`, so build the variants first. {%- endcomment -%}
-                    {% assign link_html = x.link | append: ".html" %}
-                    {% assign link_slash = x.link | append: "/" %}
-                    {% if page.url == x.link or page.url == link_html or page.url == link_slash %}
-                        {% assign current = true %}
-                    {% elsif x.link == "/" and page.url == "/index.html" %}
-                        {% assign current = true %}
-                    {% elsif x.link == "/blog" and page.layout == "post" %}
-                        {% assign current = true %}
-                    {% endif %}
-                    <li class="alignable pull-left nav-list"><a href="{{ x.link }}"{% if current %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
-                {% endfor %}
-            </ul>
-        </nav>
-        <div style="clear:both"></div>
-        <main class="container content">
+        {%- comment -%}
+          Masthead: the notebook page header. The handwritten name is the
+          owner's signature; the navigation sits on the same baseline,
+          above a double ink rule (drawn in _sass/_style.scss .masthead).
+        {%- endcomment -%}
+        <header class="page">
+            <nav class="masthead" aria-label="Main">
+                {% if site.ins_logo %}
+                    <img id="ins-logo" src="{{ site.ins_logo }}" alt="" />
+                {% endif %}
+                <a id="author-name" href="{{ site.url }}{{ site.baseurl }}/">{{ site.title }}</a>
+                {%- comment -%}
+                  aria-current marks the page you are on. A link is "current"
+                  when it is the page itself, or for /blog when you are on a post.
+                {%- endcomment -%}
+                <ul id="navlist" class="navbar-ul">
+                    {% for x in site.nav %}
+                        {% assign current = false %}
+                        {%- comment -%} Liquid cannot apply filters inside `if`, so build the variants first. {%- endcomment -%}
+                        {% assign link_html = x.link | append: ".html" %}
+                        {% assign link_slash = x.link | append: "/" %}
+                        {% if page.url == x.link or page.url == link_html or page.url == link_slash %}
+                            {% assign current = true %}
+                        {% elsif x.link == "/" and page.url == "/index.html" %}
+                            {% assign current = true %}
+                        {% elsif x.link == "/blog" and page.layout == "post" %}
+                            {% assign current = true %}
+                        {% endif %}
+                        <li class="nav-list"><a href="{{ x.link }}"{% if current %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </header>
+        {%- comment -%}
+          The entry: margin (graph paper, headings and dates) + red double
+          margin rule + white writing column. See _sass/_style.scss.
+        {%- endcomment -%}
+        <main id="main" class="page content">
             {{ content }}
         </main>
     </div>
     {% if site.footer == true %}
     <footer>
-        <hr />
-        <p>
-            <a href="{{ site.footer_url }}"><small>{{ site.footer_text }}</small></a>
-        </p>
+        <div class="page">
+            <a href="{{ site.footer_url }}">{{ site.footer_text }}</a>
+        </div>
     </footer>
     {% endif %}
 
@@ -154,21 +169,26 @@
                 pauseOnOutsideViewport: true,
                 detectRetina: true,
                 particles: {
-                    number: { value: 80, density: { enable: true, area: 800 } },
-                    color: { value: "#999999" },
+                    // Restyled for the notebook: fewer, smaller, slower
+                    // points in the signature blue, joined by faint lines,
+                    // so the field reads as data plotted on graph paper.
+                    // The writing column is opaque, so points only show in
+                    // the margin and gutters and never cross the text.
+                    number: { value: 46, density: { enable: true, area: 1000 } },
+                    color: { value: "#166a8e" },
                     shape: { type: "circle" },
-                    opacity: { value: 0.5 },
-                    size: { value: { min: 1, max: 3 } },
+                    opacity: { value: 0.45 },
+                    size: { value: { min: 1.5, max: 2.5 } },
                     links: {
                         enable: true,
-                        distance: 150,
-                        color: "#999999",
-                        opacity: 0.4,
+                        distance: 140,
+                        color: "#166a8e",
+                        opacity: 0.22,
                         width: 1
                     },
                     move: {
                         enable: true,
-                        speed: 2,
+                        speed: 0.6,
                         direction: "none",
                         random: false,
                         straight: false,
@@ -176,7 +196,9 @@
                     }
                 },
                 interactivity: {
-                    detectsOn: "canvas",
+                    // "window": the canvas ignores pointer events (it sits under the
+                    // page), so hover is read from the window instead.
+                    detectsOn: "window",
                     events: {
                         onHover: { enable: true, mode: "repulse" },
                         onClick: { enable: true, mode: "push" },
