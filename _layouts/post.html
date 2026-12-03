@@ -15,7 +15,8 @@ layout: default
         {{ content }}
     </div>
 
-    {% if page.tags %}
+    {% comment %} Jekyll gives every post an empty tags array, which is truthy, so test the size. {% endcomment %}
+    {% if page.tags and page.tags.size > 0 %}
     <div class="post-tags">
         <strong>Tags:</strong>
         {% for tag in page.tags %}

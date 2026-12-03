@@ -1,6 +1,8 @@
 ---
 layout: default
 permalink: /blog
+title: Blog
+description: "Research write-ups and posters from Adithya Sahasranamam: DNA repair, targeted protein degradation and ML for drug design."
 ---
 
 <div class="blog-list">

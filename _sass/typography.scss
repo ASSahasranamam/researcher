@@ -1,53 +1,157 @@
 @import "vars";
 
+/*
+ * Typography system (Impeccable "typeset" pass)
+ * ------------------------------------------------------------------
+ * Roles, per Impeccable reference/typeset.md "Set the system":
+ *   reading  - paragraphs, list items, headings     -> $font-reading (serif)
+ *   label    - nav, dates, metadata, buttons, [n]   -> $font-label (Inconsolata)
+ *   wordmark - the name in the navbar               -> $font-signature
+ * Hierarchy is carried by size + weight + colour + space together,
+ * not size alone. Headings get more space above than below so each one
+ * visibly belongs to the block that follows it (the detector's
+ * "heading-rhythm" finding on /cv: 20px above and below).
+ */
+
 @font-face {
     font-family: "rightmansignature";
     src: url('../_fonts/rightmanSignature/RightmanSignature-mLdMV.otf') format("opentype");
+    // swap: show the fallback immediately instead of invisible text
+    // while the OTF loads (FOIT). Source: MDN, font-display
+    // https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+    font-display: swap;
 }
 
-#author-name {
-    font-family: "rightmansignature", "Inconsolata", serif;
-    color: $logo_accent;
-    font-size: 48px;
-    line-height: 1.2;
+body {
+    font-family: $font-reading;
+    font-size: $step-0;
+    // 1.6 leading for an ~68ch serif column. Before this pass the home
+    // page and CV inherited `line-height: normal` (~1.15).
+    // Source: WCAG 2.2 SC 1.4.12 Text Spacing uses 1.5 as the floor
+    // https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+    line-height: 1.6;
+    color: $ink;
+    // Use the face's optical-size axis automatically (Source Serif 4 is
+    // variable on opsz 8-60), so headings get the display cut.
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
+
+/* ---------- Headings ---------------------------------------------- */
+
+h1, h2, h3, h4 {
+    font-family: $font-reading;
+    font-weight: 600;
+    line-height: 1.25;
+    // Balanced wrapping avoids one-word last lines in headings; browsers
+    // without support ignore it. Source: Impeccable typeset.md
+    // "Line breaks"; MDN text-wrap https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap
+    text-wrap: balance;
+    color: $ink;
+}
+
+h1 { font-size: $step-3; letter-spacing: -0.01em; }
+h2 { font-size: $step-2; margin: 2em 0 0.5em; }
+h3 { font-size: $step-1; margin: 1.6em 0 0.35em; }
+h4 { font-size: $step-0; margin: 1.4em 0 0.3em; }
+
+// Section headings keep the site's red as their signature, now the one
+// accessible accent token. h3/h4 drop to ink so that red stays rare
+// enough to mean "section" (and so it no longer competes with links).
+// Source: Impeccable reference/colorize.md ("Rarity gives an accent force")
+.content h2 {
+    color: $accent;
+}
+
+.content > :first-child,
+.content > div > :first-child {
+    margin-top: 0;
+}
+
+/* ---------- Running text ------------------------------------------ */
 
 .content {
-    a:hover {
-        text-decoration: underline;
+    // Cap the line length of prose, not of the whole card, so tables
+    // and the poster image can still use the full width.
+    p, li, blockquote, dd {
+        max-width: $measure;
+        // Pull a word down beside a lone last word in paragraphs.
+        // Source: Impeccable typeset.md "Line breaks"
+        text-wrap: pretty;
     }
+    // A paragraph that only wraps an image (the AACR poster) is not
+    // prose and keeps the full card width.
+    p:has(> img), p:has(> a > img) {
+        max-width: none;
+    }
+
+    // Links inside prose are underlined so they are not identified by
+    // colour alone. Source: WCAG 2.2 SC 1.4.1 Use of Color
+    // https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+    p a, li a, td a, blockquote a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+        text-decoration-color: rgba($accent, 0.45);
+    }
+    p a:hover, li a:hover, td a:hover, blockquote a:hover {
+        text-decoration-color: currentColor;
+        color: $accent-strong;
+    }
+
+    strong { font-weight: 600; }
+
+    /* Numbered lists: the bracketed [1] counters are the site's most
+     * fitting piece of scholarly apparatus, so they stay, now set in the
+     * label face so they read as reference markers. */
     ol {
         counter-reset: list;
+        padding: 0 0 0 2.4em;
     }
     ol > li {
-        list-style-position: none;
         position: relative;
         list-style: none;
-        margin-top: 5px;
-        margin-bottom: 5px;
-    }
-    ul > li {
-        margin: 5px 0 5px 0;
-    }
-    ul {
-        padding: 0 20px 0 20px;;
-    }
-    ol {
-        padding: 0 30px 0 30px;
+        margin: 0.45em 0;
     }
     ol > li:before {
-        content: "[" counter(list, decimal) "] ";
+        content: "[" counter(list, decimal) "]";
         counter-increment: list;
         position: absolute;
-        left: -30px;
+        left: -2.4em;
+        font-family: $font-label;
+        font-size: $step--1;
+        // Align the marker with the serif's baseline area.
+        top: 0.15em;
+        color: $ink-muted;
+        font-variant-numeric: tabular-nums;
     }
+    ul {
+        padding: 0 0 0 1.25em;
+    }
+    ul > li {
+        margin: 0.35em 0;
+    }
+    li::marker {
+        color: $ink-muted;
+    }
+
     blockquote {
-        //border: 1px solid black;
-        border-left: 5px solid #333333;
-        margin: 20px 0 20px 0;
-        padding: 2px 8px 2px 8px;
+        // Full border-left removed: Impeccable's craft floor bans a bar
+        // down one side of a box. An indented italic block with a muted
+        // colour signals quotation without it.
+        // Source: Impeccable reference/craft-floor.md "Surface habits"
+        margin: 1.5em 0;
+        padding: 0 0 0 1.5em;
         font-style: italic;
+        color: $ink-muted;
     }
+
+    code, kbd, pre, samp {
+        font-family: $font-label;
+        font-size: 0.95em;
+    }
+
     .profile-picture {
         width: 100%;
         max-width: 300px;
@@ -63,7 +167,7 @@
         }
         @media (min-width: $small-width) {
             float: right;
-            margin: -10px 0 20px 20px;
+            margin: 0.4em 0 20px 28px;
             max-width: 280px;
         }
         @media (min-width: $med-width) {
@@ -73,5 +177,37 @@
     img {
         text-align: center;
         width: 100%;
+        height: auto;
     }
+}
+
+/* ---------- Label role -------------------------------------------- */
+
+// Everything that is "frame" rather than "reading" uses Inconsolata,
+// keeping the original monospace identity where it does real work:
+// short, scannable, data-like strings.
+.post-meta,
+.post-tags,
+.post-nav,
+.read-more,
+.contact-btn,
+.download-btn,
+.navbar-ul,
+footer {
+    font-family: $font-label;
+}
+
+// Tabular figures for dates and table numbers so columns line up.
+.post-meta,
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Wordmark ---------------------------------------------- */
+
+#author-name {
+    font-family: $font-signature;
+    color: $logo_accent;
+    font-size: 48px;
+    line-height: 1.2;
 }

@@ -1,6 +1,15 @@
 @import "vars";
 
 /*
+ * Layout and components for adithya.science
+ * ------------------------------------------------------------------
+ * Revised in an Impeccable critique -> typeset -> colorize -> polish pass.
+ * Colours and fonts come from _sass/vars.scss; type roles live in
+ * _sass/typography.scss (imported at the end so it wins on conflicts).
+ * Hard-coded reds (#FF0000 / #FF0F00) were replaced by $accent.
+ */
+
+/*
  * Basic
  */
 
@@ -8,13 +17,16 @@ html {
     height: 100%;
     margin: 0;
     padding: 0;
+    // Respect the reader's chosen font size: all sizes below are rem.
+    -webkit-text-size-adjust: 100%;
 }
 body {
     margin: 0;
-    font-family: "Inconsolata";
-    height: 100%;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
+    // Explicit page ground (was transparent). Particles draw on top of it.
+    background: #fafafa;
 }
 a {
     text-decoration: none;
@@ -22,27 +34,41 @@ a {
 }
 a:hover {
     text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
+
+// Visible, on-brand keyboard focus for every interactive element.
+// Before this pass only the browser default ring existed.
+// Source: WCAG 2.2 SC 2.4.7 Focus Visible and SC 2.4.11 Focus Not Obscured
+// https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+// Browser surfaces carry the palette too (Impeccable craft floor:
+// "Text selection, the caret ... ship with browser defaults").
+::selection {
+    background: rgba($accent, 0.16);
+    color: $ink;
+}
+
 hr {
     border: 0;
     height: 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid $rule;
+    margin: 2em 0;
 }
 
 /*
  * Navbar
  */
 
-#author-name {
-    font-size: 28px;
-    color: #272727;
-    line-height: 1;
-}
 .navbar {
-    padding: 15px 0 15px 0;
+    padding: 14px 0;
     text-align: left;
-    background-color: rgba(255, 255, 255, 0.95);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -52,13 +78,39 @@ hr {
     margin: 0;
     padding: 0;
     margin-left: 20px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1;
     align-items: center;
 }
 .nav-list {
     list-style-type: none;
-    margin: 0 8px 0 8px;
+    margin: 0;
+}
+// Separators moved from literal "/" text nodes in the template to CSS,
+// so spacing is even at every width and screen readers do not announce
+// "slash" between links.
+.nav-list + .nav-list::before {
+    content: "/";
+    color: $ink-muted;
+    padding: 0 2px;
+}
+.nav-list a {
+    // Padding enlarges the tap target to ~44px tall on touch screens.
+    // Source: WCAG 2.2 SC 2.5.8 Target Size (Minimum) = 24px; Apple HIG
+    // recommends 44pt. https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    display: inline-block;
+    padding: 14px 8px;
+}
+// Current page: ink colour + underline, so the reader knows where they
+// are (Nielsen heuristic 1, visibility of system status).
+// Source: Nielsen Norman Group, "10 Usability Heuristics"
+// https://www.nngroup.com/articles/ten-usability-heuristics/
+.nav-list a[aria-current="page"] {
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
 }
 .alignable {
     display: inline-block;
@@ -72,38 +124,49 @@ hr {
     float: right;
 }
 
+/*
+ * Contact buttons (home page)
+ */
+
 .contact-links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 12px 0 4px 0;
+    margin: 1.25em 0 0.25em 0;
 }
 
 .contact-btn {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 24px;
-    border: 2px solid #FF0F00;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 2px solid $accent;
     border-radius: 8px;
-    color: #FF0F00 !important;
-    font-size: 19px;
+    color: $accent !important;
+    font-size: 1.125rem;
     font-weight: 700;
     text-decoration: none !important;
-    background: #fff;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    background: $surface;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.contact-btn:hover {
-    background: #FF0F00;
-    border-color: #FF0F00;
-    color: #fff !important;
+// Focus gets the same fill as hover so keyboard users see the same
+// affordance as mouse users.
+.contact-btn:hover,
+.contact-btn:focus-visible {
+    background: $accent;
+    border-color: $accent;
+    color: #fff !important;   // white on #CC0B00 = 5.8:1
     text-decoration: none !important;
+}
+.contact-btn:active {
+    background: $accent-strong;
+    border-color: $accent-strong;
 }
 
 .contact-icon {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
 }
 
@@ -114,16 +177,24 @@ hr {
     margin: auto;
 }
 
-.content h2,
-.content h3,
-.content h4 {
-    color: #FF0000;
+// Pages that opt in with `wide: true` front matter (the CV) get the
+// wider frame for their two-column grid.
+.page-wide .container {
+    max-width: $max-width-wide;
 }
 
 .content {
-    background-color: rgba(255, 255, 255, 0.9);
+    // Raised from 0.9 alpha: with the particle field behind a translucent
+    // card, text contrast varied with whatever drifted underneath.
+    // Source: Impeccable colorize.md ("Prefer explicit colors over chains
+    // of translucent overlays when alpha would make contrast
+    // context-dependent")
+    background-color: rgba(255, 255, 255, 0.97);
     border-radius: 10px;
-    padding: 30px;
+    padding: clamp(20px, 4vw, 40px);
+    // Soft, offset shadow lifts the card off the particle field.
+    // (Craft floor: shadows carry an offset and a soft blur.)
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
 .cv-contact {
@@ -134,36 +205,21 @@ hr {
 .cv-contact h2 {
     margin-bottom: 10px;
 }
-
-.download-btn {
-    display: none;
-    margin: 0 auto 20px auto;
-    padding: 10px 20px;
-    background-color: transparent;
-    color: #FF0000;
-    border: 2px solid #FF0000;
-    border-radius: 5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-family: "Inconsolata";
-    font-size: 14px;
-}
-
-.download-btn:hover {
-    background-color: #FF0000;
-    color: white;
+.content .cv-contact p {
+    // Centred contact line: let it use the full width.
+    max-width: none;
 }
 
 .cv-layout {
     display: flex;
-    gap: 30px;
+    gap: 40px;
     align-items: flex-start;
     page-break-inside: avoid;
 }
 
 .cv-sidebar {
-    flex: 0 0 400px;
+    flex: 0 0 340px;
+    font-size: 1rem;
 }
 
 .cv-sidebar h2 {
@@ -176,6 +232,7 @@ hr {
 
 .cv-main {
     flex: 1;
+    min-width: 0;
 }
 
 .cv-main h2:first-child,
@@ -199,6 +256,12 @@ hr {
 
 footer {
     flex-shrink: 0;
+    text-align: center;
+    padding: 0 16px 16px;
+    font-size: $step--1;
+}
+footer a {
+    color: $ink-muted;
 }
 
 #tsparticles {
@@ -229,13 +292,16 @@ footer {
 @media (max-width: 800px) {
     .container {
         max-width: $med-width;
-        transition: 0.3s ease all;
     }
 }
 
 @media (max-width: 650px) {
-    .container {
-        max-width: 83%;
+    .container,
+    .page-wide .container {
+        // 16px gutters each side instead of a 83% column, so phones keep
+        // more width for text.
+        max-width: none;
+        margin: 0 16px;
     }
     .navbar-ul {
         margin-top: 5px;
@@ -245,17 +311,17 @@ footer {
 @media (max-width: 500px) {
 	.navbar {
 		text-align: center;
-		padding: 20px 0px 10px 0px;
+		padding: 16px 0 4px 0;
 		flex-direction: column;
 		align-items: center;
 	}
 
 	#author-name {
-		margin-bottom: 15px;
+		margin-bottom: 4px;
 	}
 
 	#navlist {
-		padding: 10px 0 10px 0;
+		padding: 0;
 		margin: 0;
 		display: flex;
 		text-align: center;
@@ -268,15 +334,12 @@ footer {
 	#navlist li.pull-left {
 		float: none;
 	}
-	#navlist li.nav-list {
-		margin: 0;
-	}
 }
 
 /* Blog Styles */
 
 .blog-list {
-    margin-top: 30px;
+    margin-top: 0;
 }
 
 .blog-post-preview {
@@ -284,35 +347,39 @@ footer {
 }
 
 .blog-post-preview .post-title {
-    margin-bottom: 8px;
-    font-size: 24px;
+    margin: 0 0 6px;
+    font-size: $step-2;
 }
 
 .blog-post-preview .post-title a {
-    color: #FF0000;
+    color: $ink;
     text-decoration: none;
 }
 
+// One hover treatment for all links (was a switch to the signature blue).
 .blog-post-preview .post-title a:hover {
-    color: $logo_accent;
-    text-decoration: none;
+    color: $accent;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
 }
 
 .post-meta {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 15px;
+    color: $ink-muted;
+    font-size: $step--1;
+    margin: 0 0 15px;
 }
 
 .post-excerpt {
-    color: #444;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    max-width: $measure;
+    color: $ink;
+    margin-bottom: 12px;
 }
 
 .read-more {
     color: $accent;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: $step--1;
     text-decoration: none;
 }
 
@@ -322,60 +389,58 @@ footer {
 
 .post-separator {
     margin: 40px 0;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid $rule;
 }
 
 /* Individual Post Styles */
 
 .post {
-    margin-top: 30px;
+    margin-top: 0;
 }
 
 .post-header {
     margin-bottom: 30px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid $rule;
 }
 
 .post-title {
-    font-size: 32px;
-    margin-bottom: 10px;
-    color: #272727;
+    margin: 0 0 10px;
+    color: $ink;
 }
 
 .post-content {
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.post-content h1,
-.post-content h2,
-.post-content h3 {
-    margin-top: 30px;
-    margin-bottom: 15px;
+    // Same leading as the rest of the site (was 1.8 here, `normal`
+    // elsewhere); one value for one role.
+    line-height: 1.65;
 }
 
 .post-tags {
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid $rule;
+    font-size: $step--1;
 }
 
 .post-tags .tag {
     display: inline-block;
-    background-color: #f0f0f0;
+    background-color: $surface-sunken;
     padding: 4px 12px;
     margin-right: 8px;
     border-radius: 3px;
-    font-size: 14px;
 }
 
 .post-nav {
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid $rule;
     display: flex;
     justify-content: space-between;
+    font-size: $step--1;
+}
+// Hide the rule entirely when there is no neighbouring post.
+.post-nav:empty {
+    display: none;
 }
 
 .post-nav a {
@@ -394,6 +459,12 @@ footer {
 
 .post-nav .next {
     text-align: right;
+    margin-left: auto;
+}
+
+/* 404 page */
+.not-found {
+    text-align: left;
 }
 
 @import "typography";

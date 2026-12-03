@@ -1,27 +1,31 @@
+/* Tables (used heavily in the AACR write-up). Colours now come from
+ * the shared tokens in vars.scss instead of local greys. */
 table {
-    margin: 15px 0;
+    margin: 1.5em 0;
+    font-size: 0.95em;
+    line-height: 1.45;
     border-collapse: collapse;
     width: 100%;
     padding: 0;
 }
 table tr {
-    border-top: 1px solid #cccccc;
-    background-color: white;
+    border-top: 1px solid $rule;
+    background-color: $surface;
     margin: 0;
     padding: 0;
 }
 table tr:nth-child(2n) {
-    background-color: #f8f8f8;
+    background-color: $surface-sunken;
 }
 table tr th {
     font-weight: bold;
-    border: 1px solid #cccccc;
+    border: 1px solid $rule;
     text-align: left;
     margin: 0;
     padding: 6px 13px;
 }
 table tr td {
-    border: 1px solid #cccccc;
+    border: 1px solid $rule;
     text-align: left;
     margin: 0;
     padding: 6px 13px;

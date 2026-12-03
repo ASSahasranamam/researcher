@@ -1,19 +1,98 @@
 /*
- * Customization Variables
+ * Design tokens for adithya.science
+ * ------------------------------------------------------------------
+ * Every colour, font stack and measure used by _style.scss and
+ * typography.scss is defined here once, so the site has a single
+ * source of truth. Before this pass the accent red existed as two
+ * near-identical values (#FF0F00 here, #FF0000 hard-coded in three
+ * places), which is the kind of drift the Impeccable "polish" pass
+ * classifies as a "missing token".
+ *   Source: Impeccable skill, reference/polish.md sec. 1 "Establish the system"
+ *   https://github.com/pbakaus/impeccable
  */
 
+/* ---------- Colour roles ----------------------------------------- */
+
+// Signature blue, used only for the handwritten name in the navbar.
+// Unchanged: it is the one colour with warmth and restraint, and it
+// already passes WCAG AA (6.0:1 on white).
 $logo_accent: #166a8e;
-$accent: #FF0F00;
-$blog-accent: #40E0D0;
-$image-size: 256px;
+
+// Accent red. Same hue as the previous #FF0F00 (~3.5 deg), but darker so
+// that 16px link text clears WCAG 2.x AA's 4.5:1 minimum for normal text.
+//   #FF0F00 on #FFFFFF = 3.95:1  (fails AA, SC 1.4.3)
+//   #CC0B00 on #FFFFFF = 5.81:1  (passes AA)
+//   #CC0B00 on #F5F5F5 = 5.33:1  (still passes where particles tint the card)
+// Ratios computed with the WCAG relative-luminance formula.
+//   Source: WCAG 2.2, SC 1.4.3 Contrast (Minimum)
+//   https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+$accent: #CC0B00;
+// Hover/active shade: one step darker so the state change is visible
+// without changing hue (white on this = 7.5:1 for the filled buttons).
+$accent-strong: #A30900;
+
+// Text roles. Near-black rather than #000 softens glare on white while
+// keeping ~17:1 contrast; the muted grey (5.3:1) is for metadata only.
+$ink: #1a1a1a;
+$ink-muted: #5c5c5c;
+$rule: #e2e2e2;          // hairlines and separators
+$surface: #ffffff;       // the reading card
+$surface-sunken: #f5f5f5; // tags, table stripes
+
+/* ---------- Type roles ------------------------------------------- */
+
+// Reading face: Source Serif 4 (Frank Griesshammer, Adobe, SIL OFL).
+// A text serif with an optical-size axis, drawn for long-form reading,
+// which suits an academic CV and research write-ups.
+//   Font: https://fonts.google.com/specimen/Source+Serif+4
+// Why not keep monospace for prose: every glyph in a monospace face has
+// the same advance width, which slows word-shape recognition and roughly
+// doubles characters-per-line at a given width. Impeccable's Read-mode
+// rules reserve monospace for code, data and small labels.
+//   Source: Impeccable reference/mode-read.md ("a monospace face is for
+//   code, parameters, and small labels, never the running text")
+//   Source: Butterick, Practical Typography, "Monospaced fonts"
+//   https://practicaltypography.com/monospaced-fonts.html
+$font-reading: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+
+// Label face: Inconsolata, kept from the original site as its signature.
+// It now carries the frame (navigation, dates, metadata, buttons,
+// citation counters and code) instead of every paragraph.
+$font-label: "Inconsolata", "SFMono-Regular", Menlo, Consolas, monospace;
+
+// Handwritten wordmark (local OTF, unchanged).
+$font-signature: "rightmansignature", $font-reading;
+
+// Type scale: 1.25 ("major third") ratio from an 18px body.
+// 18px is above the 16px web-body floor Impeccable recommends and suits
+// a serif with a moderate x-height.
+//   Source: Impeccable reference/typeset.md "Apply" (16px floor)
+//   Source: Tim Brown, "More Meaningful Typography", A List Apart (2011)
+//   https://alistapart.com/article/more-meaningful-typography/
+$step--1: 0.9375rem;  // 15px  metadata, labels
+$step-0: 1.125rem;    // 18px  body
+$step-1: 1.40625rem;  // ~22.5px h3
+$step-2: 1.75rem;     // 28px  h2
+$step-3: 2.1875rem;   // 35px  h1 / post title
+
+// Reading measure. 45-75 characters per line is the long-standing
+// comfortable range; before this pass lines ran 120-135 characters.
+//   Source: Bringhurst, The Elements of Typographic Style, sec. 2.1.2
+//   Source: Impeccable reference/typeset.md ("Keep prose in the 45-75ch range")
+$measure: 68ch;
 
 /*
- * Build Variables, don't touch
+ * Layout widths
  */
 
-//$max-width: 700px;
-$max-width: 75%;
-
+// Default page column. min() keeps the old 75% behaviour on mid-size
+// screens but stops the card growing past 60rem on wide monitors, which
+// is what pushed prose to 130+ characters per line.
+// unquote(): Ruby Sass (GitHub Pages) would otherwise try to evaluate
+// min() itself and fail on the mixed % / rem units.
+$max-width: unquote("min(75%, 60rem)");
+// The CV needs a wider frame for its two-column sidebar layout.
+$max-width-wide: unquote("min(90%, 76rem)");
 
 $med-width: 600px;
 $small-width: 480px;
