@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  LANDING PAGE MOCKUP (preview only, not the live homepage)
+  ----------------------------------------------------------------------------
+  What this is
+    A standalone, brand-new landing page for adithya.science, built so Adi
+    can compare it with the current "Lab notebook" homepage (index.md).
+    It does NOT use _layouts/default.html and changes nothing on the live
+    site: if this branch were ever merged it would only appear at
+    /preview/landing/, and the robots meta below keeps it out of search.
+
+  Why plain HTML (no front matter)
+    A file without YAML front matter is copied by Jekyll unchanged, so this
+    page needs no build step to preview (any static server works) and cannot
+    break the Jekyll/Ruby Sass 3.7 build GitHub Pages uses.
+      Ref: Jekyll docs, "Static Files",
+      https://jekyllrb.com/docs/static-files/
+
+  Design sources (the skills this mockup was checked against)
+    * Taste skill, "editorial" mode: confident 1.333 type scale, body
+      18-20px at 1.6-1.8 leading, measure <= 75ch, max 2 typefaces,
+      2-3 weights.  (npm package taste-skill 1.0.0, skills/taste/editorial)
+    * Impeccable (pbakaus/impeccable): one accent hue, no cream+serif+red
+      "default AI" look, research leads and decoration serves it
+      (repo PRODUCT.md / DESIGN.md records, written with Impeccable).
+    * Emil Kowalski skills, "animate": transform/opacity only, strong
+      ease-out cubic-bezier(0.23,1,0.32,1), UI motion under 300ms,
+      30-80ms stagger, hover motion gated to fine pointers, reduced motion
+      ships with the animation.  (emilkowalski/skills, skills/animate)
+    * transitions.dev "Texts reveal" recipe for the hero headline:
+      500ms, 12px rise, 40ms stagger, 3px blur,
+      cubic-bezier(0.22,1,0.36,1).  (npm package transitions-dev 0.3.0,
+      free/texts-reveal.md)
+    Full notes on each are in landing.css and landing.js next to the code
+    they shaped.
+
+  Content sources (every fact below is already on the site)
+    * Role, lab, targets, methods: cv.md "Professional Summary" and
+      "Research Experience", which transcribe
+      Adithya_Subramanian_CV_SinghLab_v2.pdf (supplied 2026-12-17).
+    * AACR 2026 numbers (~10 nM LIG4 degradation, ~50% NHEJ suppression,
+      no Alt-EJ/HR compensation, RPE1 and HEK293T spared): the post
+      _posts/2026-04-01-aacr-2026-lig4-protac-poster.md (summary) and the
+      CV's LIG4 AOC/Oligo-PROTAC bullet; DOI 10.1158/1538-7445.AM2026-238.
+    * Publications, personal paragraph and bookmarks: index.md, unchanged
+      in substance (bookmark notes shortened to one line each).
+    * The phone number is never shown (site rule since PR 3).
+  ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adithya S. Sahasranamam · Landing page mockup</title>
+    <!-- Preview page: keep it out of search results.
+         Ref: Google Search Central, "Block search indexing with noindex"
+         https://developers.google.com/search/docs/crawling-indexing/block-indexing -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Adithya Subramanian Sahasranamam, computational biologist at Memorial Sloan Kettering: DNA repair as a drug target, degraders and radiosensitizers, and the generative ML that designs them.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <!-- The hero is dark, so the mobile browser bar matches it. -->
+    <meta name="theme-color" content="#0d1b24">
+
+    <!-- Same two families the live site already loads (Literata for
+         reading and display, Barlow Condensed for labels), so the mockup
+         adds no new font weight to the page.
+         Ref: web.dev, "Optimize WebFont loading and rendering"
+         https://web.dev/articles/optimize-webfont-loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+
+    <!-- Progressive enhancement: the reveal animations only hide content
+         when JavaScript is running, so with JS off every word is visible.
+         Ref: MDN, "Progressive enhancement"
+         https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement -->
+    <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Decorative particle network (tsParticles), fixed behind the page.
+         It shows through the two dark bands (hero and contact) only; the
+         paper sections in between are opaque. aria-hidden: decoration. -->
+    <div id="tsparticles" aria-hidden="true"></div>
+
+    <!-- ============================ HERO ============================== -->
+    <header class="hero" id="top">
+        <nav class="topbar wrap" aria-label="Main">
+            <!-- The handwritten signature wordmark, kept from the live site. -->
+            <a class="signature" href="/">Adithya S. Sahasranamam</a>
+            <ul class="topnav">
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#result">Result</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/cv">CV</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-grid wrap">
+            <div class="hero-copy t-stagger">
+                <!-- Source: cv.md, MSK entry (Higginson Lab, 2022-present). -->
+                <p class="eyebrow t-stagger-line">Computational biology &middot; Higginson Lab, Memorial Sloan Kettering</p>
+                <!-- Source: index.md "where radiation oncology meets drug
+                     design: DNA repair as a target, not an afterthought". -->
+                <h1 class="t-stagger-line">DNA repair as a target, <em>not an afterthought.</em></h1>
+                <!-- Source: index.md paragraph 3, condensed; methods and
+                     targets match cv.md Professional Summary. -->
+                <p class="lede t-stagger-line">I design selective inhibitors and degraders against the DNA damage response: physics-based simulation to rank what binds, geometric deep learning to propose what to make next, and the experiments that take those designs from the screen to the bench.</p>
+                <div class="hero-actions t-stagger-line">
+                    <a class="btn btn-primary" href="#result">See the AACR 2026 result</a>
+                    <a class="btn btn-ghost" href="/cv">Read the CV</a>
+                </div>
+            </div>
+
+            <!-- Portrait as a captioned figure, in keeping with a research
+                 page. Same responsive image set as index.md. -->
+            <figure class="hero-figure t-stagger-line">
+                <img src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 960px) 360px, 70vw" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
+                <figcaption><span>Fig. 1</span> Adi, computational biologist, ML engineer and project manager. New York.</figcaption>
+            </figure>
+        </div>
+
+        <!-- Target strip. Source: cv.md Professional Summary, "oncology DDR
+             kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV,
+             Rad51, Ku70/80)". -->
+        <div class="targets wrap" aria-label="Targets">
+            <span class="targets-label">Targets</span>
+            <ul>
+                <li>ATR</li><li>ATM</li><li>DNA-PKcs</li><li>LIG4</li><li>RAD51</li><li>Ku70/80</li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ========================= APPROACH ========================= -->
+        <section class="band" id="approach" aria-labelledby="approach-h">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="section-no">01</span>
+                    <h2 id="approach-h">Approach</h2>
+                    <!-- Source: index.md paragraph 4 (CS + biology training). -->
+                    <p class="section-intro">Trained in computer science and biology together, so I still build like an engineer: pipelines and models that survive handoff to someone else.</p>
+                </div>
+                <ol class="steps">
+                    <!-- Each step paraphrases a cv.md MSK bullet. -->
+                    <li class="step reveal">
+                        <span class="step-verb">Simulate</span>
+                        <h3>Rank what binds</h3>
+                        <p>Virtual screening and docking, then molecular dynamics, MM-GBSA/PBSA and alchemical free-energy calculations to rank binding and pick selective analogs before synthesis.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-verb">Generate</span>
+                        <h3>Propose what to make</h3>
+                        <p>Foundational models built from scratch: E(3)-equivariant networks, custom pocket-encoder transformers and an EGNN for peptides, with diffusion and reinforcement learning for de novo design.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step-verb">Test</span>
+                        <h3>Take it to the bench</h3>
+                        <p>Project manager for the lab's DDR programs: experimental design with the PI and postdocs, from SPR and MST to degradation Westerns, HR/NHEJ reporters and clonogenic survival.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ====================== FEATURED RESULT ===================== -->
+        <section class="band band-sunken" id="result" aria-labelledby="result-h">
+            <div class="wrap result-grid">
+                <div class="result-copy reveal">
+                    <div class="section-head">
+                        <span class="section-no">02</span>
+                        <h2 id="result-h">Featured result</h2>
+                    </div>
+                    <p class="kicker">AACR Annual Meeting 2026 &middot; Abstract 238</p>
+                    <!-- Title: cv.md Publications [1]. -->
+                    <h3 class="result-title">Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization</h3>
+                    <!-- Numbers: post summary + cv.md LIG4 bullet. -->
+                    <dl class="stats">
+                        <div class="stat">
+                            <dt>LIG4 degradation</dt>
+                            <dd><span class="stat-num">~10&nbsp;nM</span> near-complete, in U2OS and HeLa</dd>
+                        </div>
+                        <div class="stat">
+                            <dt>NHEJ suppression</dt>
+                            <dd><span class="stat-num">~50%</span> without activating HR</dd>
+                        </div>
+                        <div class="stat">
+                            <dt>Selectivity</dt>
+                            <dd><span class="stat-num">Spared</span> normal RPE1 and HEK293T cells</dd>
+                        </div>
+                    </dl>
+                    <p class="result-note">First-in-class dsDNA PROTAC: cancer-selective radiosensitization with no Alt-EJ or HR compensation.</p>
+                    <div class="result-actions">
+                        <a class="btn btn-ink" href="/blog/2026/04/01/aacr-2026-lig4-protac-poster.html">Read the write-up</a>
+                        <a class="text-link" href="https://doi.org/10.1158/1538-7445.AM2026-238">Abstract (Cancer Research) <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+                <!-- Poster thumbnail. NOTE for a real build: poster.png is
+                     5400 x 3150 px; ship a ~1600 px derivative instead. -->
+                <a class="poster reveal" href="/assets/aacr-2026-lig4-protac/poster.pdf">
+                    <img src="/assets/aacr-2026-lig4-protac/poster.png" width="5400" height="3150" loading="lazy" decoding="async" alt="AACR 2026 poster: targeted degradation of DNA ligase IV through a dsDNA-based PROTAC">
+                    <span class="poster-cap">Poster, PDF</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========================= PROGRAMS ========================= -->
+        <!-- Source: cv.md, MSK "Project Management & Experimental Design
+             Across Oncology DDR Programs" sub-bullets, one row each, in the
+             CV's order. Modality and the one-line note are condensed from
+             the bullet; no new claims. -->
+        <section class="band" id="programs" aria-labelledby="programs-h">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="section-no">03</span>
+                    <h2 id="programs-h">Programs</h2>
+                    <p class="section-intro">Five oncology DDR programs I run as project manager, each a different way to switch off one repair route.</p>
+                </div>
+                <ul class="programs">
+                    <li class="program reveal">
+                        <span class="program-target">DNA-PKcs</span>
+                        <span class="program-mod">PROTAC &amp; RIPTAC</span>
+                        <span class="program-note">Automated 3D linker design and attachment-point optimisation for kinase selectivity.</span>
+                    </li>
+                    <li class="program reveal">
+                        <span class="program-target">ATM / ATR</span>
+                        <span class="program-mod">Dual-targeting ADC &amp; ATM-SMDC</span>
+                        <span class="program-note">Payload and linker design across homologous DDR kinases; SMDC binding K<sub>d</sub>&nbsp;&lt;&nbsp;1&nbsp;nM by SPR.</span>
+                    </li>
+                    <li class="program reveal">
+                        <span class="program-target">RAD51</span>
+                        <span class="program-mod">Small-molecule inhibitor</span>
+                        <span class="program-note">REINVENT de novo generation ranked by docking, MD and free energy.</span>
+                    </li>
+                    <li class="program reveal">
+                        <span class="program-target">RAD51</span>
+                        <span class="program-mod">HyT peptide degrader</span>
+                        <span class="program-note">Non-standard and cyclic peptides from RFdiffusion, ProteinMPNN and a custom EGNN.</span>
+                    </li>
+                    <li class="program reveal">
+                        <span class="program-target">LIG4</span>
+                        <span class="program-mod">AOC / oligo-PROTAC</span>
+                        <span class="program-note">HER2-targeted dsDNA PROTAC; ~10 nM degradation, NHEJ down without HR up.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= PUBLICATIONS + WRITING =================== -->
+        <section class="band band-sunken" id="writing" aria-labelledby="pubs-h">
+            <div class="wrap two-col">
+                <div class="reveal">
+                    <div class="section-head">
+                        <span class="section-no">04</span>
+                        <h2 id="pubs-h">Publications</h2>
+                    </div>
+                    <!-- Source: index.md "Publications", same order. -->
+                    <ol class="pubs">
+                        <li>Pandey, M., <strong>Subramanian Sahasranamam, A.</strong>, Higginson, D. <a href="https://doi.org/10.1158/1538-7445.AM2026-238">LIG4 dsDNA PROTAC for precision radiosensitization</a>. AACR 2026, <em>Cancer Research</em> 86(7_Supplement):238.</li>
+                        <li>Helmuth, R., et al. Integrin activation as a novel therapeutic strategy for podocytopathies: FR-PO727. <em>Journal of the American Society of Nephrology</em> 33.11S (2022): 521.</li>
+                        <li><strong>Subramanian Sahasranamam, A.</strong> The role of IRAK-1 transcripts in sepsis (2021). Theses. 1843.</li>
+                    </ol>
+                </div>
+                <div class="reveal">
+                    <div class="section-head">
+                        <span class="section-no">05</span>
+                        <h2>Off the bench</h2>
+                    </div>
+                    <!-- Source: index.md personal paragraph (Adi's words). -->
+                    <p class="aside-text">A coffee enthusiast chasing the perfect pour-over. I find clarity on the water, in the mountains and over a board of chess; when I need speed instead of stillness, NASCAR and F1 scratch that itch.</p>
+                    <!-- Source: index.md "Bookmarks"; titles and links as on
+                         the live page, notes cut to the first clause. -->
+                    <h3 class="mini-head">Bookmarks</h3>
+                    <ul class="bookmarks">
+                        <li><a href="https://doi.org/10.1038/s41573-021-00371-6">PROTAC targeted protein degraders</a> <span>Bekes et al., Nat Rev Drug Discov 2022</span></li>
+                        <li><a href="https://doi.org/10.1126/science.ado9336">Sequence modeling and design with Evo</a> <span>Nguyen et al., Science 2024</span></li>
+                        <li><a href="https://doi.org/10.1038/s41573-021-00162-z">Antisense technology: an overview and prospectus</a> <span>Crooke et al., Nat Rev Drug Discov 2021</span></li>
+                        <li><a href="https://link.springer.com/book/10.1007/978-1-4612-5807-0">Chess Skill in Man and Machine</a> <span>Levy &amp; Newborn</span></li>
+                        <li><a href="https://www.penguinrandomhouse.com/books/159037/winning-by-jack-welch-and-suzy-welch/">Winning</a> <span>Jack Welch</span></li>
+                        <li><a href="http://www.catb.org/~esr/writings/cathedral-bazaar/">The Cathedral and the Bazaar</a> <span>Eric Raymond</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================= CONTACT ============================== -->
+    <!-- Dark band again, so the particle field closes the page the way it
+         opened it. Email: the address already public on /cv. -->
+    <footer class="contact" id="contact">
+        <div class="wrap contact-inner reveal">
+            <p class="eyebrow">Contact</p>
+            <p class="contact-line">Collaborations and questions welcome.</p>
+            <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:adi.sahasranamam@gmail.com">Email</a>
+                <a class="btn btn-ghost" href="https://linkedin.com/in/adiss" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn btn-ghost" href="https://github.com/assahasranamam" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="btn btn-ghost" href="/cv">CV</a>
+            </div>
+            <p class="fineprint">Mockup for review &middot; not the live homepage</p>
+        </div>
+    </footer>
+
+    <!-- tsParticles 2.12.0, the exact version the live site loads, deferred
+         so it never blocks rendering. landing.js only starts it when the
+         reader has not asked for reduced motion. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script defer src="landing.js"></script>
+</body>
+</html>
