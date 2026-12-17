@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adithya S. Sahasranamam · Computational biology, Memorial Sloan Kettering</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Adithya Subramanian Sahasranamam, computational biologist at Memorial Sloan Kettering: DNA repair as a drug target, degraders and radiosensitizers, and the generative ML that designs them.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#fbfcfc">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Adithya Subramanian Sahasranamam",
+      "jobTitle": "Research Technician, Computational Biology",
+      "affiliation": { "@type": "Organization", "name": "Memorial Sloan Kettering Cancer Center" },
+      "alumniOf": ["New Jersey Institute of Technology", "Valparaiso University"],
+      "url": "https://adithya.science",
+      "sameAs": ["https://linkedin.com/in/adiss", "https://github.com/ASSahasranamam"]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div id="tsparticles" aria-hidden="true"></div>
+
+    <header class="page sheet masthead">
+        <a class="signature" href="/">Adithya S. Sahasranamam</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/cv">CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="sheet">
+        <section class="identity" aria-labelledby="name">
+            <img class="portrait" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 700px) 200px, 140px" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
+            <div class="identity-text">
+                <h1 id="name">Adithya Subramanian Sahasranamam</h1>
+                <p class="position">Research Technician, Computational Biology <span class="position-note">(Lead Computational Scientist)</span></p>
+                <p class="affiliation">Higginson Lab<br>Memorial Sloan Kettering Cancer Center<br>New York, NY</p>
+                <ul class="contact-list" aria-label="Contact and profiles">
+                    <li><a href="mailto:adi.sahasranamam@gmail.com">Email</a></li>
+                    <li><a href="/cv">CV</a></li>
+                    <li><a href="https://linkedin.com/in/adiss" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/ASSahasranamam" rel="noopener noreferrer">GitHub</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="block" id="about" aria-labelledby="about-h">
+            <h2 id="about-h">About</h2>
+            <div class="prose">
+                <p>I'm a computational biologist in the Higginson Lab at <strong>Memorial Sloan Kettering</strong>, working where <strong>radiation oncology meets drug design</strong>: DNA repair as a target, not an afterthought. Most of my day is degraders and radiosensitizers (PROTACs, oligonucleotide conjugates) for nodes that resist small-molecule chemistry, plus the generative ML stack to propose and triage candidates before anything hits the bench.</p>
+                <p>Before biology, I came up through <strong>software architecture</strong>, so I still build like an engineer: SLURM pipelines, diffusion and graph models for de novo design, FastAPI services, and code that survives handoff to someone else.</p>
+                <p>Collaborations and questions welcome.</p>
+            </div>
+        </section>
+
+        <section class="block" id="research" aria-labelledby="research-h">
+            <h2 id="research-h">Research interests</h2>
+            <dl class="interests">
+                <div><dt>AI for drug development</dt><dd>Generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.</dd></div>
+                <div><dt>DNA repair pathways</dt><dd>How cancer cells choose between <strong>NHEJ</strong>, <strong>HR</strong>, and <strong>Alt-EJ</strong> under replication stress and after ionizing radiation, and when they fail to compensate.</dd></div>
+                <div><dt>Degraders &amp; radiosensitization</dt><dd>PROTACs, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM); design for targeted pathway-specific suppression, not global repair collapse.</dd></div>
+                <div><dt>Sequencing &amp; bioinformatics</dt><dd>Snakemake/Nextflow pipelines for Illumina and Nanopore; unsupervised models to map repair phenotypes back to protein function.</dd></div>
+            </dl>
+        </section>
+
+        <section class="block" id="projects" aria-labelledby="projects-h">
+            <h2 id="projects-h">Current projects</h2>
+            <p class="block-intro">Programs I lead at Memorial Sloan Kettering.</p>
+            <table class="projects">
+                <thead>
+                    <tr><th scope="col">Target</th><th scope="col">Program</th><th scope="col">Approach</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">RAD51</th><td>PROTAC</td><td>Fragment-based drug discovery with diffusion and RNN generative models for de novo payload design; linker design for peptide and small-molecule degraders.</td></tr>
+                    <tr><th scope="row">DNA-PKcs</th><td>PROTAC</td><td>Structure-based design and HPC-driven optimization of targeted degraders.</td></tr>
+                    <tr><th scope="row">ATM</th><td>SMDC</td><td>Cleavable and uncleavable linker conjugates with SPR-validated binding (K<sub>d</sub>&nbsp;&lt;&nbsp;1&nbsp;nM).</td></tr>
+                    <tr><th scope="row">LIG4</th><td>AOC platform (t-NHEJ-P)</td><td>HER2-targeted antibody-oligonucleotide conjugate: near-complete LIG4 degradation at ~10&nbsp;nM in cancer cells, sparing normal cells; NHEJ suppressed without HR activation.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="block" id="news" aria-labelledby="news-h">
+            <h2 id="news-h">News</h2>
+            <ul class="news">
+                <li><time datetime="2026-04">Apr 2026</time><span>Poster at the AACR Annual Meeting 2026 on a dsDNA-based PROTAC that degrades DNA ligase IV (abstract 238). <a href="/blog/2026/04/01/aacr-2026-lig4-protac-poster.html">Write-up</a></span></li>
+                <li><time datetime="2022">2022</time><span>Joined the Higginson Lab at Memorial Sloan Kettering.</span></li>
+                <li><time datetime="2022">2022</time><span>Certificate, Introduction to Molecular Modeling in Drug Discovery (Schr&ouml;dinger).</span></li>
+                <li><time datetime="2021-05">May 2021</time><span>MS in Biology (Computational Biology), New Jersey Institute of Technology.</span></li>
+            </ul>
+        </section>
+
+        <section class="block" id="publications" aria-labelledby="pubs-h">
+            <h2 id="pubs-h">Publications and presentations</h2>
+            <ol class="pubs">
+                <li>
+                    <span class="pub-authors">Pandey M, <b>Subramanian Sahasranamam A</b>, Higginson D.</span>
+                    <span class="pub-title">Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization.</span>
+                    <span class="pub-venue"><i>Cancer Research</i> 86(7_Supplement):238. AACR Annual Meeting 2026, poster.</span>
+                    <span class="pub-links"><a href="https://doi.org/10.1158/1538-7445.AM2026-238">DOI</a><a href="/assets/aacr-2026-lig4-protac/poster.pdf">Poster (PDF)</a><a href="/blog/2026/04/01/aacr-2026-lig4-protac-poster.html">Write-up</a></span>
+                </li>
+                <li>
+                    <span class="pub-authors">Helmuth R, et al.</span>
+                    <span class="pub-title">Integrin activation as a novel therapeutic strategy for podocytopathies: FR-PO727.</span>
+                    <span class="pub-venue"><i>Journal of the American Society of Nephrology</i> 33(11S):521 (2022).</span>
+                </li>
+                <li>
+                    <span class="pub-authors"><b>Subramanian Sahasranamam A</b>.</span>
+                    <span class="pub-title">The role of IRAK-1 transcripts in sepsis.</span>
+                    <span class="pub-venue">MS thesis, New Jersey Institute of Technology (2021). Theses 1843.</span>
+                </li>
+            </ol>
+        </section>
+
+        <section class="block" id="education" aria-labelledby="edu-h">
+            <h2 id="edu-h">Education</h2>
+            <ul class="edu">
+                <li><span class="edu-degree">MS, Biology (Computational Biology)</span><span class="edu-where">New Jersey Institute of Technology, 2021</span></li>
+                <li><span class="edu-degree">BS, Biology and Computer Science; minor in Chemistry</span><span class="edu-where">Valparaiso University, 2018</span></li>
+            </ul>
+        </section>
+
+        <section class="block" id="reading" aria-labelledby="reading-h">
+            <h2 id="reading-h">Writing and reading</h2>
+            <p class="block-intro"><a href="/blog">Blog</a>: research write-ups, starting with the AACR 2026 poster. Below, the references I reopen most (from the homepage bookmarks).</p>
+            <ul class="bookmarks">
+                <li>B&eacute;k&eacute;s M, Langley DR, Crews CM. PROTAC targeted protein degraders. <i>Nat Rev Drug Discov</i> (2022). <a href="https://doi.org/10.1038/s41573-021-00371-6">DOI</a></li>
+                <li>Nguyen E, et al. Sequence modeling and design from molecular to genome scale with Evo. <i>Science</i> (2024). <a href="https://doi.org/10.1126/science.ado9336">DOI</a></li>
+                <li>Crooke ST, et al. Antisense technology: an overview and prospectus. <i>Nat Rev Drug Discov</i> (2021). <a href="https://doi.org/10.1038/s41573-021-00162-z">DOI</a></li>
+                <li>Levy D, Newborn M. <i>Chess Skill in Man and Machine</i>. <a href="https://link.springer.com/book/10.1007/978-1-4612-5807-0">Springer</a></li>
+                <li>Welch J, Welch S. <i>Winning</i>. <a href="https://www.penguinrandomhouse.com/books/159037/winning-by-jack-welch-and-suzy-welch/">Publisher</a></li>
+                <li>Raymond ES. <i>The Cathedral and the Bazaar</i>. <a href="http://www.catb.org/~esr/writings/cathedral-bazaar/">Online</a></li>
+            </ul>
+            <p class="aside">Outside the lab: pour-over coffee, the water and the mountains, chess, and NASCAR and F1.</p>
+        </section>
+    </main>
+
+    <footer class="page sheet site-footer">
+        <p>Adithya Subramanian Sahasranamam &middot; Memorial Sloan Kettering Cancer Center &middot; <a href="mailto:adi.sahasranamam@gmail.com">adi.sahasranamam@gmail.com</a></p>
+        <p class="fineprint">Mockup for review, not the live homepage.</p>
+    </footer>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script defer src="/assets/js/molecules.js"></script>
+    <script defer src="landing.js"></script>
+</body>
+</html>
