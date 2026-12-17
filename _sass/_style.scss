@@ -50,7 +50,7 @@ html {
     // smaller windows the page keeps its fixed 66rem width instead.
     // Refs: https://developer.mozilla.org/en-US/docs/Web/CSS/max
     //       https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
-    font-size: unquote("max(1rem, 0.78125vw)");
+    font-size: unquote("max(1rem, 0.985vw)");
     // Themed scrollbar (Impeccable craft floor: browser surfaces carry
     // the design). Source: MDN scrollbar-color
     // https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
