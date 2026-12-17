@@ -62,7 +62,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
+    {%- comment -%}
+      Cache-busting: ?v= changes on every site build (site.time is the build
+      time), so browsers fetch the new stylesheet after each deploy instead of
+      pairing new HTML with a cached old main.css (seen in Firefox,
+      2026-12-17). GitHub Pages serves CSS with a 10-minute max-age.
+      Ref: https://jekyllrb.com/docs/variables/#site-variables (site.time)
+    {%- endcomment -%}
+    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css?v={{ site.time | date: '%s' }}">
 
     {%- comment -%}
       Open Graph / Twitter cards. The old tags used name="og:*", which
@@ -158,6 +165,13 @@
          burning CPU in background tabs.
     {%- endcomment -%}
     <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <!--
+      "Sometimes chemistry": every 12-20 s a skeletal formula (benzene,
+      adenine or caffeine) fades in on the graph paper in the particle
+      blue, holds, and fades out. Off under prefers-reduced-motion.
+      Sources and drawing conventions are documented in the file itself.
+    -->
+    <script defer src="{{ site.baseurl }}/assets/js/molecules.js?v={{ site.time | date: '%s' }}"></script>
     <script>
         window.addEventListener("DOMContentLoaded", function () {
             var reduceMotion = window.matchMedia &&

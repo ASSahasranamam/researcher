@@ -40,6 +40,17 @@ html {
     margin: 0;
     padding: 0;
     -webkit-text-size-adjust: 100%;
+    // Proportional root size, tuned on a 2560px-wide monitor (Adi,
+    // 2026-12-17: "keep the same relative width"): 0.78125vw is 20px at
+    // 2560px, so the page takes the same share of the screen at 2560 and
+    // above (e.g. 30px root on a 3840px window). Every size on the site is
+    // in rem or ch, so column, margin, type and portrait scale together.
+    // Below ~2050px the 1rem floor wins: body text never drops under the
+    // reader's own browser default (16px unless they changed it), so on
+    // smaller windows the page keeps its fixed 66rem width instead.
+    // Refs: https://developer.mozilla.org/en-US/docs/Web/CSS/max
+    //       https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+    font-size: unquote("max(1rem, 0.78125vw)");
     // Themed scrollbar (Impeccable craft floor: browser surfaces carry
     // the design). Source: MDN scrollbar-color
     // https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
