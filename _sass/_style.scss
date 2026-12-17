@@ -1,37 +1,5 @@
 @import "vars";
 
-/*
- * Layout and components: "Lab notebook" world
- * ------------------------------------------------------------------
- * Page anatomy (desktop):
- *
- *   graph-paper ground (body) ......................................
- *   . [signature]                         ABOUT  BLOG  CV           .
- *   . ============================================================= .  <- double ink rule (page header)
- *   .  margin        ||  writing column (white)                     .
- *   .  heading       ||  paragraph text at ~66ch                    .
- *   .  (dates)       ||                                             .
- *   ......................................................... footer
- *
- * The red "||" is the notebook's double margin rule. Section headings
- * (h2) and entry dates are set in the margin, the way a notebook entry
- * is labelled. Below $bp-margin the margin folds into the column.
- *
- * Layout technique: margin headings are absolutely positioned with
- * `top: auto`, so they keep their static (in-flow) vertical position
- * and line up with the first line of the entry they label, while the
- * horizontal offset moves them into the margin. This is the
- * "sidenote / marginal heading" pattern without extra markup.
- *   Source: CSS 2.2 sec. 10.6.4, static position of absolutely
- *   positioned elements, https://www.w3.org/TR/CSS22/visudet.html#abs-non-replaced-height
- *   Source: Tufte CSS, margin notes, https://edwardtufte.github.io/tufte-css/
- */
-
-/* ---------- Base ------------------------------------------------- */
-
-// Widths include padding and borders, so .page's width is the real
-// outer width at every breakpoint.
-//   Source: MDN box-sizing https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -40,20 +8,9 @@ html {
     margin: 0;
     padding: 0;
     -webkit-text-size-adjust: 100%;
-    // Proportional root size, tuned on a 2560px-wide monitor (Adi,
-    // 2026-12-17: "keep the same relative width"): 0.78125vw is 20px at
-    // 2560px, so the page takes the same share of the screen at 2560 and
-    // above (e.g. 30px root on a 3840px window). Every size on the site is
-    // in rem or ch, so column, margin, type and portrait scale together.
-    // Below ~2050px the 1rem floor wins: body text never drops under the
-    // reader's own browser default (16px unless they changed it), so on
-    // smaller windows the page keeps its fixed 66rem width instead.
-    // Refs: https://developer.mozilla.org/en-US/docs/Web/CSS/max
-    //       https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+
     font-size: unquote("max(1rem, 0.985vw)");
-    // Themed scrollbar (Impeccable craft floor: browser surfaces carry
-    // the design). Source: MDN scrollbar-color
-    // https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
+
     scrollbar-color: rgba(22, 106, 142, 0.45) $paper;
 }
 
@@ -63,11 +20,7 @@ body {
     display: flex;
     flex-direction: column;
     background-color: $paper;
-    // Quadrille ground: minor rule every cell, major rule every 5 cells.
-    // Impeccable's floor allows a grid ground only when a real measuring
-    // surface is under it; graph paper *is* that surface here.
-    //   Source: Impeccable reference/craft-floor.md ("two-axis grid
-    //   overlays need an actual canvas, map, blueprint, or measuring tool")
+
     background-image:
         linear-gradient(to right, $grid-major 1px, transparent 1px),
         linear-gradient(to bottom, $grid-major 1px, transparent 1px),
@@ -78,8 +31,7 @@ body {
         ($grid-cell * 5) ($grid-cell * 5),
         $grid-cell $grid-cell,
         $grid-cell $grid-cell;
-    // The grid is pinned to the page, not the viewport, so it scrolls
-    // with the paper like a real sheet.
+
     background-position: -1px -1px;
 }
 
@@ -91,9 +43,6 @@ a:hover {
     color: $link-strong;
 }
 
-// Keyboard focus: a 2px ink-blue ring offset from the element.
-//   Source: WCAG 2.2 SC 2.4.7 Focus Visible
-//   https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid $link;
@@ -101,7 +50,6 @@ button:focus-visible {
     border-radius: 2px;
 }
 
-// Highlighter-pen selection.
 ::selection {
     background: $highlight;
     color: $ink;
@@ -114,9 +62,6 @@ hr {
     margin: 2.25em 0;
 }
 
-// Skip link: first focusable element, visible only on keyboard focus.
-//   Source: WCAG 2.2 SC 2.4.1 Bypass Blocks
-//   https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
 .skip-link {
     position: absolute;
     left: 16px;
@@ -135,8 +80,6 @@ hr {
     color: $sheet;
 }
 
-/* ---------- Page frame ------------------------------------------- */
-
 .page {
     width: $page-max;
     margin: 0 auto;
@@ -151,8 +94,6 @@ hr {
     flex: 1 0 auto;
 }
 
-/* ---------- Masthead (notebook page header) ---------------------- */
-
 .masthead {
     display: flex;
     align-items: flex-end;
@@ -160,15 +101,14 @@ hr {
     flex-wrap: wrap;
     gap: 8px 24px;
     padding: 28px 0 10px;
-    // Double ink rule, like the printed header line of a notebook page:
-    // a 2px rule with a 1px rule 3px below it.
+
     border-bottom: 1px solid $ink;
     box-shadow: 0 4px 0 -3px $ink;
     margin-bottom: 4px;
 }
 
 #author-name {
-    // Wordmark styles live in typography.scss; here only its box.
+
     display: inline-block;
     padding: 4px 0;
 }
@@ -187,9 +127,7 @@ hr {
     margin: 0;
 }
 .nav-list a {
-    // ~44px tall hit area.
-    // Source: WCAG 2.2 SC 2.5.8 Target Size (Minimum)
-    // https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+
     display: inline-block;
     padding: 12px 12px 10px;
     color: $ink;
@@ -201,30 +139,20 @@ hr {
     color: $link;
     border-bottom-color: rgba(22, 106, 142, 0.35);
 }
-// Current page: marked with the margin red, the one place red sits next
-// to text, as an underline (a shape cue, not colour alone).
-//   Source: WCAG 2.2 SC 1.4.1 Use of Color
-//   https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
-//   Source: Nielsen heuristic 1, visibility of system status
-//   https://www.nngroup.com/articles/ten-usability-heuristics/
+
 .nav-list a[aria-current="page"] {
     border-bottom-color: $margin-red;
 }
 
-/* ---------- Writing area ----------------------------------------- */
-
 .content {
     position: relative;
-    // Everything in the entry starts at the writing column.
+
     padding: 40px clamp(20px, 4vw, 48px) 56px $writing-start;
-    // White sheet to the right of the margin rule; the margin itself
-    // shows the graph paper. A hard colour stop instead of a card: no
-    // radius, no shadow, no box.
+
     background: linear-gradient(to right, transparent $margin-rule, $sheet $margin-rule);
     min-height: 60vh;
 }
 
-// The red double margin rule, drawn the full height of the entry.
 .content::before {
     content: "";
     position: absolute;
@@ -237,7 +165,6 @@ hr {
     pointer-events: none;
 }
 
-// Margin headings: section h2s and entry dates are written in the margin.
 .content > h2,
 .cv-main > h2,
 .post-content > h2,
@@ -251,8 +178,7 @@ hr {
     padding-top: $section-gap;
     text-align: right;
 }
-// The block that follows a margin heading gets the same top padding,
-// so the heading sits level with the entry's first line.
+
 .content > h2 + *,
 .cv-main > h2 + *,
 .post-content > h2 + *,
@@ -260,7 +186,7 @@ hr {
     margin-top: 0;
     padding-top: $section-gap;
 }
-// First entry on a page: no gap above.
+
 .content > h2:first-child,
 .content > h2:first-child + *,
 .cv-main > h2:first-child,
@@ -270,8 +196,6 @@ hr {
     padding-top: 0;
 }
 
-/* ---------- Contact buttons (home page) ---------------------------- */
-
 .contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -279,8 +203,6 @@ hr {
     margin: 1.5em 0 0.25em 0;
 }
 
-// Buttons are drawn like stamped boxes on a form: 1px ink border,
-// square corners, condensed caps. Hover fills with ink.
 .contact-btn {
     display: inline-flex;
     align-items: center;
@@ -299,7 +221,7 @@ hr {
 .contact-btn:hover,
 .contact-btn:focus-visible {
     background: $ink;
-    color: $sheet;   // white on #17212b = 16.3:1
+    color: $sheet;
 }
 .contact-btn:active {
     background: $link-strong;
@@ -310,8 +232,6 @@ hr {
     height: 20px;
     flex-shrink: 0;
 }
-
-/* ---------- CV ---------------------------------------------------- */
 
 .cv-contact {
     margin-bottom: 8px;
@@ -329,8 +249,7 @@ hr {
     flex: 1;
     min-width: 0;
 }
-// The skills sidebar reads as a pasted-in index card: ruled top edge,
-// sunken tint, square corners.
+
 .cv-sidebar {
     flex: 0 0 300px;
     font-size: 1rem;
@@ -359,20 +278,16 @@ hr {
     }
 }
 
-/* ---------- Blog -------------------------------------------------- */
-
 .blog-list {
     margin-top: 0;
 }
 .blog-post-preview {
-    // Each preview is its own entry, so its date sits in the margin
-    // level with the title.
+
     position: relative;
     margin: 0;
 }
 .content .blog-post-preview > .post-meta {
-    // The preview is position: relative, so pull the date back across
-    // the writing column into the margin.
+
     left: -$writing-start;
     padding-top: 0.55em;
 }
@@ -392,8 +307,6 @@ hr {
 .post-separator {
     margin: 40px 0;
 }
-
-/* ---------- Post -------------------------------------------------- */
 
 .post {
     margin-top: 0;
@@ -441,8 +354,6 @@ hr {
     text-align: left;
 }
 
-/* ---------- Footer ------------------------------------------------- */
-
 footer {
     flex-shrink: 0;
     position: relative;
@@ -456,10 +367,6 @@ footer a {
     color: $ink-muted;
 }
 
-/* ---------- Particle field ------------------------------------------ */
-
-// Fixed behind everything. It only shows on the graph-paper margin and
-// gutters, because the writing area is opaque white.
 #tsparticles {
     position: fixed;
     inset: 0;
@@ -476,7 +383,6 @@ footer a {
     max-height: 100px;
 }
 
-// In the margin the date gets its own line, with the authors under it.
 .post-header > .post-meta time,
 .blog-post-preview > .post-meta time {
     display: block;
@@ -484,18 +390,16 @@ footer a {
     font-weight: 600;
     margin-bottom: 2px;
 }
-// The bullet separator is only needed when date and authors share a line.
+
 .post-header > .post-meta .meta-sep,
 .blog-post-preview > .post-meta .meta-sep {
     display: none;
 }
 
-/* ---------- Narrow screens: the margin folds into the column ------- */
-
 @media (max-width: $bp-margin) {
     .content {
         padding: 28px 20px 40px 28px;
-        // Margin rule moves to the left edge of the sheet.
+
         background: linear-gradient(to right, transparent 10px, $sheet 10px);
     }
     .content::before {
@@ -545,7 +449,7 @@ footer a {
 @media (max-width: $med-width) {
     .page,
     .page-wide .page {
-        // 12px gutters keep a strip of graph paper visible at the sides.
+
         width: auto;
         margin: 0 12px;
     }
@@ -562,6 +466,5 @@ footer a {
     }
 }
 
-// Type roles and tables load last so they win on equal specificity.
 @import "typography";
 @import "tables";

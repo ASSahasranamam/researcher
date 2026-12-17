@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {%- comment -%}
-      Page title: "Page · Site" on inner pages so tabs, bookmarks and search
-      results are distinguishable (previously every page was just the
-      site title). Source: Nielsen heuristic 1, visibility of system status,
-      https://www.nngroup.com/articles/ten-usability-heuristics/
-    {%- endcomment -%}
-    {% if page.title %}
+        {% if page.title %}
         {% assign full_title = page.title | append: " · " | append: site.title %}
     {% else %}
         {% assign full_title = site.title %}
@@ -20,13 +14,7 @@
     {% if page.url == "/404.html" %}
         <meta name="robots" content="noindex">
     {% endif %}
-    {%- comment -%}
-      Description: page front matter `description`, then a post's
-      `summary`, then the site-wide description in _config.yml.
-      The old template rendered an empty description on every page
-      because _config.yml had none.
-    {%- endcomment -%}
-    {% if page.description %}
+        {% if page.description %}
         {% assign desc = page.description %}
     {% elsif page.summary %}
         {% assign desc = page.summary %}
@@ -42,43 +30,15 @@
     <meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
     <link rel="canonical" href="{{ url }}">
 
-    <!-- Favicon: a small SVG monogram in the signature blue. -->
     <link rel="icon" href="{{ site.baseurl }}/favicon.svg" type="image/svg+xml">
-    <!-- Browser UI (mobile address bar) takes the paper colour. -->
     <meta name="theme-color" content="#fbfcfc">
 
-    {%- comment -%}
-      Fonts for the "Lab notebook" design:
-        Literata (reading face, variable opsz 7-72, weights 400-700 + italic)
-          https://fonts.google.com/specimen/Literata
-        Barlow Condensed (label face: headings, nav, dates; 500/600)
-          https://fonts.google.com/specimen/Barlow+Condensed
-      Source Serif 4 and Inconsolata from the previous design are no
-      longer requested. preconnect shortens the first font request and
-      display=swap avoids invisible text while fonts load.
-      Source: web.dev, "Optimize WebFont loading and rendering"
-      https://web.dev/articles/optimize-webfont-loading
-    {%- endcomment -%}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
-    {%- comment -%}
-      Cache-busting: ?v= changes on every site build (site.time is the build
-      time), so browsers fetch the new stylesheet after each deploy instead of
-      pairing new HTML with a cached old main.css (seen in Firefox,
-      2026-12-17). GitHub Pages serves CSS with a 10-minute max-age.
-      Ref: https://jekyllrb.com/docs/variables/#site-variables (site.time)
-    {%- endcomment -%}
-    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css?v={{ site.time | date: '%s' }}">
 
-    {%- comment -%}
-      Open Graph / Twitter cards. The old tags used name="og:*", which
-      Facebook and LinkedIn ignore; Open Graph requires property="og:*".
-      Source: The Open Graph protocol, https://ogp.me/
-      og:title is now the page title so a shared AACR post previews with
-      its own title and poster image (set via `image:` front matter).
-    {%- endcomment -%}
-    <meta property="og:site_name" content="{{ site.title }}">
+        <meta property="og:site_name" content="{{ site.title }}">
     <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
     <meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
     <meta property="og:url" content="{{ url }}">
@@ -91,29 +51,18 @@
 </head>
 <body{% if page.wide %} class="page-wide"{% endif %}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Decorative particle field; hidden from assistive technology. -->
     <div id="tsparticles" aria-hidden="true"></div>
     <div class="wrapper">
-        {%- comment -%}
-          Masthead: the notebook page header. The handwritten name is the
-          owner's signature; the navigation sits on the same baseline,
-          above a double ink rule (drawn in _sass/_style.scss .masthead).
-        {%- endcomment -%}
-        <header class="page">
+                <header class="page">
             <nav class="masthead" aria-label="Main">
                 {% if site.ins_logo %}
                     <img id="ins-logo" src="{{ site.ins_logo }}" alt="" />
                 {% endif %}
                 <a id="author-name" href="{{ site.url }}{{ site.baseurl }}/">{{ site.title }}</a>
-                {%- comment -%}
-                  aria-current marks the page you are on. A link is "current"
-                  when it is the page itself, or for /blog when you are on a post.
-                {%- endcomment -%}
-                <ul id="navlist" class="navbar-ul">
+                                <ul id="navlist" class="navbar-ul">
                     {% for x in site.nav %}
                         {% assign current = false %}
-                        {%- comment -%} Liquid cannot apply filters inside `if`, so build the variants first. {%- endcomment -%}
-                        {% assign link_html = x.link | append: ".html" %}
+                                                {% assign link_html = x.link | append: ".html" %}
                         {% assign link_slash = x.link | append: "/" %}
                         {% if page.url == x.link or page.url == link_html or page.url == link_slash %}
                             {% assign current = true %}
@@ -127,11 +76,7 @@
                 </ul>
             </nav>
         </header>
-        {%- comment -%}
-          The entry: margin (graph paper, headings and dates) + red double
-          margin rule + white writing column. See _sass/_style.scss.
-        {%- endcomment -%}
-        <main id="main" class="page content">
+                <main id="main" class="page content">
             {{ content }}
         </main>
     </div>
@@ -143,34 +88,7 @@
     </footer>
     {% endif %}
 
-    {%- comment -%}
-      Particle background (tsParticles 2.12.0), kept from the original
-      design but made safe:
-      1. Loaded with `defer` at the end of <body> instead of render-blocking
-         in <head>.
-      2. Not started at all when the reader asks the OS for reduced motion.
-         Constant drifting motion can trigger vestibular symptoms.
-         Source: WCAG 2.2 SC 2.3.3 Animation from Interactions and
-         SC 2.2.2 Pause, Stop, Hide;
-         https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
-         Source: MDN, prefers-reduced-motion
-         https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
-      3. Guarded with `window.tsParticles` so a blocked CDN (ad blockers,
-         offline, outage) no longer throws "tsParticles is not defined".
-      4. Option names updated from the v1 style (line_linked, out_mode,
-         particles_nb, value_area) to the v2 names this version documents.
-         Source: tsParticles v2 options reference,
-         https://particles.js.org/docs/interfaces/tsParticles_Engine.Options_Interfaces_IOptions.IOptions.html
-      5. fpsLimit 60 and pauseOnBlur/pauseOnOutsideViewport keep it from
-         burning CPU in background tabs.
-    {%- endcomment -%}
-    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-    <!--
-      "Sometimes chemistry": every 12-20 s a skeletal formula (benzene,
-      adenine or caffeine) fades in on the graph paper in the particle
-      blue, holds, and fades out. Off under prefers-reduced-motion.
-      Sources and drawing conventions are documented in the file itself.
-    -->
+        <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script defer src="{{ site.baseurl }}/assets/js/molecules.js?v={{ site.time | date: '%s' }}"></script>
     <script>
         window.addEventListener("DOMContentLoaded", function () {
@@ -183,11 +101,7 @@
                 pauseOnOutsideViewport: true,
                 detectRetina: true,
                 particles: {
-                    // Restyled for the notebook: fewer, smaller, slower
-                    // points in the signature blue, joined by faint lines,
-                    // so the field reads as data plotted on graph paper.
-                    // The writing column is opaque, so points only show in
-                    // the margin and gutters and never cross the text.
+
                     number: { value: 46, density: { enable: true, area: 1000 } },
                     color: { value: "#166a8e" },
                     shape: { type: "circle" },
@@ -210,8 +124,7 @@
                     }
                 },
                 interactivity: {
-                    // "window": the canvas ignores pointer events (it sits under the
-                    // page), so hover is read from the window instead.
+
                     detectsOn: "window",
                     events: {
                         onHover: { enable: true, mode: "repulse" },
@@ -225,16 +138,15 @@
                 }
             });
         });
-    </script>
+</script>
     {% if site.tracking_id and site.tracking_id != "" %}
-        <!-- Google Analytics 4 -->
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.tracking_id }}"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', '{{ site.tracking_id }}');
-        </script>
+</script>
     {% endif %}
 </body>
 </html>
