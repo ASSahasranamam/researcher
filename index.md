@@ -2,6 +2,16 @@
 layout: default
 ---
 
+{% comment %}
+  Home page facts are kept in step with Adi's CV PDF
+  "Adithya_Subramanian_CV_SinghLab_v2.pdf" (supplied 2026-12-17), which is
+  also the source for /cv (cv.md). Each edited block below names the CV
+  section it draws on. The personal paragraph (coffee, chess, racing) and the
+  Bookmarks list are Adi's own words and are not in the CV, so they are
+  unchanged. Liquid comments are stripped at build time and never ship.
+  Ref: https://shopify.github.io/liquid/tags/template/#comment
+{% endcomment %}
+
 ## About Me
 
 <img class="profile-picture" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 600px) 320px, 100vw" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
@@ -10,9 +20,21 @@ Hi! I'm **Adithya Subramanian Sahasranamam**.
 
 Call me, *Adi*.
 
-I'm a computational biologist in the Higginson Lab at **Memorial Sloan Kettering**, working where **radiation oncology meets drug design** — DNA repair as a target, not an afterthought. Most of my day is degraders and radiosensitizers (PROTACs, oligonucleotide conjugates) for nodes that resist small-molecule chemistry, plus the generative ML stack to propose and triage candidates before anything hits the bench.
+{% comment %}
+  Source: CV "Professional Summary" and the MSK entry under "Research
+  Experience" (Higginson Lab; MD + alchemical FEP; E(3)-equivariant networks
+  and pocket-encoder transformers; DDR kinases and repair proteins ATR, ATM,
+  DNA-PKcs, Ligase IV, Rad51, Ku70/80; project manager for the DDR programs).
+{% endcomment %}
+I'm a computational biologist, ML engineer and project manager in the Higginson Lab at **Memorial Sloan Kettering**, working where **radiation oncology meets drug design** — DNA repair as a target, not an afterthought. Most of my day is selective inhibitors and degraders against the DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80): **physics-based simulation** (molecular dynamics, alchemical free-energy calculations) to rank what binds, **geometric deep learning** (E(3)-equivariant networks, custom pocket-encoder transformers) to propose what to make next, and running the programs that take those designs from the screen to the bench.
 
-Before biology, I came up through **software architecture** — so I still build like an engineer: SLURM pipelines, diffusion and graph models for de novo design, FastAPI services, and code that survives handoff to someone else.
+{% comment %}
+  Source: CV "Professional Summary" (dual CS + Biology background; TDD,
+  CI/CD, GPU/HPC) and "Education" (BS Biology & Computer Science, Valparaiso).
+  The old line "Before biology, I came up through software architecture" was
+  replaced: the CV shows the two degrees were earned together.
+{% endcomment %}
+I trained in **computer science and biology** together, so I still build like an engineer: GPU/HPC pipelines, equivariant and graph models for de novo design, FastAPI services, and test-driven code that survives handoff to someone else.
 
 Outside the lab, I'm a coffee enthusiast chasing the perfect pour-over, and I find clarity on the water, in the mountains and over a board of chess. When I need speed instead of stillness, NASCAR & F1 scratch that itch.
 
@@ -29,12 +51,19 @@ Collaborations and questions welcome.
   </a>
 </div>
 
+{% comment %}
+  Source: CV "Professional Summary" (incl. the stated aim to study protein
+  conformational dynamics and kinase allostery), "Research Experience" (MSK
+  program list) and "Technical Skills".
+{% endcomment %}
 ## Research Interests
 
-- **AI for drug development** — generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.
+- **AI for drug development** — geometric deep learning (E(3)-equivariant and graph networks, pocket-encoder transformers), generative models (diffusion, RL), and ML-driven optimization from target hypothesis to synthesizable candidate.
+- **Physics-based design** — molecular dynamics, MM-GBSA/PBSA and alchemical FEP to rank binding free energies and pick selective analogs before synthesis.
+- **Kinase conformational dynamics & allostery** — how DDR kinases (ATR, ATM, DNA-PKcs) move, and how to use that for selective, resistance-resilient binders.
 - **DNA repair pathways** — how cancer cells choose between **NHEJ**, **HR**, and **Alt-EJ** under replication stress and after ionizing radiation — and when they fail to compensate.
-- **Degraders & radiosensitization** — PROTACs, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM); design for targeted pathway-specific suppression, not global repair collapse.
-- **Sequencing & bioinformatics** — Snakemake/Nextflow pipelines for Illumina and Nanopore; unsupervised models to map repair phenotypes back to protein function.
+- **Degraders & radiosensitization** — PROTACs, RIPTACs, hydrophobic-tag peptide degraders, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM, ATR); design for targeted pathway-specific suppression, not global repair collapse.
+- **Sequencing & bioinformatics** — RNA-seq and NGS pipelines (Snakemake/Nextflow, STAR, Salmon, GATK variant calling) for Illumina and Nanopore, and ML classifiers that map molecular readouts back to phenotype.
 
 ## Latest on the blog
 

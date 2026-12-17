@@ -3,13 +3,39 @@ layout: default
 permalink: /cv
 title: CV
 wide: true
-description: "CV of Adithya Subramanian Sahasranamam: computational biology, generative ML for drug discovery, and DNA repair degrader programs at Memorial Sloan Kettering."
+description: "CV of Adithya Subramanian Sahasranamam: computational biophysics, geometric deep learning and DDR-kinase inhibitor and degrader programs at Memorial Sloan Kettering."
 ---
 
-<div class="cv-contact" markdown="1">
-## Adithya Subramanian Sahasranamam
+{% comment %}
+  ==========================================================================
+  SOURCE OF TRUTH FOR THIS PAGE
+  --------------------------------------------------------------------------
+  Every fact on this page is transcribed from Adi's CV PDF
+  "Adithya_Subramanian_CV_SinghLab_v2.pdf" (2 pages, supplied 2026-12-17).
+  Each block below carries a "Source:" note naming the CV section it was
+  copied from, so the page can be re-checked against the PDF line by line.
 
-adi.sahasranamam@gmail.com | New York, NY | [LinkedIn](https://linkedin.com/in/adiss)
+  Deliberate differences from the PDF (website-only choices):
+    * The phone number in the PDF header is NOT published here. The site has
+      never shown it, and a public page is scraped by bots; email + LinkedIn
+      + GitHub are the contact routes.
+    * The AACR abstract title links to its DOI (10.1158/1538-7445.AM2026-238)
+      and to the blog write-up; the PDF prints the same citation unlinked.
+    * Layout (margin headings, sidebar) comes from the lab-notebook theme in
+      _sass/_style.scss (.cv-layout / .cv-main / .cv-sidebar); only the
+      content changed in this revision.
+
+  These Liquid comment blocks: Jekyll strips them at
+  build time, so none of this text ships in the HTML.
+  Ref: https://shopify.github.io/liquid/tags/template/#comment
+  ==========================================================================
+{% endcomment %}
+
+{% comment %} Source: CV header (name line + contact line). Phone omitted on purpose, see above. {% endcomment %}
+<div class="cv-contact" markdown="1">
+## Adithya &ldquo;Adi&rdquo; Subramanian Sahasranamam
+
+New York, NY | adi.sahasranamam@gmail.com | [LinkedIn](https://linkedin.com/in/adiss) | [GitHub](https://github.com/ASSahasranamam)
 </div>
 
 ---
@@ -17,61 +43,75 @@ adi.sahasranamam@gmail.com | New York, NY | [LinkedIn](https://linkedin.com/in/a
 <div class="cv-layout" markdown="1">
 <div class="cv-main" markdown="1">
 
+{% comment %} Source: CV section "PROFESSIONAL SUMMARY" (verbatim). {% endcomment %}
 ## Professional Summary
 
-Computational biologist and ML engineer with 5+ years building production AI/ML systems for drug discovery and bioinformatics at the intersection of wet lab and HPC. Currently at Memorial Sloan Kettering, architecting end-to-end ML pipelines (LLMs, transformers, diffusion models) on SLURM clusters for de novo therapeutic generation against DNA repair targets (ATM, Ligase IV, DNA-PKcs, Rad51, Ku70/80). Dual CS + Biology background, published in JASN and AACR, with prior experience leading engineering teams of 3–8 across research institutions and international tech companies.
+Computational biologist, ML engineer, and project manager with 6+ years of experience architecting end-to-end physics-based simulation and deep learning workflows spanning structural/genomic analysis, de novo ligand design, and experimental integration. Currently at Memorial Sloan Kettering Cancer Center, combining molecular dynamics, alchemical free-energy calculations (FEP), and foundational geometric deep learning (E(3)-equivariant networks, custom pocket-encoder transformers) to engineer selective inhibitors and degraders against oncology DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80). Dual CS + Biology background with production scientific software engineering rigor (TDD, CI/CD, GPU/HPC); seeking to investigate protein conformational dynamics and kinase allostery to engineer selective, resistance-resilient binders and therapeutics.
 
-## Work Experience
+{% comment %}
+  Source: CV section "RESEARCH EXPERIENCE". The PDF titles this section
+  "Research Experience" (the old page said "Work Experience"), and drops the
+  "[Lead Computational Scientist]" bracket from the MSK job title; both
+  follow the PDF here.
+{% endcomment %}
+## Research Experience
 
-### Research Technician, Computational Biology [Lead Computational Scientist]
-**Memorial Sloan Kettering Cancer Center** | New York, New York | *2022 – Present*
+### Research Technician (Computational Biology)
+**Memorial Sloan Kettering Cancer Center — Higginson Lab** | New York, NY | *2022 – Present*
 
-- Architect end-to-end ML pipelines on HPC (SLURM) integrating PyTorch, TensorFlow, Hugging Face transformers, and scikit-learn for production drug discovery workflows
-- Build generative models (transformers, diffusion, RNNs) and chemistry-based LLMs for de novo therapeutic generation targeting DNA repair proteins (ATM, Ligase IV, DNA-PKcs, Rad51, Ku70/80)
-- Lead computational programs: (1) **Rad51 PROTAC program** — fragment-based drug discovery (FBDD) combined with diffusion and RNN generative models for de novo payload design; linker design and optimization for novel peptide and small-molecule degraders; (2) **DNA-PKcs PROTAC program** — structure-based design and HPC-driven optimization of DNA-PKcs targeted degraders
-- **ATM-SMDC program** — designed novel cleavable and uncleavable linker conjugates with SPR-validated binding kinetics (Kd &lt;1 nM)
-- **LIG4 AOC platform (t-NHEJ-P)** — HER2-targeted antibody-oligonucleotide conjugate for tumor-restricted LIG4 degradation and radiosensitization; near-complete LIG4 degradation at ~10 nM in cancer cells (U2OS, H1299) while sparing normal cells, suppressing NHEJ without activating HR and enhancing radiosensitization ([AACR 2026](https://doi.org/10.1158/1538-7445.AM2026-238))
-- Develop and maintain bioinformatics pipelines (Snakemake, Nextflow) for high-throughput sequencing (Illumina, Nanopore): automated QC, alignment, variant calling
-- Design and deploy FastAPI/Flask services for molecular property prediction and generative model inference, containerized with Docker/Singularity and deployed on GCP
-- Project lead coordinating dry-lab (generative chemistry, HPC pipelines, docking/MD, SPR kinetics) and wet-lab (synthesis, assay development, in-vitro validation) in parallel; design experiments and protocols, manage timelines, deliverables, and cross-functional scientists
-- Manage CRO work for compound synthesis, SPR studies, and other assays across MSK drug discovery programs
-- Perform and manage ADME and property optimization, including molecular property prediction (QSAR) and assay design/review across DMPK, solubility, permeability, metabolic stability, CYP, hERG, and toxicity; iterate on linker developability for PROTAC, ADC, and AOC programs
-- Implement CI/CD, automated testing, and reproducibility practices across the group's computational infrastructure
+- **Computational Biophysics & Free-Energy Simulations:** Executed HTVS and molecular docking to filter large chemical libraries into pocket-fitting scaffolds; built automated MD workflows to parameterize non-standard residues and modified ligands/peptides; and ran MD, MM-GBSA/PBSA, and alchemical FEP to evaluate conformational stability, rank binding free energies, and prioritize selective analogs for synthesis.
+- **Foundational Geometric & Pocket-Encoding Models:** Building foundational small-molecule and peptide architectures from scratch:
+  - *Custom Transformer Pocket Encoders:* Encoding 3D structural and sequence binding-site representations into reusable latent embeddings for pocket-selectivity analysis and downstream generative tasks.
+  - *Generative Reasoning Autoregressive Models (GRAM):* Leveraging e3nn E(3)-equivariant networks to enforce 3D geometric symmetry, chemical reasoning, and multi-step biophysical/property constraints during de novo small-molecule generation.
+  - *EGNN Peptide Design Model:* Developing a graph neural network (EGNN) incorporating non-standard residue libraries and optional cyclization to optimize peptide binding affinity and permeability.
+- **End-to-End Scientific Software & ML Architecture:** Architect reproducible GPU/HPC and containerized workflows spanning structural/data analysis, hypothesis ideation, reinforcement- and transfer-learning pipelines, automated 3D linker design, and FastAPI/Flask inference services (PyTorch, TensorFlow, CI/CD, TDD).
+- **Project Management & Experimental Design Across Oncology DDR Programs:** Project manager for these programs. I set the experimental design with the PI and postdocs, defining compound and assay workflows (SPR, MST, degradation Westerns, HR/NHEJ reporters, ddPCR, clonogenic survival), analyzing experimental readouts, managing synthesis/CROs, and driving iterative design cycles:
+  - *DNA-PKcs PROTAC & RIPTAC (Kinase Selectivity):* Automated 3D linker design, linker-chemistry selection, and attachment-point optimization by coupling DiffDec transfer learning with reinforcement-learning/QSAR scoring for ADMET, membrane permeability, and kinase pocket specificity.
+  - *ATM-ATR Dual-Targeting ADC & ATM-SMDC (DDR Kinases):* Performed structure-based payload/linker design and pocket-selectivity optimization across homologous DDR kinases (ATR, ATM, DNA-PKcs); designed cleavable/uncleavable ATM-SMDC conjugates achieving sub-nanomolar binding (Kd &lt; 1 nM by SPR).
+  - *RAD51 Small-Molecule Inhibitor:* Built small-molecule inhibitors using REINVENT (reinforcement learning) for de novo generation, then ranked designs with docking, molecular dynamics, and free energy, using ADMET/QSAR multi-parameter scoring.
+  - *RAD51 HyT Peptide Degrader:* Selected a lower-MW hydrophobic-tag (HyT) degrader strategy to improve cell permeability for RAD51 degradation and HR suppression, generating de novo non-standard/cyclic peptides (RFdiffusion, ProteinMPNN, custom EGNN) prioritized for synthesis and validation.
+  - *LIG4 AOC / Oligo-PROTAC (t-NHEJ-P):* Designed a HER2-targeted dsDNA-based PROTAC achieving ~10 nM LIG4 degradation in U2OS and HeLa, with RPE1 and HEK293T spared, suppressing NHEJ without activating HR ([AACR 2026](https://doi.org/10.1158/1538-7445.AM2026-238)).
 
 ### Research Scientist I
-**149 Bio, LLC** | Miami, Florida | *2021 – 2022*
+**149 Bio, LLC — Computational & Molecular Biology** | Miami, FL | *2021 – 2022*
 
-- Developed integrins as therapeutic targets for IBD, Lupus, kidney disease, and cancer — combining homology modeling, high-throughput virtual screening, and cell-based validation (ELISA, adhesion, migration)
-- Characterized protein-ligand interactions and drove hit optimization through iterative computational-experimental cycles
-- Integrated third-party software packages into analytical workflows for structure-based drug design
+- Built integrin homology models and executed high-throughput virtual screening (HTVS) to identify and optimize therapeutic candidates for IBD, lupus, kidney disease, and cancer.
+- Validated and characterized protein–ligand hits across biochemical immunoassays (ELISA) and cell-based functional assays (cell adhesion and migration) through iterative computational–experimental cycles.
 
 ### Graduate Student Researcher
-**New Jersey Institute of Technology** | Newark, New Jersey | *January 2019 – May 2021*
+**New Jersey Institute of Technology** | Newark, NJ | *Jan 2019 – May 2021*
 
-*Thesis: The impact of IRAK-1 splice variants on inflammatory response in sepsis* under Dr. Nan Gao, Dr. Patrick Morcillo & Dr. Dirk Bucher
+Advisors: Dr. Nan Gao, Dr. Patrick Morcillo & Dr. Dirk Bucher
 
-- Analyzed large-scale genetic data to investigate the role of IRAK-1 in sepsis-induced inflammatory response using Python-based bioinformatics pipelines
-- Demonstrated that pre-infection IRAK-1 levels dictate inflammatory response magnitude following endotoxin exposure
+- Thesis: *The impact of IRAK-1 splice variants on inflammatory response in sepsis.*
+- Built Python RNA-seq and genetic analysis pipelines across 500+ patient samples (STAR, Salmon, differential expression) and trained scikit-learn/XGBoost classifiers (78% held-out accuracy); demonstrated that pre-infection IRAK-1 levels dictate inflammatory response magnitude.
 
 ---
 
+{% comment %}
+  Source: CV section "PUBLICATIONS", same order as the PDF ([1] AACR 2026,
+  [2] JASN 2022). DOI for [1]: Cancer Res 86(7_Supplement):238,
+  https://doi.org/10.1158/1538-7445.AM2026-238 (the link the site already used).
+{% endcomment %}
 ## Publications
 
-1. Helmuth, R., et al. Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727. *Journal of the American Society of Nephrology* 33.11S (2022): 521.
-2. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [Abstract 238: Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR Annual Meeting 2026. *Cancer Research* 86(7_Supplement):238 (2026). Near-complete LIG4 degradation at ~10 nM in cancer cells (U2OS, H1299) while sparing normal cells; suppresses NHEJ repair without activating HR; enhances radiosensitization.
+1. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [Abstract 238: Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR Annual Meeting 2026. *Cancer Research* 86(7_Supplement):238 (2026). Near-complete LIG4 degradation at ~10 nM in U2OS and HeLa, with RPE1 and HEK293T spared; suppresses NHEJ repair without activating HR; enhances radiosensitization. [Write-up →](/blog/2026/04/01/aacr-2026-lig4-protac-poster.html)
+2. Helmuth, R., et al. Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727. *Journal of the American Society of Nephrology* 33.11S (2022): 521.
 
 ---
 
+{% comment %} Source: CV section "EDUCATION". The MS now carries the "(Computational Biology)" track the PDF names. {% endcomment %}
 ## Education
 
-**Master of Science, Biology** | New Jersey Institute of Technology | *January 2019 – May 2021*<br>
+**Master of Science in Biology (Computational Biology)** | New Jersey Institute of Technology | Newark, NJ | *Jan 2019 – May 2021*<br>
 *Thesis: The Role of IRAK-1 in Sepsis*
 
-**Bachelor of Science, Biology & Computer Science** | Valparaiso University | *August 2014 – May 2018*<br>
-*Minor: Chemistry*
+**Bachelor of Science in Biology & Computer Science** | Valparaiso University | Valparaiso, IN | *Aug 2014 – May 2018*<br>
+*Minor in Chemistry*
 
 ---
 
+{% comment %} Source: CV section "CERTIFICATIONS" (unchanged from the previous page). {% endcomment %}
 ## Certifications
 
 **Introduction to Molecular Modeling in Drug Discovery**<br>
@@ -82,15 +122,32 @@ Memorial Sloan Kettering Cancer Center, 2022
 
 </div>
 
+{% comment %}
+  Skills sidebar = the previous site list (kept at Adi's request, 2026-12-17)
+  MERGED with the "TECHNICAL SKILLS" section of
+  Adithya_Subramanian_CV_SinghLab_v2.pdf. Items the CV adds or sharpens:
+    - Test-Driven Dev. (TDD)                        -> Programming & Development
+    - Hugging Face, scikit-learn, SciPy;
+      E(3)-Equivariant & Graph NNs;
+      Foundational Model Architecture;
+      Transformers, Diffusion & RL                  -> AI/ML & Geometric Deep Learning
+    - Molecular Dynamics & FEP; MM-GBSA/PBSA;
+      Pocket Selectivity & QSAR/ADMET;
+      De Novo Inhibitor/Degrader Design             -> Structural Biology & Drug Discovery
+    - Variant Calling (GATK) & NGS                  -> already listed under Bioinformatics
+    - Cell & Tissue Culture; ELISA & Immunoassays   -> Wet-Lab Techniques
+  Every other item is the pre-existing site list, unchanged.
+{% endcomment %}
 <div class="cv-sidebar" markdown="1">
 
-## Skills
+## Technical Skills
 
 **Programming & Development:**
 - Python, R, MATLAB
 - Java
 - HTML, CSS, JavaScript, TypeScript
 - CI/CD, Version Control (Git)
+- Test-Driven Development (TDD)
 - Bash, Shell Scripting
 - Linux/Unix, HPC (SLURM, PBS, SGE)
 - Cloud Computing (AWS, GCP)
@@ -98,20 +155,24 @@ Memorial Sloan Kettering Cancer Center, 2022
 - Parallel Computing, GPU Programming (CUDA)
 - Containerization (Docker, Singularity & Kubernetes)
 
-**AI/ML & Deep Learning:**
+**AI/ML & Geometric Deep Learning:**
 - TensorFlow, PyTorch
+- Hugging Face, scikit-learn, SciPy
+- E(3)-Equivariant & Graph Neural Networks
+- Foundational Model Architecture
 - Generative AI & LLM development
 - Neural Networks, CNNs, RNNs, GANs, Diffusion Models & Transformers
 - Model Optimization & Hyperparameter Tuning
-- Transfer Learning, Few-Shot Learning
+- Reinforcement, Transfer & Few-Shot Learning
 
 **Structural Biology & Drug Discovery:**
 - Protein Structure Prediction 
 - Protein-Protein & Protein-Ligand Docking
-- Molecular Dynamics, Free-Energy Perturbations & GBSA
+- Molecular Dynamics, Alchemical FEP & MM-GBSA/PBSA
 - High-Throughput Virtual Screening
-- *De Novo* Structure-Based Drug/ADC/PROTAC/AOC Design
-- QSAR/QSPR Modeling
+- *De Novo* Inhibitor/Degrader Design (Small Molecule, Peptide, ADC/PROTAC/AOC)
+- Pocket Selectivity Analysis
+- QSAR/QSPR & ADMET Modeling
 - Binding Affinity Prediction
 - Pharmacophore Modeling
 
@@ -131,27 +192,13 @@ Memorial Sloan Kettering Cancer Center, 2022
 - Data Mining & Pattern Recognition
 
 **Wet-Lab Techniques:**
-- ELISA, Cell/Tissue Culture, Immunoassays
+- Cell & Tissue Culture
+- ELISA & Immunoassays
 - Cell Adhesion & Migration Assays
 - Electrophysiology, Patch Clamp
 - PCR/qPCR, RPA
 - Western Blotting, IFC & IHC
 - Protein, DNA Purification
-
-[//]: # ()
-[//]: # (**Soft Skills:**)
-
-[//]: # (- Cross-Functional Collaboration)
-
-[//]: # (- Technical Communication)
-
-[//]: # (- Scientific Writing & Publishing)
-
-[//]: # (- Project Management)
-
-[//]: # (- Data Interpretation & Presentation)
-
-[//]: # (- Problem Solving & Critical Thinking)
 
 </div>
 </div>
