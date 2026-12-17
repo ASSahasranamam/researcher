@@ -11,7 +11,7 @@ description: "CV of Adithya Subramanian Sahasranamam: computational biophysics, 
   SOURCE OF TRUTH FOR THIS PAGE
   --------------------------------------------------------------------------
   Every fact on this page is transcribed from Adi's CV PDF
-  "Adithya_Subramanian_CV_SinghLab_v2.pdf" (2 pages, supplied 2026-12-17).
+  the v2 CV PDF (2 pages, supplied 2026-12-17).
   Each block below carries a "Source:" note naming the CV section it was
   copied from, so the page can be re-checked against the PDF line by line.
 
@@ -43,10 +43,16 @@ New York, NY | adi.sahasranamam@gmail.com | [LinkedIn](https://linkedin.com/in/a
 <div class="cv-layout" markdown="1">
 <div class="cv-main" markdown="1">
 
-{% comment %} Source: CV section "PROFESSIONAL SUMMARY" (verbatim). {% endcomment %}
+{% comment %}
+  Source: CV section "PROFESSIONAL SUMMARY", minus its closing clause
+  ("seeking to investigate protein conformational dynamics and kinase
+  allostery ..."). That clause targeted one specific lab application; Adi
+  asked (2026-12-17) for the site's interests to stay general, so it is
+  left out here on purpose. Everything else is the PDF's wording.
+{% endcomment %}
 ## Professional Summary
 
-Computational biologist, ML engineer, and project manager with 6+ years of experience architecting end-to-end physics-based simulation and deep learning workflows spanning structural/genomic analysis, de novo ligand design, and experimental integration. Currently at Memorial Sloan Kettering Cancer Center, combining molecular dynamics, alchemical free-energy calculations (FEP), and foundational geometric deep learning (E(3)-equivariant networks, custom pocket-encoder transformers) to engineer selective inhibitors and degraders against oncology DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80). Dual CS + Biology background with production scientific software engineering rigor (TDD, CI/CD, GPU/HPC); seeking to investigate protein conformational dynamics and kinase allostery to engineer selective, resistance-resilient binders and therapeutics.
+Computational biologist, ML engineer, and project manager with 6+ years of experience architecting end-to-end physics-based simulation and deep learning workflows spanning structural/genomic analysis, de novo ligand design, and experimental integration. Currently at Memorial Sloan Kettering Cancer Center, combining molecular dynamics, alchemical free-energy calculations (FEP), and foundational geometric deep learning (E(3)-equivariant networks, custom pocket-encoder transformers) to engineer selective inhibitors and degraders against oncology DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80). Dual CS + Biology background with production scientific software engineering rigor (TDD, CI/CD, GPU/HPC).
 
 {% comment %}
   Source: CV section "RESEARCH EXPERIENCE". The PDF titles this section
@@ -125,7 +131,7 @@ Memorial Sloan Kettering Cancer Center, 2022
 {% comment %}
   Skills sidebar = the previous site list (kept at Adi's request, 2026-12-17)
   MERGED with the "TECHNICAL SKILLS" section of
-  Adithya_Subramanian_CV_SinghLab_v2.pdf. Items the CV adds or sharpens:
+  the v2 CV PDF. Items the CV adds or sharpens:
     - Test-Driven Dev. (TDD)                        -> Programming & Development
     - Hugging Face, scikit-learn, SciPy;
       E(3)-Equivariant & Graph NNs;

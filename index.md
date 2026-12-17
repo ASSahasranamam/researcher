@@ -4,7 +4,7 @@ layout: default
 
 {% comment %}
   Home page facts are kept in step with Adi's CV PDF
-  "Adithya_Subramanian_CV_SinghLab_v2.pdf" (supplied 2026-12-17), which is
+  the v2 CV PDF (supplied 2026-12-17), which is
   also the source for /cv (cv.md). Each edited block below names the CV
   section it draws on. The personal paragraph (coffee, chess, racing) and the
   Bookmarks list are Adi's own words and are not in the CV, so they are
@@ -52,18 +52,18 @@ Collaborations and questions welcome.
 </div>
 
 {% comment %}
-  Source: CV "Professional Summary" (incl. the stated aim to study protein
-  conformational dynamics and kinase allostery), "Research Experience" (MSK
-  program list) and "Technical Skills".
+  Research interests: Adi's original, general wording (restored
+  2026-12-17 at Adi's request). These are kept independent of any one
+  application: the PR 3 version had been tailored to a specific lab
+  posting (kinase dynamics/allostery) and Adi asked for it to be removed.
+  The factual CV content lives on /cv (cv.md).
 {% endcomment %}
 ## Research Interests
 
-- **AI for drug development** — geometric deep learning (E(3)-equivariant and graph networks, pocket-encoder transformers), generative models (diffusion, RL), and ML-driven optimization from target hypothesis to synthesizable candidate.
-- **Physics-based design** — molecular dynamics, MM-GBSA/PBSA and alchemical FEP to rank binding free energies and pick selective analogs before synthesis.
-- **Kinase conformational dynamics & allostery** — how DDR kinases (ATR, ATM, DNA-PKcs) move, and how to use that for selective, resistance-resilient binders.
+- **AI for drug development** — generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.
 - **DNA repair pathways** — how cancer cells choose between **NHEJ**, **HR**, and **Alt-EJ** under replication stress and after ionizing radiation — and when they fail to compensate.
-- **Degraders & radiosensitization** — PROTACs, RIPTACs, hydrophobic-tag peptide degraders, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM, ATR); design for targeted pathway-specific suppression, not global repair collapse.
-- **Sequencing & bioinformatics** — RNA-seq and NGS pipelines (Snakemake/Nextflow, STAR, Salmon, GATK variant calling) for Illumina and Nanopore, and ML classifiers that map molecular readouts back to phenotype.
+- **Degraders & radiosensitization** — PROTACs, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM); design for targeted pathway-specific suppression, not global repair collapse.
+- **Sequencing & bioinformatics** — Snakemake/Nextflow pipelines for Illumina and Nanopore; unsupervised models to map repair phenotypes back to protein function.
 
 ## Latest on the blog
 
