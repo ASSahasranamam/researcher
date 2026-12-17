@@ -1,7 +1,7 @@
 /*
  * molecules.js -- "sometimes chemistry" layer for the particle background.
  * ---------------------------------------------------------------------------
- * Small skeletal formulas (each structure twice, as many as fit) draw themselves onto the free graph paper
+ * Small skeletal formulas (seven structures, as many as fit) draw themselves onto the free graph paper
  * shortly after the page loads, in the same signature blue and the same
  * dot + thin-line style as the tsParticles network, and then stay (Adi's
  * call, 2026-12-17: "keep them constant"), bobbing slightly. They never sit
@@ -10,10 +10,13 @@
  * They prefer the side gutters, which nothing scrolls over, so on a desktop
  * screen they do not move or disappear at all.
  *
- * The three molecules are picked for Adi:
+ * The seven molecules are picked for Adi:
  *   - Benzene      : the archetypal aromatic ring (Kekule structure).
- *   - Adenine      : a DNA base, a nod to the DNA-repair work.
+ *   - Adenine, guanine, cytosine, thymine : the four DNA bases, a nod to
+ *                    the DNA-repair work.
+ *   - Aspirin      : the classic small-molecule drug.
  *   - Caffeine     : 1,3,7-trimethylxanthine, for the pour-over habit.
+ * (Each function below cites its PubChem record.)
  * Structures and atom numbering follow the purine convention (N1..N9, with
  * the pyrimidine ring fused to the imidazole ring at C4-C5):
  *   Adenine  -- PubChem CID 190,  https://pubchem.ncbi.nlm.nih.gov/compound/190
@@ -175,7 +178,100 @@
         return { name: "caffeine", atoms: atoms, bonds: bonds };
     }
 
-    var MOLECULES = [benzene(), adenine(), caffeine()];
+    // Unit vector at `deg` degrees in screen coordinates (y points down, so
+    // -90 is straight up). Used for zig-zag chains off a ring.
+    function step(p, deg) {
+        var r = deg * Math.PI / 180;
+        return [p[0] + Math.cos(r), p[1] + Math.sin(r)];
+    }
+
+    // Pyrimidine ring (cytosine, thymine), standard nucleobase orientation:
+    // v0=C4 top, v1=C5, v2=C6, v3=N1 bottom (the sugar side), v4=C2, v5=N3.
+    function pyrimidine() {
+        var h = hexagon(0, 0);
+        return { C4: h[0], C5: h[1], C6: h[2], N1: h[3], C2: h[4], N3: h[5], c: [0, 0] };
+    }
+
+    function cytosine() {
+        // PubChem CID 597, https://pubchem.ncbi.nlm.nih.gov/compound/597
+        // 1H-tautomer: N1-H, C2=O, N3=C4, C4-NH2, C5=C6.
+        var g = pyrimidine(), o2 = outward(g.C2, g.c), n4 = outward(g.C4, g.c);
+        var atoms = [
+            [g.N1[0], g.N1[1], "NH"], [g.C2[0], g.C2[1], ""], [g.N3[0], g.N3[1], "N"],
+            [g.C4[0], g.C4[1], ""], [g.C5[0], g.C5[1], ""], [g.C6[0], g.C6[1], ""],
+            [o2[0], o2[1], "O"], [n4[0], n4[1], "NH\u2082"]
+        ];
+        var c = g.c;
+        var bonds = [
+            [0, 1, 1, c], [1, 2, 1, c], [2, 3, 2, c], [3, 4, 1, c], [4, 5, 2, c], [5, 0, 1, c],
+            [1, 6, 2, null], [3, 7, 1, null]
+        ];
+        return { name: "cytosine", atoms: atoms, bonds: bonds };
+    }
+
+    function thymine() {
+        // PubChem CID 1135, https://pubchem.ncbi.nlm.nih.gov/compound/1135
+        // 5-methyluracil: N1-H, C2=O, N3-H, C4=O, C5=C6, methyl on C5.
+        var g = pyrimidine(), o2 = outward(g.C2, g.c), o4 = outward(g.C4, g.c), me = outward(g.C5, g.c);
+        var atoms = [
+            [g.N1[0], g.N1[1], "NH"], [g.C2[0], g.C2[1], ""], [g.N3[0], g.N3[1], "NH"],
+            [g.C4[0], g.C4[1], ""], [g.C5[0], g.C5[1], ""], [g.C6[0], g.C6[1], ""],
+            [o2[0], o2[1], "O"], [o4[0], o4[1], "O"], [me[0], me[1], ""]
+        ];
+        var c = g.c;
+        var bonds = [
+            [0, 1, 1, c], [1, 2, 1, c], [2, 3, 1, c], [3, 4, 1, c], [4, 5, 2, c], [5, 0, 1, c],
+            [1, 6, 2, null], [3, 7, 2, null], [4, 8, 1, null]
+        ];
+        return { name: "thymine", atoms: atoms, bonds: bonds };
+    }
+
+    function guanine() {
+        // PubChem CID 135398634, https://pubchem.ncbi.nlm.nih.gov/compound/135398634
+        // 9H-keto form: C6=O, N1-H, C2-NH2, C2=N3, C4=C5, N7=C8, N9-H.
+        var g = purine();
+        var o6 = outward(g.C6, g.hexC), n2 = outward(g.C2, g.hexC);
+        var atoms = [
+            [g.N1[0], g.N1[1], "NH"], [g.C2[0], g.C2[1], ""], [g.N3[0], g.N3[1], "N"],
+            [g.C4[0], g.C4[1], ""], [g.C5[0], g.C5[1], ""], [g.C6[0], g.C6[1], ""],
+            [g.N7[0], g.N7[1], "N"], [g.C8[0], g.C8[1], ""], [g.N9[0], g.N9[1], "NH"],
+            [o6[0], o6[1], "O"], [n2[0], n2[1], "H\u2082N"]
+        ];
+        var H = g.hexC, P = g.penC;
+        var bonds = [
+            [0, 5, 1, H], [0, 1, 1, H], [1, 2, 2, H], [2, 3, 1, H], [3, 4, 2, H], [4, 5, 1, H],
+            [4, 6, 1, P], [6, 7, 2, P], [7, 8, 1, P], [8, 3, 1, P],
+            [5, 9, 2, null], [1, 10, 1, null]
+        ];
+        return { name: "guanine", atoms: atoms, bonds: bonds };
+    }
+
+    function aspirin() {
+        // Acetylsalicylic acid, PubChem CID 2244, https://pubchem.ncbi.nlm.nih.gov/compound/2244
+        // Benzene ring; -O-C(=O)-CH3 on v0 (top), -COOH on v5 (ortho).
+        // Substituent bonds sit 120 degrees apart (sp2 zig-zag).
+        var h = hexagon(0, 0), c = [0, 0];
+        var oe = step(h[0], -90);   // ester oxygen
+        var ca = step(oe, -30);     // acetyl carbonyl carbon
+        var oa = step(ca, -90);     // acetyl C=O oxygen
+        var me = step(ca, 30);      // acetyl methyl
+        var cc = step(h[5], 210);   // carboxyl carbon
+        var oc = step(cc, -90);     // carboxyl C=O oxygen
+        var oh = step(cc, 150);     // carboxyl OH
+        var atoms = [];
+        for (var i = 0; i < 6; i++) { atoms.push([h[i][0], h[i][1], ""]); }
+        atoms.push([oe[0], oe[1], "O"], [ca[0], ca[1], ""], [oa[0], oa[1], "O"], [me[0], me[1], ""],
+                   [cc[0], cc[1], ""], [oc[0], oc[1], "O"], [oh[0], oh[1], "OH"]);
+        var bonds = [];
+        for (i = 0; i < 6; i++) { bonds.push([i, (i + 1) % 6, i % 2 === 0 ? 1 : 2, c]); }
+        bonds.push([0, 6, 1, null], [6, 7, 1, null], [7, 8, 2, null], [7, 9, 1, null],
+                   [5, 10, 1, null], [10, 11, 2, null], [10, 12, 1, null]);
+        return { name: "aspirin", atoms: atoms, bonds: bonds };
+    }
+
+    // Seven structures, one copy each: DNA bases (Adi's DNA-repair work),
+    // two drug-like molecules and the coffee.
+    var MOLECULES = [benzene(), adenine(), guanine(), cytosine(), thymine(), caffeine(), aspirin()];
 
     // ---- Canvas ------------------------------------------------------------
     var canvas = document.createElement("canvas");
@@ -364,9 +460,15 @@
         };
     }
 
-    // How many molecules: "more frequent" (Adi, 2026-12-17) -> each of the
-    // three structures twice, as many as fit on the free paper.
-    var COPIES = 2;
+    // How many: "more frequent" then "more kinds" (Adi, 2026-12-17) -> one
+    // of each of the seven structures, as many as fit on the free paper.
+    // The list is shuffled per page view so a narrow screen that only fits a
+    // few still shows a different few each time (Fisher-Yates shuffle).
+    var COPIES = 1;
+    for (var si = MOLECULES.length - 1; si > 0; si--) {
+        var sj = Math.floor(Math.random() * (si + 1)), st = MOLECULES[si];
+        MOLECULES[si] = MOLECULES[sj]; MOLECULES[sj] = st;
+    }
 
     function layout() {
         var next = [];
