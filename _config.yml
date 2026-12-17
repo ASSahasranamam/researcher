@@ -28,6 +28,10 @@ exclude:
   - cvBackup.md
   - README.md
   - .idea
+  # Impeccable design-skill records (product/design context), not pages.
+  - PRODUCT.md
+  - DESIGN.md
+  - .impeccable
 
 # Note: _posts is NOT listed here. Listing it made Jekyll also render each
 # post as a plain page at a literal "/:categories/:year/..." URL.

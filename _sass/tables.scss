@@ -1,38 +1,63 @@
-/* Tables (used heavily in the AACR write-up). Colours now come from
- * the shared tokens in vars.scss instead of local greys. */
+/*
+ * Tables (the AACR write-up uses several).
+ * Set like a results table pasted into a notebook: an ink rule above
+ * and below the header, hairlines between rows, no vertical rules.
+ * Removing vertical rules and keeping horizontal ones follows the
+ * "booktabs" convention for scientific tables.
+ *   Source: Simon Fear, booktabs package documentation, sec. 2
+ *   https://ctan.org/pkg/booktabs
+ * Header cells use the label face so the column names read as
+ * pre-printed field names.
+ */
 table {
-    margin: 1.5em 0;
+    margin: 1.75em 0;
     font-size: 0.95em;
     line-height: 1.45;
     border-collapse: collapse;
     width: 100%;
-    padding: 0;
+    border-top: 2px solid $ink;
+    border-bottom: 2px solid $ink;
+}
+table thead tr {
+    border-bottom: 1px solid $ink;
 }
 table tr {
     border-top: 1px solid $rule;
-    background-color: $surface;
-    margin: 0;
-    padding: 0;
+    background-color: $sheet;
+}
+table tbody tr:first-child {
+    border-top: 0;
 }
 table tr:nth-child(2n) {
     background-color: $surface-sunken;
 }
-table tr th {
-    font-weight: bold;
-    border: 1px solid $rule;
+table th {
+    font-family: $font-label;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     text-align: left;
-    margin: 0;
-    padding: 6px 13px;
+    padding: 8px 12px 6px;
+    vertical-align: bottom;
 }
-table tr td {
-    border: 1px solid $rule;
+table td {
     text-align: left;
-    margin: 0;
-    padding: 6px 13px;
+    padding: 7px 12px;
+    vertical-align: top;
 }
-table tr th :first-child, table tr td :first-child {
+table th :first-child, table td :first-child {
     margin: 0;
 }
-table tr th :last-child, table tr td :last-child {
+table th :last-child, table td :last-child {
     margin: 0;
+}
+
+// Wide tables scroll inside themselves on phones instead of widening
+// the page (no horizontal page scroll at 390px).
+@media (max-width: $med-width) {
+    table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.9em;
+    }
 }
