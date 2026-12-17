@@ -1,14 +1,3 @@
-/*
- * Tables (the AACR write-up uses several).
- * Set like a results table pasted into a notebook: an ink rule above
- * and below the header, hairlines between rows, no vertical rules.
- * Removing vertical rules and keeping horizontal ones follows the
- * "booktabs" convention for scientific tables.
- *   Source: Simon Fear, booktabs package documentation, sec. 2
- *   https://ctan.org/pkg/booktabs
- * Header cells use the label face so the column names read as
- * pre-printed field names.
- */
 table {
     margin: 1.75em 0;
     font-size: 0.95em;
@@ -52,8 +41,6 @@ table th :last-child, table td :last-child {
     margin: 0;
 }
 
-// Wide tables scroll inside themselves on phones instead of widening
-// the page (no horizontal page scroll at 390px).
 @media (max-width: $med-width) {
     table {
         display: block;

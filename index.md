@@ -2,16 +2,6 @@
 layout: default
 ---
 
-{% comment %}
-  Home page facts are kept in step with Adi's CV PDF
-  the v2 CV PDF (supplied 2026-12-17), which is
-  also the source for /cv (cv.md). Each edited block below names the CV
-  section it draws on. The personal paragraph (coffee, chess, racing) and the
-  Bookmarks list are Adi's own words and are not in the CV, so they are
-  unchanged. Liquid comments are stripped at build time and never ship.
-  Ref: https://shopify.github.io/liquid/tags/template/#comment
-{% endcomment %}
-
 ## About Me
 
 <img class="profile-picture" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 600px) 320px, 100vw" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
@@ -20,20 +10,8 @@ Hi! I'm **Adithya Subramanian Sahasranamam**.
 
 Call me, *Adi*.
 
-{% comment %}
-  Source: CV "Professional Summary" and the MSK entry under "Research
-  Experience" (Higginson Lab; MD + alchemical FEP; E(3)-equivariant networks
-  and pocket-encoder transformers; DDR kinases and repair proteins ATR, ATM,
-  DNA-PKcs, Ligase IV, Rad51, Ku70/80; project manager for the DDR programs).
-{% endcomment %}
 I'm a computational biologist, ML engineer and project manager in the Higginson Lab at **Memorial Sloan Kettering**, working where **radiation oncology meets drug design** — DNA repair as a target, not an afterthought. Most of my day is selective inhibitors and degraders against the DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80): **physics-based simulation** (molecular dynamics, alchemical free-energy calculations) to rank what binds, **geometric deep learning** (E(3)-equivariant networks, custom pocket-encoder transformers) to propose what to make next, and running the programs that take those designs from the screen to the bench.
 
-{% comment %}
-  Source: CV "Professional Summary" (dual CS + Biology background; TDD,
-  CI/CD, GPU/HPC) and "Education" (BS Biology & Computer Science, Valparaiso).
-  The old line "Before biology, I came up through software architecture" was
-  replaced: the CV shows the two degrees were earned together.
-{% endcomment %}
 I trained in **computer science and biology** together, so I still build like an engineer: GPU/HPC pipelines, equivariant and graph models for de novo design, FastAPI services, and test-driven code that survives handoff to someone else.
 
 Outside the lab, I'm a coffee enthusiast chasing the perfect pour-over, and I find clarity on the water, in the mountains and over a board of chess. When I need speed instead of stillness, NASCAR & F1 scratch that itch.
@@ -51,13 +29,6 @@ Collaborations and questions welcome.
   </a>
 </div>
 
-{% comment %}
-  Research interests: Adi's original, general wording (restored
-  2026-12-17 at Adi's request). These are kept independent of any one
-  application: the PR 3 version had been tailored to a specific lab
-  posting (kinase dynamics/allostery) and Adi asked for it to be removed.
-  The factual CV content lives on /cv (cv.md).
-{% endcomment %}
 ## Research Interests
 
 - **AI for drug development** — generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.
@@ -75,8 +46,6 @@ First-in-class **dsDNA PROTAC** (NHEJ-P): near-complete **LIG4 degradation at ~1
 1. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [LIG4 dsDNA PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR 2026, *Cancer Research* 86(7_Supplement):238. [Write-up →](/blog/2026/04/01/aacr-2026-lig4-protac-poster.html)
 2. Helmuth, Richard, et al. "Integrin Activation as a Novel Therapeutic Strategy for Podocytopathies: FR-PO727." Journal of the American Society of Nephrology 33.11S (2022): 521.
 3. Subramanian Sahasranamam, Adithya. "The Role of Irak-1 Transcripts in Sepsis" (2021). Theses. 1843.
-
-
 
 ## Bookmarks
 

@@ -6,32 +6,6 @@ wide: true
 description: "CV of Adithya Subramanian Sahasranamam: computational biophysics, geometric deep learning and DDR-kinase inhibitor and degrader programs at Memorial Sloan Kettering."
 ---
 
-{% comment %}
-  ==========================================================================
-  SOURCE OF TRUTH FOR THIS PAGE
-  --------------------------------------------------------------------------
-  Every fact on this page is transcribed from Adi's CV PDF
-  the v2 CV PDF (2 pages, supplied 2026-12-17).
-  Each block below carries a "Source:" note naming the CV section it was
-  copied from, so the page can be re-checked against the PDF line by line.
-
-  Deliberate differences from the PDF (website-only choices):
-    * The phone number in the PDF header is NOT published here. The site has
-      never shown it, and a public page is scraped by bots; email + LinkedIn
-      + GitHub are the contact routes.
-    * The AACR abstract title links to its DOI (10.1158/1538-7445.AM2026-238)
-      and to the blog write-up; the PDF prints the same citation unlinked.
-    * Layout (margin headings, sidebar) comes from the lab-notebook theme in
-      _sass/_style.scss (.cv-layout / .cv-main / .cv-sidebar); only the
-      content changed in this revision.
-
-  These Liquid comment blocks: Jekyll strips them at
-  build time, so none of this text ships in the HTML.
-  Ref: https://shopify.github.io/liquid/tags/template/#comment
-  ==========================================================================
-{% endcomment %}
-
-{% comment %} Source: CV header (name line + contact line). Phone omitted on purpose, see above. {% endcomment %}
 <div class="cv-contact" markdown="1">
 ## Adithya &ldquo;Adi&rdquo; Subramanian Sahasranamam
 
@@ -43,23 +17,10 @@ New York, NY | adi.sahasranamam@gmail.com | [LinkedIn](https://linkedin.com/in/a
 <div class="cv-layout" markdown="1">
 <div class="cv-main" markdown="1">
 
-{% comment %}
-  Source: CV section "PROFESSIONAL SUMMARY", minus its closing clause
-  ("seeking to investigate protein conformational dynamics and kinase
-  allostery ..."). That clause targeted one specific lab application; Adi
-  asked (2026-12-17) for the site's interests to stay general, so it is
-  left out here on purpose. Everything else is the PDF's wording.
-{% endcomment %}
 ## Professional Summary
 
 Computational biologist, ML engineer, and project manager with 6+ years of experience architecting end-to-end physics-based simulation and deep learning workflows spanning structural/genomic analysis, de novo ligand design, and experimental integration. Currently at Memorial Sloan Kettering Cancer Center, combining molecular dynamics, alchemical free-energy calculations (FEP), and foundational geometric deep learning (E(3)-equivariant networks, custom pocket-encoder transformers) to engineer selective inhibitors and degraders against oncology DDR kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80). Dual CS + Biology background with production scientific software engineering rigor (TDD, CI/CD, GPU/HPC).
 
-{% comment %}
-  Source: CV section "RESEARCH EXPERIENCE". The PDF titles this section
-  "Research Experience" (the old page said "Work Experience"), and drops the
-  "[Lead Computational Scientist]" bracket from the MSK job title; both
-  follow the PDF here.
-{% endcomment %}
 ## Research Experience
 
 ### Research Technician (Computational Biology)
@@ -94,11 +55,6 @@ Advisors: Dr. Nan Gao, Dr. Patrick Morcillo & Dr. Dirk Bucher
 
 ---
 
-{% comment %}
-  Source: CV section "PUBLICATIONS", same order as the PDF ([1] AACR 2026,
-  [2] JASN 2022). DOI for [1]: Cancer Res 86(7_Supplement):238,
-  https://doi.org/10.1158/1538-7445.AM2026-238 (the link the site already used).
-{% endcomment %}
 ## Publications
 
 1. Pandey, M., Subramanian Sahasranamam, A., Higginson, D. [Abstract 238: Targeted degradation of DNA ligase IV through a double-stranded DNA-based PROTAC for precision radiosensitization](https://doi.org/10.1158/1538-7445.AM2026-238). AACR Annual Meeting 2026. *Cancer Research* 86(7_Supplement):238 (2026). Near-complete LIG4 degradation at ~10 nM in U2OS and HeLa, with RPE1 and HEK293T spared; suppresses NHEJ repair without activating HR; enhances radiosensitization. [Write-up →](/blog/2026/04/01/aacr-2026-lig4-protac-poster.html)
@@ -106,7 +62,6 @@ Advisors: Dr. Nan Gao, Dr. Patrick Morcillo & Dr. Dirk Bucher
 
 ---
 
-{% comment %} Source: CV section "EDUCATION". The MS now carries the "(Computational Biology)" track the PDF names. {% endcomment %}
 ## Education
 
 **Master of Science in Biology (Computational Biology)** | New Jersey Institute of Technology | Newark, NJ | *Jan 2019 – May 2021*<br>
@@ -117,7 +72,6 @@ Advisors: Dr. Nan Gao, Dr. Patrick Morcillo & Dr. Dirk Bucher
 
 ---
 
-{% comment %} Source: CV section "CERTIFICATIONS" (unchanged from the previous page). {% endcomment %}
 ## Certifications
 
 **Introduction to Molecular Modeling in Drug Discovery**<br>
@@ -128,22 +82,6 @@ Memorial Sloan Kettering Cancer Center, 2022
 
 </div>
 
-{% comment %}
-  Skills sidebar = the previous site list (kept at Adi's request, 2026-12-17)
-  MERGED with the "TECHNICAL SKILLS" section of
-  the v2 CV PDF. Items the CV adds or sharpens:
-    - Test-Driven Dev. (TDD)                        -> Programming & Development
-    - Hugging Face, scikit-learn, SciPy;
-      E(3)-Equivariant & Graph NNs;
-      Foundational Model Architecture;
-      Transformers, Diffusion & RL                  -> AI/ML & Geometric Deep Learning
-    - Molecular Dynamics & FEP; MM-GBSA/PBSA;
-      Pocket Selectivity & QSAR/ADMET;
-      De Novo Inhibitor/Degrader Design             -> Structural Biology & Drug Discovery
-    - Variant Calling (GATK) & NGS                  -> already listed under Bioinformatics
-    - Cell & Tissue Culture; ELISA & Immunoassays   -> Wet-Lab Techniques
-  Every other item is the pre-existing site list, unchanged.
-{% endcomment %}
 <div class="cv-sidebar" markdown="1">
 
 ## Technical Skills
