@@ -1,11 +1,14 @@
 /*
  * molecules.js -- "sometimes chemistry" layer for the particle background.
  * ---------------------------------------------------------------------------
- * Every so often (first after ~5 s, then every 12-20 s) a small skeletal
- * formula fades in on the graph paper, in the same signature blue and the
- * same dot + thin-line style as the tsParticles network, as if the drifting
- * points had briefly clicked together into a molecule. It holds, then fades
- * back out. One molecule at a time, never over the writing column.
+ * Small skeletal formulas (each structure twice, as many as fit) draw themselves onto the free graph paper
+ * shortly after the page loads, in the same signature blue and the same
+ * dot + thin-line style as the tsParticles network, and then stay (Adi's
+ * call, 2026-12-17: "keep them constant"), bobbing slightly. They never sit
+ * behind the writing column, the margin headings or the masthead; after a
+ * scroll or resize, one whose patch gets covered moves to free paper.
+ * They prefer the side gutters, which nothing scrolls over, so on a desktop
+ * screen they do not move or disappear at all.
  *
  * The three molecules are picked for Adi:
  *   - Benzene      : the archetypal aromatic ring (Kekule structure).
@@ -26,7 +29,7 @@
  * script does nothing at all when the visitor asks for reduced motion
  * (WCAG 2.2 SC 2.3.3, https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html;
  * media query: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
- * It also pauses while the tab is hidden (Page Visibility API,
+ * Its animation loop also stops while the tab is hidden (Page Visibility API,
  * https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API).
  *
  * Plain ES5-style JavaScript, no dependencies, so Jekyll serves it as-is.
@@ -200,8 +203,19 @@
     // section headings, and the masthead holds the name and nav, so those
     // rectangles are avoided too. If nothing fits (phones, where the sheet is
     // full width) this round is skipped.
-    function blockedRects() {
+    // gutterOnly: block the sheet's whole column, top to bottom, so a
+    // molecule can only sit in the side gutters. Those never scroll under
+    // anything, so a molecule placed there can stay put for good.
+    function blockedRects(gutterOnly) {
         var rects = [], pad = 14;
+        if (gutterOnly) {
+            var col = document.querySelector("header.page") || document.getElementById("main");
+            if (col) {
+                var c = col.getBoundingClientRect();
+                rects.push({ l: c.left - pad, r: c.right + pad, t: -1e5, b: 1e5 });
+            }
+            return rects;
+        }
         function add(r) { rects.push({ l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad }); }
         var sheet = document.getElementById("main");
         if (sheet) {
@@ -223,8 +237,8 @@
     // Scan the viewport on a coarse grid, keep every position whose box
     // clears all blocked rectangles, and pick one at random. A scan (rather
     // than a few random tries) never misses a narrow free strip.
-    function freeSpot(wPx, hPx) {
-        var rects = blockedRects(), edge = 12, step = 12, spots = [];
+    function freeSpot(wPx, hPx, extra, gutterOnly) {
+        var rects = blockedRects(gutterOnly).concat(extra || []), edge = 12, step = 12, spots = [];
         for (var y = edge; y + hPx <= Hgt - edge; y += step) {
             for (var x = edge; x + wPx <= W - edge; x += step) {
                 var clear = true;
@@ -306,81 +320,129 @@
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     }
 
-    // ---- Timeline ----------------------------------------------------------
-    // fade/build in 1.6 s -> hold 4 s -> fade out 1.6 s, then wait 12-20 s.
-    var BUILD = 1600, HOLD = 4000, FADE = 1600;
-    var current = null, lastIndex = -1, timer = null, raf = null;
+    // ---- Placement and lifetime -------------------------------------------
+    // Adi asked for the molecules to stay on screen ("keep them constant",
+    // "don't have to disappear"), so they are all placed at once, each on its own patch of free paper,
+    // and they stay. Each one draws itself in once (1.6 s), then only bobs a
+    // few pixels, like the particles breathing. The canvas is fixed to the
+    // window while the page scrolls under it, so after a scroll or resize a
+    // molecule whose patch is now covered (by the sheet, a margin heading or
+    // the masthead) fades out and redraws itself on free paper elsewhere.
+    var BUILD = 1600, FADE = 700;
+    var placed = [], raf = null, checkTimer = null;
 
-    function schedule(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(spawn, ms);
-    }
-
-    function spawn() {
-        if (document.hidden) { schedule(4000); return; }
-        var idx;
-        do { idx = Math.floor(Math.random() * MOLECULES.length); } while (idx === lastIndex && MOLECULES.length > 1);
-        var m = MOLECULES[idx];
-        // px per bond: margin-doodle size, a little larger on wide screens
-        // (20-24px at 1440px wide, up to 30-34px on a 2560px monitor).
-        var scale = Math.min(30, Math.max(20, W / 72)) + Math.random() * 4;
-        // Bounding box of this molecule in bond units, padded half a bond for
-        // labels and the small rotation, then scaled to pixels.
+    function sizeOf(m, scale) {
         var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
         for (var i = 0; i < m.atoms.length; i++) {
             x0 = Math.min(x0, m.atoms[i][0]); x1 = Math.max(x1, m.atoms[i][0]);
             y0 = Math.min(y0, m.atoms[i][1]); y1 = Math.max(y1, m.atoms[i][1]);
         }
-        var wPx = (x1 - x0 + 1) * scale, hPx = (y1 - y0 + 1) * scale;
-        var spot = freeSpot(wPx, hPx);
-        if (!spot) { schedule(6000); return; } // no free paper right now (narrow screen, or scrolled into a full-width block)
-        lastIndex = idx;
-        current = {
-            m: m,
+        // padded half a bond each side for labels and the small rotation
+        return { x0: x0, y0: y0, w: (x1 - x0 + 1) * scale, h: (y1 - y0 + 1) * scale };
+    }
+
+    function boxOf(p) { return { l: p.bx - 10, r: p.bx + p.w + 10, t: p.by - 10, b: p.by + p.h + 10 }; }
+
+    // Put molecule `m` on free paper, avoiding the other placed molecules.
+    function place(m, others) {
+        // px per bond: margin-doodle size, a little larger on wide screens
+        // (20-24px at 1440px wide, up to 30-34px on a 2560px monitor).
+        var scale = Math.min(30, Math.max(20, W / 72)) + Math.random() * 4;
+        var sz = sizeOf(m, scale);
+        // Prefer the side gutters (permanent spots); fall back to the margin
+        // left of the red rule, which can scroll under a heading (recheck()).
+        var gutter = true, spot = freeSpot(sz.w, sz.h, others.map(boxOf), true);
+        if (!spot) { gutter = false; spot = freeSpot(sz.w, sz.h, others.map(boxOf), false); }
+        if (!spot) { return null; } // no free paper (phones): skip this one
+        return {
+            gutter: gutter,
+            m: m, scale: scale, w: sz.w, h: sz.h, bx: spot[0], by: spot[1],
             // origin so that the bounding box lands on the chosen spot
-            x: spot[0] + (0.5 - x0) * scale, y: spot[1] + (0.5 - y0) * scale,
-            scale: scale, rot: (Math.random() - 0.5) * 0.4, t0: performance.now()
+            x: spot[0] + (0.5 - sz.x0) * scale, y: spot[1] + (0.5 - sz.y0) * scale,
+            rot: (Math.random() - 0.5) * 0.4, phase: Math.random() * Math.PI * 2,
+            t0: performance.now(), out: 0 // out > 0: time the fade-out started
         };
+    }
+
+    // How many molecules: "more frequent" (Adi, 2026-12-17) -> each of the
+    // three structures twice, as many as fit on the free paper.
+    var COPIES = 2;
+
+    function layout() {
+        var next = [];
+        for (var c = 0; c < COPIES; c++) {
+            for (var i = 0; i < MOLECULES.length; i++) {
+                var p = place(MOLECULES[i], next);
+                if (p) { next.push(p); }
+            }
+        }
+        placed = next;
         if (!raf) { raf = requestAnimationFrame(frame); }
     }
+
+    // After scroll/resize: fade out any molecule whose patch is now covered
+    // or off-screen; a faded molecule is placed again on free paper.
+    function recheck() {
+        var rects = blockedRects();
+        for (var i = 0; i < placed.length; i++) {
+            var p = placed[i], b = boxOf(p), hit = b.r > W || b.b > Hgt;
+            // Gutter molecules only move if a resize pushed the sheet onto them.
+            if (p.gutter && !hit) {
+                var g = blockedRects(true)[0];
+                hit = !!g && b.l < g.r && b.r > g.l;
+            }
+            if (p.gutter) { if (hit && !p.out) { p.out = performance.now(); } continue; }
+            for (var j = 0; j < rects.length && !hit; j++) {
+                var q = rects[j];
+                if (b.l < q.r && b.r > q.l && b.t < q.b && b.b > q.t) { hit = true; }
+            }
+            if (hit && !p.out) { p.out = performance.now(); }
+        }
+        if (!raf) { raf = requestAnimationFrame(frame); }
+    }
+    function scheduleRecheck() { clearTimeout(checkTimer); checkTimer = setTimeout(recheck, 150); }
+    window.addEventListener("scroll", scheduleRecheck, { passive: true });
+    window.addEventListener("resize", scheduleRecheck);
 
     function frame(now) {
         raf = null;
         ctx.clearRect(0, 0, W, Hgt);
-        if (!current) { return; }
-        // rAF's timestamp is the start of the frame, which can be slightly
-        // earlier than the performance.now() taken in spawn(); clamp so the
-        // first frame is never "negative time" (that read as alpha <= 0 and
-        // ended the molecule before it was drawn).
-        var t = Math.max(0, now - current.t0);
-        var progress = Math.min(1, t / BUILD);
-        var alpha = t < BUILD ? progress : t < BUILD + HOLD ? 1 : 1 - (t - BUILD - HOLD) / FADE;
-        if (t >= BUILD + HOLD + FADE) { // finished fading out (not alpha <= 0: alpha is also 0 on the first frame)
-            current = null;
-            ctx.clearRect(0, 0, W, Hgt);
-            schedule(12000 + Math.random() * 8000);
-            return;
+        for (var i = 0; i < placed.length; i++) {
+            var p = placed[i];
+            if (p.out && now - p.out >= FADE) {
+                // Faded out: find it a new home, away from the others.
+                var others = placed.filter(function (o) { return o !== p; });
+                var q = place(p.m, others);
+                if (q) { placed[i] = q; p = q; } else { placed.splice(i, 1); i--; continue; }
+            }
+            // rAF's timestamp can be a little earlier than performance.now()
+            // taken when the molecule was placed; clamp to avoid negative time.
+            var t = Math.max(0, now - p.t0);
+            var progress = Math.min(1, t / BUILD);
+            var alpha = p.out ? Math.max(0, 1 - (now - p.out) / FADE) : progress;
+            // Gentle bob: +/-3px over ~9 s, no net drift, so it never wanders
+            // onto the text.
+            var bob = Math.sin(now / 1400 + p.phase) * 3;
+            drawMolecule(p.m, p.x, p.y + bob, p.scale, p.rot, progress, alpha);
         }
-        // Slow drift, matching the particles' gentle motion.
-        drawMolecule(current.m, current.x + t * 0.004, current.y - t * 0.003, current.scale, current.rot, progress, alpha);
-        raf = requestAnimationFrame(frame);
+        if (placed.length && !document.hidden) { raf = requestAnimationFrame(frame); }
     }
 
     document.addEventListener("visibilitychange", function () {
-        if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
-        else if (!document.hidden && current) { raf = requestAnimationFrame(frame); }
+        if (!document.hidden && placed.length && !raf) { raf = requestAnimationFrame(frame); }
     });
 
-    // Debug/preview hook: ?molecule=caffeine (or benzene/adenine) shows that
-    // molecule right away, so the effect can be checked without waiting.
+    // Preview hook: ?molecule=caffeine (or benzene/adenine) shows only that
+    // molecule, so one structure can be checked on its own.
     var q = /[?&]molecule=([a-z]+)/.exec(window.location.search);
     if (q) {
         for (var k = 0; k < MOLECULES.length; k++) {
-            if (MOLECULES[k].name === q[1]) { lastIndex = -1; MOLECULES = [MOLECULES[k]]; }
+            if (MOLECULES[k].name === q[1]) { MOLECULES = [MOLECULES[k]]; }
         }
     }
-    // Start only after "load", so the stylesheet and web fonts have laid the
-    // page out and the blocked rectangles are measured correctly.
-    function start() { schedule(q ? 300 : 5000); }
+    // Start after "load", so the stylesheet and web fonts have laid the page
+    // out and the blocked rectangles are measured correctly; then wait a beat
+    // (1.2 s) so the molecules draw in after the page has settled.
+    function start() { setTimeout(layout, q ? 300 : 1200); }
     if (document.readyState === "complete") { start(); } else { window.addEventListener("load", start); }
 })();

@@ -40,6 +40,16 @@ html {
     margin: 0;
     padding: 0;
     -webkit-text-size-adjust: 100%;
+    // Fluid root size: 16px up to ~1450px-wide windows, then growing with
+    // the window to a 20px cap (reached at ~2180px). Every size on the site
+    // is in rem or ch, so the whole notebook page (column, margin, type,
+    // portrait) scales together on large monitors instead of sitting as a
+    // narrow strip in the middle (Adi, 2026-12-17, on a 2560px screen).
+    // max() keeps the user's own browser font-size setting as the floor
+    // (1rem = their default), so this never shrinks text below it.
+    // Refs: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+    //       https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+    font-size: unquote("clamp(1rem, 0.55vw + 0.5rem, 1.25rem)");
     // Themed scrollbar (Impeccable craft floor: browser surfaces carry
     // the design). Source: MDN scrollbar-color
     // https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
