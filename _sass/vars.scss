@@ -114,7 +114,12 @@ $step-3: 2.75rem;     // 44px  post title / CV name (condensed face)
 
 // Reading measure: 45-75 characters per line.
 //   Source: Bringhurst, The Elements of Typographic Style, sec. 2.1.2
-$measure: 66ch;
+// 72ch (was 66ch): still inside Bringhurst's range, and together with
+// $page-max below it makes the text fill the white sheet. At 66ch in a
+// 74rem page the lines stopped ~200px short of the sheet's right edge,
+// leaving an empty white strip (reported by Adi, 2026-12-17).
+// Measured in Chromium: 1ch of Literata at 17.6px = 10.2px, so 72ch = 735px.
+$measure: 72ch;
 
 /* ---------- Notebook geometry ------------------------------------ */
 
@@ -128,7 +133,11 @@ $writing-start: 16.5rem; // where the column text begins
 $section-gap: 3.25rem;
 
 // Page widths. unquote() stops Ruby Sass evaluating min() itself.
-$page-max: unquote("min(100% - 32px, 74rem)");
+// $page-max is sized so the writing column equals the measure:
+//   16.5rem ($writing-start, 264px) + 735px (72ch) + 48px right padding
+//   = 1047px, rounded up to 66rem (1056px).
+// Was 74rem, which left the column ~200px wider than any paragraph.
+$page-max: unquote("min(100% - 32px, 66rem)");
 $page-max-wide: unquote("min(100% - 32px, 84rem)");
 
 // Breakpoint below which the margin collapses into the column.
