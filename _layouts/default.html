@@ -1,138 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+    {%- comment -%}
+      Page title: "Page · Site" on inner pages so tabs, bookmarks and search
+      results are distinguishable (previously every page was just the
+      site title). Source: Nielsen heuristic 1, visibility of system status,
+      https://www.nngroup.com/articles/ten-usability-heuristics/
+    {%- endcomment -%}
+    {% if page.title %}
+        {% assign full_title = page.title | append: " · " | append: site.title %}
+    {% else %}
+        {% assign full_title = site.title %}
+    {% endif %}
+    <title>{{ full_title }}</title>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="blog, accent, {{ site.author }}, {{ site.title }}, jekyll">
     <meta name="author" content="{{ site.author }}">
     {% if page.url == "/404.html" %}
-        <meta http-equiv="refresh" content="5; url=/">
+        <meta name="robots" content="noindex">
     {% endif %}
+    {%- comment -%}
+      Description: page front matter `description`, then a post's
+      `summary`, then the site-wide description in _config.yml.
+      The old template rendered an empty description on every page
+      because _config.yml had none.
+    {%- endcomment -%}
     {% if page.description %}
         {% assign desc = page.description %}
+    {% elsif page.summary %}
+        {% assign desc = page.summary %}
     {% else %}
         {% assign desc = site.description %}
     {% endif %}
-    {% if page.url %}
-        {% assign url = site.url | append: site.baseurl | append: page.url %}
+    {% assign url = site.url | append: site.baseurl | append: page.url %}
+    {% if page.image %}
+        {% assign share_image = site.url | append: site.baseurl | append: page.image %}
     {% else %}
-        {% assign url = site.url | append: site.baseurl | append: page.url %}
+        {% assign share_image = site.url | append: site.baseurl | append: site.og_image %}
     {% endif %}
-    <meta name="description" content="{{ desc }}">
-    <link href='https://fonts.googleapis.com/css?family=Inconsolata:400,700' rel='stylesheet' type='text/css'>
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="/feed.xml" />
+    <meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
+    <link rel="canonical" href="{{ url }}">
+
+    <!-- Favicon: a small SVG monogram in the signature blue. -->
+    <link rel="icon" href="{{ site.baseurl }}/favicon.svg" type="image/svg+xml">
+    <!-- Browser UI (mobile address bar) takes the paper colour. -->
+    <meta name="theme-color" content="#fbfcfc">
+
+    {%- comment -%}
+      Fonts for the "Lab notebook" design:
+        Literata (reading face, variable opsz 7-72, weights 400-700 + italic)
+          https://fonts.google.com/specimen/Literata
+        Barlow Condensed (label face: headings, nav, dates; 500/600)
+          https://fonts.google.com/specimen/Barlow+Condensed
+      Source Serif 4 and Inconsolata from the previous design are no
+      longer requested. preconnect shortens the first font request and
+      display=swap avoids invisible text while fonts load.
+      Source: web.dev, "Optimize WebFont loading and rendering"
+      https://web.dev/articles/optimize-webfont-loading
+    {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-    {% if site.favicon %}
-        <link rel="icon" type="image/ico" href="{{ site.favicon_location }}">
-        <link rel="shortcut-icon" type="image/ico" href="{{ site.favicon_location }}">
-    {% endif %}
-    {% if site.twitter_username %}
-        <link rel="author" href="https://twitter.com/{{ site.twitter_username }}">
-    {% endif %}
-    <!-- Facebook Open Graph -->
-    <meta name="og:description" content="{{ desc }}">
-    <meta name="og:title" content="{{ site.title }}">
-    <meta name="og:url" content="{{ url }}">
-    <meta name="og:type" content="article">
-    {% if site.og_image %}
-        <meta name="og:image" content="{{ site.og_image }}">
-    {% endif %}
-    {% if site.facebook_id %}
-        <meta name="fb:admins" content="{{ site.facebook_id }}">
-    {% endif %}
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ site.title }}">
-    <meta name="twitter:description" content="{{ desc }}">
-    <meta name="twitter:url" content="{{ url }}">
-    {% if site.twitter_image %}
-        <meta name="twitter:image" content="{{ site.twitter_image }}">
-    {% else %}
-        <meta name="twitter:image" content="{{ site.profile_picture }}">
-    {% endif %}
+
+    {%- comment -%}
+      Open Graph / Twitter cards. The old tags used name="og:*", which
+      Facebook and LinkedIn ignore; Open Graph requires property="og:*".
+      Source: The Open Graph protocol, https://ogp.me/
+      og:title is now the page title so a shared AACR post previews with
+      its own title and poster image (set via `image:` front matter).
+    {%- endcomment -%}
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+    <meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+    <meta property="og:url" content="{{ url }}">
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:image" content="{{ share_image }}">
+    <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+    <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+    <meta name="twitter:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+    <meta name="twitter:image" content="{{ share_image }}">
 </head>
-<body>
-    <div id="tsparticles"></div>
+<body{% if page.wide %} class="page-wide"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Decorative particle field; hidden from assistive technology. -->
+    <div id="tsparticles" aria-hidden="true"></div>
     <div class="wrapper">
-        <div class="navbar container">
-            {% if site.ins_logo %}
-                <img id="ins-logo" src="{{ site.ins_logo }}" />
-            {% endif %}
-            <a id="author-name" class="alignable pull-left" href="{{ site.url }}{{ site.baseurl }}">{{ site.title }}</a>
-            <ul id="navlist" class="alignable pull-right navbar-ul">
-                {% for x in site.nav %}
-                    {% if x.name == "Resume" %}
-                        <li class="alignable pull-left nav-list"><a target="_blank" href="{{ x.link }}">{{ x.name }}</a>
-                    {% else %}
-                        <li class="alignable pull-left nav-list"><a href="{{ x.link }}">{{ x.name }}</a>
-                    {% endif %}
-                    {% if forloop.last == false %}
-                        /
-                    {% endif %}
-                        </li>
-                {% endfor %}
-            </ul>
-        </div>
-        <div style="clear:both"></div>
-        <hr>
-        {% if page.is_contact == true %}
-            <div class="container content contact">
-        {% else %}
-            <div class="container content">
-        {% endif %}
-                {{ content }}
-            </div>
+        {%- comment -%}
+          Masthead: the notebook page header. The handwritten name is the
+          owner's signature; the navigation sits on the same baseline,
+          above a double ink rule (drawn in _sass/_style.scss .masthead).
+        {%- endcomment -%}
+        <header class="page">
+            <nav class="masthead" aria-label="Main">
+                {% if site.ins_logo %}
+                    <img id="ins-logo" src="{{ site.ins_logo }}" alt="" />
+                {% endif %}
+                <a id="author-name" href="{{ site.url }}{{ site.baseurl }}/">{{ site.title }}</a>
+                {%- comment -%}
+                  aria-current marks the page you are on. A link is "current"
+                  when it is the page itself, or for /blog when you are on a post.
+                {%- endcomment -%}
+                <ul id="navlist" class="navbar-ul">
+                    {% for x in site.nav %}
+                        {% assign current = false %}
+                        {%- comment -%} Liquid cannot apply filters inside `if`, so build the variants first. {%- endcomment -%}
+                        {% assign link_html = x.link | append: ".html" %}
+                        {% assign link_slash = x.link | append: "/" %}
+                        {% if page.url == x.link or page.url == link_html or page.url == link_slash %}
+                            {% assign current = true %}
+                        {% elsif x.link == "/" and page.url == "/index.html" %}
+                            {% assign current = true %}
+                        {% elsif x.link == "/blog" and page.layout == "post" %}
+                            {% assign current = true %}
+                        {% endif %}
+                        <li class="nav-list"><a href="{{ x.link }}"{% if current %} aria-current="page"{% endif %}>{{ x.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </header>
+        {%- comment -%}
+          The entry: margin (graph paper, headings and dates) + red double
+          margin rule + white writing column. See _sass/_style.scss.
+        {%- endcomment -%}
+        <main id="main" class="page content">
+            {{ content }}
+        </main>
     </div>
     {% if site.footer == true %}
     <footer>
-        <hr />
-        <p style="text-align: center; margin-bottom: 10px">
-        <a href="{{ site.footer_url }}" style="color: black"><small>{{ site.footer_text }}</small></a>
-        </p>
+        <div class="page">
+            <a href="{{ site.footer_url }}">{{ site.footer_text }}</a>
+        </div>
     </footer>
     {% endif %}
 
+    {%- comment -%}
+      Particle background (tsParticles 2.12.0), kept from the original
+      design but made safe:
+      1. Loaded with `defer` at the end of <body> instead of render-blocking
+         in <head>.
+      2. Not started at all when the reader asks the OS for reduced motion.
+         Constant drifting motion can trigger vestibular symptoms.
+         Source: WCAG 2.2 SC 2.3.3 Animation from Interactions and
+         SC 2.2.2 Pause, Stop, Hide;
+         https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+         Source: MDN, prefers-reduced-motion
+         https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+      3. Guarded with `window.tsParticles` so a blocked CDN (ad blockers,
+         offline, outage) no longer throws "tsParticles is not defined".
+      4. Option names updated from the v1 style (line_linked, out_mode,
+         particles_nb, value_area) to the v2 names this version documents.
+         Source: tsParticles v2 options reference,
+         https://particles.js.org/docs/interfaces/tsParticles_Engine.Options_Interfaces_IOptions.IOptions.html
+      5. fpsLimit 60 and pauseOnBlur/pauseOnOutsideViewport keep it from
+         burning CPU in background tabs.
+    {%- endcomment -%}
+    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script>
-        tsParticles.load("tsparticles", {
-            particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: "#999999" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5, random: false },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#999999",
-                    opacity: 0.4,
-                    width: 1
+        window.addEventListener("DOMContentLoaded", function () {
+            var reduceMotion = window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduceMotion || !window.tsParticles) { return; }
+            window.tsParticles.load("tsparticles", {
+                fpsLimit: 60,
+                pauseOnBlur: true,
+                pauseOnOutsideViewport: true,
+                detectRetina: true,
+                particles: {
+                    // Restyled for the notebook: fewer, smaller, slower
+                    // points in the signature blue, joined by faint lines,
+                    // so the field reads as data plotted on graph paper.
+                    // The writing column is opaque, so points only show in
+                    // the margin and gutters and never cross the text.
+                    number: { value: 46, density: { enable: true, area: 1000 } },
+                    color: { value: "#166a8e" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.45 },
+                    size: { value: { min: 1.5, max: 2.5 } },
+                    links: {
+                        enable: true,
+                        distance: 140,
+                        color: "#166a8e",
+                        opacity: 0.22,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 0.6,
+                        direction: "none",
+                        random: false,
+                        straight: false,
+                        outModes: { default: "out" }
+                    }
                 },
-                move: {
-                    enable: true,
-                    speed: 2,
-                    direction: "none",
-                    random: false,
-                    straight: false,
-                    out_mode: "out",
-                    bounce: false
+                interactivity: {
+                    // "window": the canvas ignores pointer events (it sits under the
+                    // page), so hover is read from the window instead.
+                    detectsOn: "window",
+                    events: {
+                        onHover: { enable: true, mode: "repulse" },
+                        onClick: { enable: true, mode: "push" },
+                        resize: true
+                    },
+                    modes: {
+                        repulse: { distance: 100, duration: 0.4 },
+                        push: { quantity: 4 }
+                    }
                 }
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: { enable: true, mode: "repulse" },
-                    onclick: { enable: true, mode: "push" },
-                    resize: true
-                },
-                modes: {
-                    repulse: { distance: 100, duration: 0.4 },
-                    push: { particles_nb: 4 }
-                }
-            },
-            retina_detect: true
+            });
         });
     </script>
     {% if site.tracking_id and site.tracking_id != "" %}

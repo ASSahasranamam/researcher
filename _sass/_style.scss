@@ -1,400 +1,556 @@
 @import "vars";
 
 /*
- * Basic
+ * Layout and components: "Lab notebook" world
+ * ------------------------------------------------------------------
+ * Page anatomy (desktop):
+ *
+ *   graph-paper ground (body) ......................................
+ *   . [signature]                         ABOUT  BLOG  CV           .
+ *   . ============================================================= .  <- double ink rule (page header)
+ *   .  margin        ||  writing column (white)                     .
+ *   .  heading       ||  paragraph text at ~66ch                    .
+ *   .  (dates)       ||                                             .
+ *   ......................................................... footer
+ *
+ * The red "||" is the notebook's double margin rule. Section headings
+ * (h2) and entry dates are set in the margin, the way a notebook entry
+ * is labelled. Below $bp-margin the margin folds into the column.
+ *
+ * Layout technique: margin headings are absolutely positioned with
+ * `top: auto`, so they keep their static (in-flow) vertical position
+ * and line up with the first line of the entry they label, while the
+ * horizontal offset moves them into the margin. This is the
+ * "sidenote / marginal heading" pattern without extra markup.
+ *   Source: CSS 2.2 sec. 10.6.4, static position of absolutely
+ *   positioned elements, https://www.w3.org/TR/CSS22/visudet.html#abs-non-replaced-height
+ *   Source: Tufte CSS, margin notes, https://edwardtufte.github.io/tufte-css/
  */
 
+/* ---------- Base ------------------------------------------------- */
+
+// Widths include padding and borders, so .page's width is the real
+// outer width at every breakpoint.
+//   Source: MDN box-sizing https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html {
-    height: 100%;
     margin: 0;
     padding: 0;
+    -webkit-text-size-adjust: 100%;
+    // Themed scrollbar (Impeccable craft floor: browser surfaces carry
+    // the design). Source: MDN scrollbar-color
+    // https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
+    scrollbar-color: rgba(22, 106, 142, 0.45) $paper;
 }
+
 body {
     margin: 0;
-    font-family: "Inconsolata";
-    height: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: $paper;
+    // Quadrille ground: minor rule every cell, major rule every 5 cells.
+    // Impeccable's floor allows a grid ground only when a real measuring
+    // surface is under it; graph paper *is* that surface here.
+    //   Source: Impeccable reference/craft-floor.md ("two-axis grid
+    //   overlays need an actual canvas, map, blueprint, or measuring tool")
+    background-image:
+        linear-gradient(to right, $grid-major 1px, transparent 1px),
+        linear-gradient(to bottom, $grid-major 1px, transparent 1px),
+        linear-gradient(to right, $grid-minor 1px, transparent 1px),
+        linear-gradient(to bottom, $grid-minor 1px, transparent 1px);
+    background-size:
+        ($grid-cell * 5) ($grid-cell * 5),
+        ($grid-cell * 5) ($grid-cell * 5),
+        $grid-cell $grid-cell,
+        $grid-cell $grid-cell;
+    // The grid is pinned to the page, not the viewport, so it scrolls
+    // with the paper like a real sheet.
+    background-position: -1px -1px;
 }
+
 a {
+    color: $link;
     text-decoration: none;
-    color: $accent;
 }
 a:hover {
-    text-decoration: underline;
+    color: $link-strong;
 }
+
+// Keyboard focus: a 2px ink-blue ring offset from the element.
+//   Source: WCAG 2.2 SC 2.4.7 Focus Visible
+//   https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid $link;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+// Highlighter-pen selection.
+::selection {
+    background: $highlight;
+    color: $ink;
+}
+
 hr {
     border: 0;
     height: 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid $rule;
+    margin: 2.25em 0;
 }
 
-/*
- * Navbar
- */
-
-#author-name {
-    font-size: 28px;
-    color: #272727;
-    line-height: 1;
+// Skip link: first focusable element, visible only on keyboard focus.
+//   Source: WCAG 2.2 SC 2.4.1 Bypass Blocks
+//   https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 10;
+    padding: 8px 14px;
+    background: $ink;
+    color: $sheet;
+    font-family: $font-label;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
-.navbar {
-    padding: 15px 0 15px 0;
-    text-align: left;
-    background-color: rgba(255, 255, 255, 0.95);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.navbar-ul {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    margin-left: 20px;
-    font-size: 16px;
-    line-height: 1;
-    align-items: center;
-}
-.nav-list {
-    list-style-type: none;
-    margin: 0 8px 0 8px;
-}
-.alignable {
-    display: inline-block;
-}
-.pull-left {
-    @extend .alignable;
-    float: left;
-}
-.pull-right {
-    @extend .alignable;
-    float: right;
+.skip-link:focus {
+    top: 12px;
+    color: $sheet;
 }
 
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 12px 0 4px 0;
+/* ---------- Page frame ------------------------------------------- */
+
+.page {
+    width: $page-max;
+    margin: 0 auto;
 }
-
-.contact-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 24px;
-    border: 2px solid #FF0F00;
-    border-radius: 8px;
-    color: #FF0F00 !important;
-    font-size: 19px;
-    font-weight: 700;
-    text-decoration: none !important;
-    background: #fff;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.contact-btn:hover {
-    background: #FF0F00;
-    border-color: #FF0F00;
-    color: #fff !important;
-    text-decoration: none !important;
-}
-
-.contact-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-}
-
-/* Divs */
-
-.container {
-    max-width: $max-width;
-    margin: auto;
-}
-
-.content h2,
-.content h3,
-.content h4 {
-    color: #FF0000;
-}
-
-.content {
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 10px;
-    padding: 30px;
-}
-
-.cv-contact {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.cv-contact h2 {
-    margin-bottom: 10px;
-}
-
-.download-btn {
-    display: none;
-    margin: 0 auto 20px auto;
-    padding: 10px 20px;
-    background-color: transparent;
-    color: #FF0000;
-    border: 2px solid #FF0000;
-    border-radius: 5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-family: "Inconsolata";
-    font-size: 14px;
-}
-
-.download-btn:hover {
-    background-color: #FF0000;
-    color: white;
-}
-
-.cv-layout {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-    page-break-inside: avoid;
-}
-
-.cv-sidebar {
-    flex: 0 0 400px;
-}
-
-.cv-sidebar h2 {
-    margin-top: 0;
-}
-
-.cv-sidebar p {
-    margin-bottom: 15px;
-}
-
-.cv-main {
-    flex: 1;
-}
-
-.cv-main h2:first-child,
-.cv-sidebar h2:first-child {
-    margin-top: 0;
-}
-
-@media (max-width: 900px) {
-    .cv-layout {
-        flex-direction: column;
-    }
-
-    .cv-sidebar {
-        flex: 1;
-        width: 100%;
-    }
-}
-.wrapper {
-    flex: 1;
-}
-
-footer {
-    flex-shrink: 0;
-}
-
-#tsparticles {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
+.page-wide .page {
+    width: $page-max-wide;
 }
 
 .wrapper {
     position: relative;
     z-index: 1;
+    flex: 1 0 auto;
 }
 
-/* Institute Image */
+/* ---------- Masthead (notebook page header) ---------------------- */
 
-#ins-logo {
-	margin: auto;
-	display: block;
-	max-height: 100px;
-	text-align: center;
+.masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 28px 0 10px;
+    // Double ink rule, like the printed header line of a notebook page:
+    // a 2px rule with a 1px rule 3px below it.
+    border-bottom: 1px solid $ink;
+    box-shadow: 0 4px 0 -3px $ink;
+    margin-bottom: 4px;
 }
 
-/* Mobile */
+#author-name {
+    // Wordmark styles live in typography.scss; here only its box.
+    display: inline-block;
+    padding: 4px 0;
+}
+#author-name:hover {
+    text-decoration: none;
+}
 
-@media (max-width: 800px) {
-    .container {
-        max-width: $med-width;
-        transition: 0.3s ease all;
+.navbar-ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 4px;
+}
+.nav-list {
+    margin: 0;
+}
+.nav-list a {
+    // ~44px tall hit area.
+    // Source: WCAG 2.2 SC 2.5.8 Target Size (Minimum)
+    // https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+    display: inline-block;
+    padding: 12px 12px 10px;
+    color: $ink;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-list a:hover {
+    color: $link;
+    border-bottom-color: rgba(22, 106, 142, 0.35);
+}
+// Current page: marked with the margin red, the one place red sits next
+// to text, as an underline (a shape cue, not colour alone).
+//   Source: WCAG 2.2 SC 1.4.1 Use of Color
+//   https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+//   Source: Nielsen heuristic 1, visibility of system status
+//   https://www.nngroup.com/articles/ten-usability-heuristics/
+.nav-list a[aria-current="page"] {
+    border-bottom-color: $margin-red;
+}
+
+/* ---------- Writing area ----------------------------------------- */
+
+.content {
+    position: relative;
+    // Everything in the entry starts at the writing column.
+    padding: 40px clamp(20px, 4vw, 48px) 56px $writing-start;
+    // White sheet to the right of the margin rule; the margin itself
+    // shows the graph paper. A hard colour stop instead of a card: no
+    // radius, no shadow, no box.
+    background: linear-gradient(to right, transparent $margin-rule, $sheet $margin-rule);
+    min-height: 60vh;
+}
+
+// The red double margin rule, drawn the full height of the entry.
+.content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: $margin-rule;
+    width: 3px;
+    border-left: 1px solid $margin-red;
+    border-right: 1px solid $margin-red;
+    pointer-events: none;
+}
+
+// Margin headings: section h2s and entry dates are written in the margin.
+.content > h2,
+.cv-main > h2,
+.post-content > h2,
+.not-found > h2,
+.post-header > .post-meta,
+.blog-post-preview > .post-meta {
+    position: absolute;
+    left: 0;
+    width: $margin-col;
+    margin: 0;
+    padding-top: $section-gap;
+    text-align: right;
+}
+// The block that follows a margin heading gets the same top padding,
+// so the heading sits level with the entry's first line.
+.content > h2 + *,
+.cv-main > h2 + *,
+.post-content > h2 + *,
+.not-found > h2 + * {
+    margin-top: 0;
+    padding-top: $section-gap;
+}
+// First entry on a page: no gap above.
+.content > h2:first-child,
+.content > h2:first-child + *,
+.cv-main > h2:first-child,
+.cv-main > h2:first-child + *,
+.not-found > h2:first-child,
+.not-found > h2:first-child + * {
+    padding-top: 0;
+}
+
+/* ---------- Contact buttons (home page) ---------------------------- */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 1.5em 0 0.25em 0;
+}
+
+// Buttons are drawn like stamped boxes on a form: 1px ink border,
+// square corners, condensed caps. Hover fills with ink.
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 18px 8px 14px;
+    border: 1px solid $ink;
+    border-radius: 2px;
+    color: $ink;
+    background: $sheet;
+    text-decoration: none;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-btn:hover,
+.contact-btn:focus-visible {
+    background: $ink;
+    color: $sheet;   // white on #17212b = 16.3:1
+}
+.contact-btn:active {
+    background: $link-strong;
+    border-color: $link-strong;
+}
+.contact-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* ---------- CV ---------------------------------------------------- */
+
+.cv-contact {
+    margin-bottom: 8px;
+}
+.content .cv-contact p {
+    max-width: none;
+}
+
+.cv-layout {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+}
+.cv-main {
+    flex: 1;
+    min-width: 0;
+}
+// The skills sidebar reads as a pasted-in index card: ruled top edge,
+// sunken tint, square corners.
+.cv-sidebar {
+    flex: 0 0 300px;
+    font-size: 1rem;
+    padding: 20px 22px 8px;
+    background: $surface-sunken;
+    border-top: 2px solid $ink;
+}
+.cv-sidebar h2 {
+    margin-top: 0;
+}
+.cv-sidebar p {
+    margin-bottom: 6px;
+}
+.cv-sidebar ul {
+    margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+    .cv-layout {
+        flex-direction: column;
+    }
+    .cv-sidebar {
+        flex: 1;
+        width: 100%;
+        box-sizing: border-box;
     }
 }
 
-@media (max-width: 650px) {
-    .container {
-        max-width: 83%;
-    }
-    .navbar-ul {
-        margin-top: 5px;
-    }
-}
-
-@media (max-width: 500px) {
-	.navbar {
-		text-align: center;
-		padding: 20px 0px 10px 0px;
-		flex-direction: column;
-		align-items: center;
-	}
-
-	#author-name {
-		margin-bottom: 15px;
-	}
-
-	#navlist {
-		padding: 10px 0 10px 0;
-		margin: 0;
-		display: flex;
-		text-align: center;
-		width: 100%;
-		justify-content: center;
-	}
-	#navlist li.alignable {
-		display: inline-block;
-	}
-	#navlist li.pull-left {
-		float: none;
-	}
-	#navlist li.nav-list {
-		margin: 0;
-	}
-}
-
-/* Blog Styles */
+/* ---------- Blog -------------------------------------------------- */
 
 .blog-list {
-    margin-top: 30px;
+    margin-top: 0;
 }
-
 .blog-post-preview {
-    margin-bottom: 30px;
+    // Each preview is its own entry, so its date sits in the margin
+    // level with the title.
+    position: relative;
+    margin: 0;
 }
-
+.content .blog-post-preview > .post-meta {
+    // The preview is position: relative, so pull the date back across
+    // the writing column into the margin.
+    left: -$writing-start;
+    padding-top: 0.55em;
+}
 .blog-post-preview .post-title {
-    margin-bottom: 8px;
-    font-size: 24px;
+    margin: 0 0 10px;
 }
-
 .blog-post-preview .post-title a {
-    color: #FF0000;
-    text-decoration: none;
+    color: $ink;
 }
-
 .blog-post-preview .post-title a:hover {
-    color: $logo_accent;
-    text-decoration: none;
+    color: $link;
 }
-
-.post-meta {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
 .post-excerpt {
-    color: #444;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    max-width: $measure;
+    margin-bottom: 14px;
 }
-
-.read-more {
-    color: $accent;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.read-more:hover {
-    text-decoration: underline;
-}
-
 .post-separator {
     margin: 40px 0;
-    border-top: 1px solid #e0e0e0;
 }
 
-/* Individual Post Styles */
+/* ---------- Post -------------------------------------------------- */
 
 .post {
-    margin-top: 30px;
+    margin-top: 0;
 }
-
 .post-header {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid $rule;
 }
-
-.post-title {
-    font-size: 32px;
-    margin-bottom: 10px;
-    color: #272727;
+.content .post-header > .post-meta {
+    padding-top: 0.75em;
 }
-
-.post-content {
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.post-content h1,
-.post-content h2,
-.post-content h3 {
-    margin-top: 30px;
-    margin-bottom: 15px;
-}
-
 .post-tags {
-    margin-top: 30px;
+    margin-top: 32px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid $rule;
 }
-
 .post-tags .tag {
     display: inline-block;
-    background-color: #f0f0f0;
-    padding: 4px 12px;
+    background-color: $surface-sunken;
+    padding: 2px 10px;
     margin-right: 8px;
-    border-radius: 3px;
-    font-size: 14px;
+    border-radius: 2px;
 }
-
 .post-nav {
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid $rule;
     display: flex;
     justify-content: space-between;
+    gap: 24px;
 }
-
+.post-nav:empty {
+    display: none;
+}
 .post-nav a {
-    color: $accent;
-    text-decoration: none;
     max-width: 45%;
 }
-
-.post-nav a:hover {
-    text-decoration: underline;
+.post-nav .next {
+    text-align: right;
+    margin-left: auto;
 }
 
-.post-nav .prev {
+.not-found {
     text-align: left;
 }
 
-.post-nav .next {
-    text-align: right;
+/* ---------- Footer ------------------------------------------------- */
+
+footer {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+footer .page {
+    border-top: 1px solid $ink;
+    padding: 14px 0 28px;
+}
+footer a {
+    color: $ink-muted;
 }
 
+/* ---------- Particle field ------------------------------------------ */
+
+// Fixed behind everything. It only shows on the graph-paper margin and
+// gutters, because the writing area is opaque white.
+#tsparticles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+#tsparticles canvas {
+    pointer-events: none;
+}
+
+#ins-logo {
+    margin: auto;
+    display: block;
+    max-height: 100px;
+}
+
+// In the margin the date gets its own line, with the authors under it.
+.post-header > .post-meta time,
+.blog-post-preview > .post-meta time {
+    display: block;
+    color: $ink;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+// The bullet separator is only needed when date and authors share a line.
+.post-header > .post-meta .meta-sep,
+.blog-post-preview > .post-meta .meta-sep {
+    display: none;
+}
+
+/* ---------- Narrow screens: the margin folds into the column ------- */
+
+@media (max-width: $bp-margin) {
+    .content {
+        padding: 28px 20px 40px 28px;
+        // Margin rule moves to the left edge of the sheet.
+        background: linear-gradient(to right, transparent 10px, $sheet 10px);
+    }
+    .content::before {
+        left: 6px;
+    }
+    .content > h2,
+    .cv-main > h2,
+    .post-content > h2,
+    .not-found > h2,
+    .post-header > .post-meta,
+    .content .blog-post-preview > .post-meta {
+        position: static;
+        width: auto;
+        text-align: left;
+        padding-top: 0;
+    }
+    .content > h2,
+    .cv-main > h2,
+    .post-content > h2,
+    .not-found > h2 {
+        margin: 2.25em 0 0.6em;
+    }
+    .content > h2:first-child,
+    .cv-main > h2:first-child {
+        margin-top: 0;
+    }
+    .content > h2 + *,
+    .cv-main > h2 + *,
+    .post-content > h2 + *,
+    .not-found > h2 + * {
+        padding-top: 0;
+    }
+    .post-header > .post-meta,
+    .content .blog-post-preview > .post-meta {
+        margin: 0 0 6px;
+    }
+    .post-header > .post-meta time,
+    .blog-post-preview > .post-meta time {
+        display: inline;
+    }
+    .post-header > .post-meta .meta-sep,
+    .blog-post-preview > .post-meta .meta-sep {
+        display: inline;
+    }
+}
+
+@media (max-width: $med-width) {
+    .page,
+    .page-wide .page {
+        // 12px gutters keep a strip of graph paper visible at the sides.
+        width: auto;
+        margin: 0 12px;
+    }
+    .masthead {
+        padding-top: 18px;
+        justify-content: center;
+        text-align: center;
+    }
+    .navbar-ul {
+        justify-content: center;
+    }
+    .content {
+        padding: 24px 16px 36px 22px;
+    }
+}
+
+// Type roles and tables load last so they win on equal specificity.
 @import "typography";
 @import "tables";

@@ -1,9 +1,10 @@
 ---
 layout: default
 permalink: /cv
+title: CV
+wide: true
+description: "CV of Adithya Subramanian Sahasranamam: computational biology, generative ML for drug discovery, and DNA repair degrader programs at Memorial Sloan Kettering."
 ---
-
-<button id="download-pdf-btn" class="download-btn">Download as PDF</button>
 
 <div class="cv-contact" markdown="1">
 ## Adithya Subramanian Sahasranamam
@@ -63,20 +64,20 @@ Computational biologist and ML engineer with 5+ years building production AI/ML 
 
 ## Education
 
-**Master of Science, Biology** | New Jersey Institute of Technology | *January 2019 – May 2021*
+**Master of Science, Biology** | New Jersey Institute of Technology | *January 2019 – May 2021*<br>
 *Thesis: The Role of IRAK-1 in Sepsis*
 
-**Bachelor of Science, Biology & Computer Science** | Valparaiso University | *August 2014 – May 2018*
+**Bachelor of Science, Biology & Computer Science** | Valparaiso University | *August 2014 – May 2018*<br>
 *Minor: Chemistry*
 
 ---
 
 ## Certifications
 
-**Introduction to Molecular Modeling in Drug Discovery**
+**Introduction to Molecular Modeling in Drug Discovery**<br>
 Schrödinger, 2022
 
-**Advanced Image Analysis using MATLAB**
+**Advanced Image Analysis using MATLAB**<br>
 Memorial Sloan Kettering Cancer Center, 2022
 
 </div>
@@ -100,7 +101,7 @@ Memorial Sloan Kettering Cancer Center, 2022
 **AI/ML & Deep Learning:**
 - TensorFlow, PyTorch
 - Generative AI & LLM development
-- Neural Networks, CNNs, RNNs, GANs,Diffusion Models & Transformers
+- Neural Networks, CNNs, RNNs, GANs, Diffusion Models & Transformers
 - Model Optimization & Hyperparameter Tuning
 - Transfer Learning, Few-Shot Learning
 
@@ -120,7 +121,7 @@ Memorial Sloan Kettering Cancer Center, 2022
 - RNA-seq, ChIP-seq, ATAC-seq
 - Variant Calling (GATK, FreeBayes)
 - Genome Assembly, Annotation
-- Genomic, Transcriptopmic & proteomic analsyis
+- Genomic, Transcriptomic & Proteomic analysis
 - Sequence Alignment (BLAST, HMMER, Clustal)
 - Phylogenetic Analysis
 - Single-Cell Sequencing Analysis

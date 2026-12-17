@@ -1,19 +1,137 @@
 /*
- * Customization Variables
+ * Design tokens for adithya.science: "Lab notebook" world
+ * ------------------------------------------------------------------
+ * This file replaces the earlier tokens (red-accent card on a grey
+ * ground). The new visual world is a bound laboratory notebook:
+ *   - quadrille (graph) paper as the page ground,
+ *   - a red double margin rule dividing the margin from the writing,
+ *   - blue-black ink for text, the signature blue for links,
+ *   - section headings written in the margin beside the entry.
+ * The direction was chosen with the Impeccable skill's new-work flow
+ * (a redesign "replaces the old look rather than polishing it"):
+ *   Source: Impeccable skill v4.13.1, SKILL.md "Refinement preserves;
+ *   redesign replaces" and reference/new-work-world.md
+ *   https://github.com/pbakaus/impeccable
+ *
+ * Every colour, face and measure lives here once so the other partials
+ * never hard-code a value.
+ *
+ * NOTE: GitHub Pages compiles this with Ruby Sass 3.7 (via
+ * jekyll-sass-converter 1.5.2), so the file sticks to @import, plain
+ * variables and ASCII-only text.
+ *   Source: GitHub Pages dependency versions, https://pages.github.com/versions/
  */
 
-$logo_accent: #166a8e;
-$accent: #FF0F00;
-$blog-accent: #40E0D0;
-$image-size: 256px;
+/* ---------- Colour roles ----------------------------------------- */
 
-/*
- * Build Variables, don't touch
- */
+// Paper: a very slightly cool white, not cream. Impeccable's calibration
+// list calls "warm cream ground + serif + red accent" the most common
+// AI-generated look; real lab notebook stock (e.g. quadrille engineering
+// pads) is bright white with tinted rules.
+//   Source: Impeccable reference/new-work.md sec. 4 "Calibration"
+$paper: #fbfcfc;
+// The writing area to the right of the margin rule is pure white so the
+// reading column has nothing behind it (Impeccable Read-mode rule:
+// "a calm reading column ... nothing performing behind the text").
+//   Source: Impeccable reference/mode-read.md
+$sheet: #ffffff;
 
-//$max-width: 700px;
-$max-width: 75%;
+// Graph-paper rules, tinted from the signature blue. Minor every cell,
+// major every fifth cell, as printed on engineering/quadrille paper.
+// These are decoration only (WCAG 1.4.11 exempts non-informative
+// graphics), so they stay very light.
+$grid-minor: rgba(22, 106, 142, 0.07);
+$grid-major: rgba(22, 106, 142, 0.14);
+$grid-cell: 24px;
 
+// Ink: blue-black, like ballpoint/fountain-pen ink, instead of the
+// neutral #1a1a1a. Contrast on white = 16.3:1, on $paper = 15.9:1.
+$ink: #17212b;
+// Muted ink for metadata. On #ffffff = 7.4:1, on $paper = 7.2:1,
+// on $surface-sunken = 6.8:1
+// (all pass WCAG AA 4.5:1 for normal text).
+//   Source: WCAG 2.2 SC 1.4.3 Contrast (Minimum)
+//   https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+// Ratios computed with the WCAG relative-luminance formula.
+$ink-muted: #4a5763;
 
+// Signature blue (the handwritten name), now also the link colour, so
+// the site has ONE accent hue instead of a red accent plus a blue logo.
+// #166a8e on white = 6.0:1 (AA). Hover goes one step darker (9.2:1).
+// On $paper the link is 5.9:1 and on $surface-sunken 5.5:1.
+$link: #166a8e;
+$link-strong: #0f4d68;
+
+// The red margin rule. Purely decorative (never text), so it may be a
+// brighter red than a text colour could be. It keeps the site's old
+// red as a structural mark instead of a link colour.
+$margin-red: #d64a3e;
+
+// Highlighter yellow for ::selection, the one other colour a notebook
+// owner actually uses. Text stays $ink on it (contrast > 14:1).
+$highlight: rgba(255, 221, 87, 0.65);
+
+// Hairlines: rules inside the writing area (tables, separators).
+$rule: #d9e2e7;
+$surface-sunken: #f2f6f8;  // table stripes, tags
+
+/* ---------- Type roles ------------------------------------------- */
+
+// Reading face: Literata (TypeTogether, SIL OFL), designed for long
+// reading on screens (originally for Google Play Books), with an
+// optical-size axis 7-72. Chosen over the earlier Source Serif 4 because
+// a redesign replaces the incumbent face, and Literata is not on
+// Impeccable's list of over-used training-data defaults.
+//   Font: https://fonts.google.com/specimen/Literata
+//   Source: Impeccable reference/new-work.md sec. 4 (default-face list)
+$font-reading: "Literata", Georgia, "Times New Roman", serif;
+
+// Label face: Barlow Condensed (Jeremy Tribby, SIL OFL), a slightly
+// rounded grotesk modelled on California highway signage and printed
+// technical lettering. It plays the part of the pre-printed fields on a
+// notebook page (headings, nav, dates, page furniture).
+//   Font: https://fonts.google.com/specimen/Barlow+Condensed
+//   Designer notes: https://tribby.com/fonts/barlow/
+$font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+// Code only. Monospace is no longer a costume for "technical" text.
+//   Source: Impeccable reference/craft-floor.md "Monospace as a costume"
+$font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+// Handwritten wordmark (local OTF, kept): in this world it is the
+// notebook owner's signature on the cover.
+$font-signature: "rightmansignature", $font-reading;
+
+// Type scale: 1.25 ("major third") from a 17.6px body. Literata has a
+// large x-height, so 1.1rem reads like ~18px in Source Serif.
+//   Source: Tim Brown, "More Meaningful Typography", A List Apart (2011)
+//   https://alistapart.com/article/more-meaningful-typography/
+$step--1: 0.9375rem;  // 15px  captions, footnotes
+$step-0: 1.1rem;      // 17.6px body
+$step-1: 1.375rem;    // 22px  h3
+$step-2: 1.75rem;     // 28px  margin headings (condensed face)
+$step-3: 2.75rem;     // 44px  post title / CV name (condensed face)
+
+// Reading measure: 45-75 characters per line.
+//   Source: Bringhurst, The Elements of Typographic Style, sec. 2.1.2
+$measure: 66ch;
+
+/* ---------- Notebook geometry ------------------------------------ */
+
+// Width of the margin (where headings and dates are written) and the
+// position of the red double rule. The writing column starts after it.
+$margin-col: 13rem;   // margin text box
+$margin-rule: 14.5rem; // x position of the red rule
+$writing-start: 16.5rem; // where the column text begins
+
+// Space between notebook entries (sections).
+$section-gap: 3.25rem;
+
+// Page widths. unquote() stops Ruby Sass evaluating min() itself.
+$page-max: unquote("min(100% - 32px, 74rem)");
+$page-max-wide: unquote("min(100% - 32px, 84rem)");
+
+// Breakpoint below which the margin collapses into the column.
+$bp-margin: 960px;
 $med-width: 600px;
 $small-width: 480px;

@@ -1,5 +1,12 @@
 title: Adithya S. Sahasranamam
 
+# Site-wide description, author and share image, used by _layouts/default.html
+# for <meta name="description">, Open Graph and Twitter cards. These were
+# missing, so every page shipped an empty description.
+description: "Adithya Subramanian Sahasranamam, computational biologist at Memorial Sloan Kettering: DNA repair as a drug target, degraders and radiosensitizers, and the generative ML that designs them."
+author: "Adithya Subramanian Sahasranamam"
+og_image: "/photo-640.jpg"
+
 url: "https://adithya.science"
 baseurl: ""
 
@@ -14,9 +21,22 @@ footer: yes
 footer_url: "https://github.com/assahasranamam"
 footer_text: "Page designed by Ankit Sultana. Heavily modified by Adithya Subramanian Sahasranamam"
 
+# Keep local backups and editor folders out of the published site.
+# ("cvBackup.md " really has a trailing space in its filename.)
+exclude:
+  - "cvBackup.md "
+  - cvBackup.md
+  - README.md
+  - .idea
+  # Impeccable design-skill records (product/design context), not pages.
+  - PRODUCT.md
+  - DESIGN.md
+  - .impeccable
+
+# Note: _posts is NOT listed here. Listing it made Jekyll also render each
+# post as a plain page at a literal "/:categories/:year/..." URL.
 include:
   - _fonts
-  - _posts
   - _pages
 
 

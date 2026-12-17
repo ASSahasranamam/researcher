@@ -4,6 +4,7 @@ title:  "Targeted Degradation of DNA Ligase IV through a dsDNA-Based PROTAC (AAC
 author: Monica Pandey, Adithya Subramanian Sahasranamam & Daniel Higginson
 categories: blog
 permalink: /:categories/:year/:month/:day/:title:output_ext
+image: /assets/aacr-2026-lig4-protac/poster.png
 summary: First-in-class dsDNA PROTAC (NHEJ-P) — near-complete LIG4 degradation at ~10 nM, ~50% NHEJ suppression, cancer-selective radiosensitization without Alt-EJ or HR compensation.
 ---
 
@@ -120,7 +121,7 @@ NIH R01 (2025–2028); Department of Defense US research grant (2022–); TIDF I
 ## References
 
 1. Srivastava M, et al. (including Pandey M). An inhibitor of nonhomologous end-joining abrogates double-strand break repair and impedes cancer progression. *Cell* **2012**. [PMID: 22607907](https://pubmed.ncbi.nlm.nih.gov/22607907/)
-2. Békés M, Langley DR, Crews CM. PROTAC targeted protein degraders: the past is prologue. *Nat Rev Drug Discov* **2022**. [DOI: 10.1038/s41573-021-00343-6](https://doi.org/10.1038/s41573-021-00343-6)
+2. Békés M, Langley DR, Crews CM. PROTAC targeted protein degraders: the past is prologue. *Nat Rev Drug Discov* **2022**. [DOI: 10.1038/s41573-021-00371-6](https://doi.org/10.1038/s41573-021-00371-6)
 3. Crooke ST, Witztum JL, Bennett CF, Baker BF. RNA-targeted therapeutics. *Nat Rev Drug Discov* **2017**. [DOI: 10.1038/nrd.2017.179](https://doi.org/10.1038/nrd.2017.179)
 
 ## How to cite

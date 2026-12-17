@@ -4,7 +4,7 @@ layout: default
 
 ## About Me
 
-<img class="profile-picture" src="photo-011.jpg">
+<img class="profile-picture" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 600px) 320px, 100vw" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
 
 Hi! I'm **Adithya Subramanian Sahasranamam**.
 
