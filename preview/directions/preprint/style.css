@@ -1,0 +1,70 @@
+/* Direction C: preprint. One serif, black on white, booktabs-style table. */
+:root { --ink: #161616; --muted: #555; --link: #1a3d8f; --serif: "STIX Two Text", "Times New Roman", serif; }
+body { background: #ecebe7; color: var(--ink); font: 400 1.05rem/1.55 var(--serif); }
+a { color: var(--link); text-underline-offset: .15em; text-decoration-thickness: 1px; }
+::selection { background: #d9e1f5; }
+
+.paper {
+    position: relative;
+    width: min(100vw - 2rem, calc(var(--sheet) + 8rem)); margin: 2rem auto 3rem;
+    background: #fdfdfb;
+    padding: 2.4rem 5rem 2rem;
+    box-shadow: 0 .5rem 1.8rem -0.8rem rgba(0, 0, 0, .3);
+}
+.stamp {
+    position: absolute; left: 1.4rem; top: 50%; margin: 0;
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(50%);
+    transform-origin: center; white-space: nowrap;
+    font-size: .85rem; color: #6b6b6b; letter-spacing: .04em;
+}
+.runninghead {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.6rem;
+    font-size: .9rem; font-style: italic;
+    border-bottom: .5px solid #bbb; padding-bottom: .6rem; margin-bottom: 2.4rem;
+}
+.runninghead a { color: var(--ink); text-decoration: none; }
+.runninghead a:hover { color: var(--link); }
+
+.titleblock { text-align: center; max-width: 40rem; margin: 0 auto 1.8rem; }
+h1 { font-size: 2.3rem; font-weight: 600; line-height: 1.15; margin: 0 0 .4rem; letter-spacing: -0.01em; }
+.subtitle { font-size: 1.25rem; font-style: italic; margin: 0 0 1.1rem; }
+.authors { margin: 0 0 .2rem; }
+.affil { margin: 0; font-size: .95rem; color: var(--muted); }
+
+.abstract { max-width: 35rem; margin: 0 auto 2.2rem; font-size: .98rem; }
+.abstract h2 { text-align: center; font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
+.abstract p { margin: 0 0 .6rem; text-align: justify; hyphens: auto; }
+.portrait { float: right; width: 7rem; margin: .3rem 0 .6rem 1.2rem; filter: grayscale(1); }
+.keywords { font-size: .92rem; }
+.fn { text-decoration: none; padding-left: .1em; }
+
+.columns { columns: 22rem 3; column-gap: 2.6rem; }
+.columns section { break-inside: avoid-column; }
+.columns section + section { margin-top: 1.4rem; }
+.columns h2 { font-size: 1.12rem; font-weight: 600; margin: 0 0 .5rem; break-after: avoid; }
+.secno { display: inline-block; min-width: 1.6rem; }
+.columns p { margin: 0 0 .55rem; text-align: justify; hyphens: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .8rem 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+caption { caption-side: top; text-align: left; font-size: .9rem; margin-bottom: .4rem; }
+thead th { border-bottom: .75px solid var(--ink); }
+th, td { text-align: left; vertical-align: top; padding: .3rem .5rem .3rem 0; }
+
+.refs { padding-left: 0; list-style: none; counter-reset: ref; font-size: .93rem; margin: 0 0 .6rem; }
+.refs[start="4"] { counter-reset: ref 3; }
+.refs li { counter-increment: ref; padding-left: 2rem; text-indent: -2rem; margin-bottom: .35rem; }
+.refs li::before { content: "[" counter(ref) "]"; display: inline-block; width: 2rem; text-indent: 0; }
+
+.footnotes { margin-top: 2rem; border-top: .5px solid #999; width: 12rem; padding-top: .4rem; }
+.footnotes p { width: 36rem; max-width: 80vw; font-size: .85rem; margin: 0; }
+.footnotes a { text-decoration: none; }
+.pagefoot { margin-top: 2rem; text-align: center; font-size: .9rem; }
+.pagefoot .note { display: block; margin-top: .6rem; font-size: .78rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+    .paper { width: var(--sheet); margin: .6rem auto 1.5rem; padding: 1.4rem 1.1rem 1.4rem; }
+    .stamp { display: none; }
+    h1 { font-size: 1.7rem; }
+    .abstract p, .columns p { text-align: left; }
+    .portrait { width: 5.5rem; }
+}

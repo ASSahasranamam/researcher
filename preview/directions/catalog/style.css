@@ -1,0 +1,114 @@
+/* Direction A: card catalog. */
+:root {
+    --ground: #e9dfc9;       --guide: #ddcfb0;        --card: #fbf8f0;         --ink: #2b2620;
+    --muted: #5e554a;
+    --rule: #a8321f;         --serif: "Libre Caslon Text", Georgia, serif;
+    --typed: "Courier Prime", "Courier New", monospace;
+}
+body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1rem/1.62 var(--serif);
+}
+::selection { background: #f0c9bf; }
+a { color: var(--rule); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.drawer { width: var(--sheet); margin: 0 auto; padding: 2.5rem 0 3rem; }
+
+.tabs {
+    display: flex; flex-wrap: wrap; gap: .35rem;
+    padding-left: 1.5rem;
+}
+.tabs a {
+    font: 400 .82rem/1 var(--typed);
+    letter-spacing: .02em;
+    color: var(--ink); text-decoration: none;
+    background: var(--guide);
+    padding: .6rem .95rem .5rem;
+    border-radius: .55rem .55rem 0 0;
+        transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .tabs a:hover { transform: translateY(-3px); background: var(--card); }
+}
+
+.card {
+    position: relative;
+    background: var(--card);
+    border-radius: .3rem;
+    box-shadow: 0 1px 0 rgba(60, 45, 20, .08), 0 .6rem 1.4rem -0.6rem rgba(60, 45, 20, .35);
+    padding: 1.6rem 2rem 1.8rem;
+}
+.callno {
+    font: 400 .8rem/1.25 var(--typed);
+    color: var(--muted);
+}
+
+.main-entry {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 11rem;
+    gap: 0 1.5rem;
+    padding: 2.2rem 2.2rem 3.2rem;
+}
+.main-entry .callno { padding-top: .35rem; }
+.main-entry h1 { margin: 0 0 .5rem; font-size: 2.1rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.entry { max-width: 34rem; }
+.title-statement { margin: 0 0 .9rem; font-size: 1.12rem; }
+.note, .tracings { margin: 0 0 .5rem 1.6rem; color: var(--muted); }
+.tracings { color: var(--ink); font-style: italic; margin-top: .9rem; }
+.contact { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.portrait { width: 11rem; border-radius: .2rem; align-self: start; filter: saturate(.85); }
+.rod-hole {
+    position: absolute; left: 50%; bottom: .9rem; translate: -50% 0;
+    width: 1.1rem; height: 1.1rem; border-radius: 50%;
+    background: var(--ground);
+    box-shadow: inset 0 1px 2px rgba(60, 45, 20, .35);
+}
+
+.file {
+    margin-top: 1.4rem;
+    columns: 24rem 3;
+    column-gap: 1.4rem;
+}
+.file .card { break-inside: avoid; margin-bottom: 1.4rem; }
+.card header {
+    display: grid; grid-template-columns: 3.2rem 1fr; align-items: end;
+    border-bottom: 1.5px solid var(--rule);
+    padding-bottom: .45rem; margin-bottom: .9rem;
+}
+.card h2 { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.card p { margin: 0 0 .8rem; }
+
+.interests { margin: 0; }
+.interests dt { font-weight: 700; margin-top: .7rem; }
+.interests dd { margin: .1rem 0 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .6rem .5rem 0; border-bottom: 1px solid #e4dccb; }
+thead th { font: 400 .75rem/1.2 var(--typed); color: var(--muted); }
+tbody th { white-space: nowrap; }
+
+.pubs { padding-left: 1.3rem; margin: 0; }
+.pubs li { margin-bottom: .7rem; }
+.edu, .reading { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.edu li { display: grid; grid-template-columns: 3.2rem 1fr; margin-bottom: .55rem; }
+.date { font: 400 .8rem/1.9 var(--typed); color: var(--muted); }
+.reading li { margin-bottom: .55rem; padding-left: 1rem; text-indent: -1rem; }
+.aside { color: var(--muted); font-style: italic; }
+
+.foot { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+.foot p { margin: .2rem 0; }
+.fine { font-size: .78rem; }
+
+@media (max-width: 760px) {
+    .drawer { padding-top: 1rem; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; padding-left: .5rem; scrollbar-width: none; }
+    .tabs a { white-space: nowrap; }
+    .main-entry { grid-template-columns: 1fr; padding: 1.4rem 1.3rem 3rem; }
+    .main-entry .callno { display: none; }
+    .portrait { width: 7.5rem; grid-row: 1; margin-bottom: 1rem; }
+    .main-entry h1 { font-size: 1.6rem; }
+    .note, .tracings, .contact { margin-left: 0; }
+    .card { padding: 1.3rem 1.2rem 1.4rem; }
+}

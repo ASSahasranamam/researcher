@@ -1,0 +1,24 @@
+/* Shared by all directions: scale, sheet width (at least 65vw), focus, reduced motion. */
+:root {
+    --sheet: max(65vw, min(100vw - 2rem, 72vw));          --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html { font-size: max(1rem, 0.78125vw); -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; text-rendering: optimizeLegibility; }
+img { max-width: 100%; height: auto; display: block; }
+
+@media (max-width: 760px) {
+    :root { --sheet: calc(100vw - 1.25rem); }
+}
+
+.skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    padding: .5rem .9rem; background: #111; color: #fff;
+}
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+p, dd, li, figcaption { text-wrap: pretty; }

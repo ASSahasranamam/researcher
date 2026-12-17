@@ -1,0 +1,38 @@
+.ts-ink {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ts-stock, var(--ts-print-paper));
+  print-color-adjust: exact;
+  forced-color-adjust: none;
+}
+.ts-ink > span {
+  grid-area: 1 / 1;
+  display: block;
+  min-width: 0;
+  background: var(--ts-ink-a, var(--ts-print-a));
+  mix-blend-mode: multiply;
+}
+.ts-ink > span + span { background: var(--ts-ink-b, var(--ts-print-b)) }
+.ts-ink > span > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ts-ink-pull > span { transition: transform 390ms cubic-bezier(.15,.83,.2,1.13) }
+  .ts-ink-pull:hover > span:first-child,
+  :is(a,button):focus-visible .ts-ink-pull > span:first-child,
+  section:has(> .action > .ts-button:is(:hover,:focus-visible)) > .work > .ts-ink-pull > span:first-child {
+    transform: translate(-1.25%, .3%) rotate(-.8deg);
+  }
+  .ts-ink-pull:hover > span + span,
+  :is(a,button):focus-visible .ts-ink-pull > span + span,
+  section:has(> .action > .ts-button:is(:hover,:focus-visible)) > .work > .ts-ink-pull > span + span {
+    transform: translate(1.25%, -.3%) rotate(.8deg);
+  }
+}
