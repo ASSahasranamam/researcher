@@ -55,12 +55,15 @@
        CSS easings are too weak"]. */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-    /* Sheet width. 50rem keeps prose near 70 characters per line, inside
-       the 45-75ch range for comfortable reading.
-       Ref: Bringhurst, The Elements of Typographic Style, 2.1.2;
-       Baymard Institute, "Readability: the optimal line length",
-       https://baymard.com/blog/line-length-readability */
-    --sheet-w: 50rem;
+    /* Sheet width: at least 65% of the window (Adi, 2026-12-17), never
+       narrower than 50rem. Paragraph text inside is still capped at
+       --measure so lines stay readable; tables, the identity block and
+       the two-column lists use the full width.
+       Ref: Bringhurst, The Elements of Typographic Style, 2.1.2 (45-75
+       characters; up to ~85 acceptable for serif text);
+       Baymard Institute, https://baymard.com/blog/line-length-readability */
+    --sheet-w: max(65vw, 50rem);
+    --measure: 80ch;
 }
 
 /* Signature wordmark: the live site's local font file. */
@@ -182,14 +185,15 @@ main.sheet { padding-block: 2.5rem 1rem; }
     display: flex; align-items: center; gap: 0.75rem;
 }
 .block h2::before { content: ""; width: 1.5rem; height: 2px; background: var(--margin-red); flex: none; }
-.block-intro { color: var(--ink-muted); margin: -0.4rem 0 1.25rem; }
-.prose p { margin: 0 0 1em; text-wrap: pretty; }
+.block-intro { color: var(--ink-muted); margin: -0.4rem 0 1.25rem; max-width: var(--measure); }
+.position-note { color: var(--ink-muted); }
+.prose p { margin: 0 0 1em; max-width: var(--measure); text-wrap: pretty; }
 .prose p:last-child { margin-bottom: 0; }
 
 /* Research interests: term + definition, two columns on wide screens. */
-.interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; margin: 0; }
+.interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin: 0; }
 .interests dt { font-weight: 600; margin-bottom: 0.2rem; }
-.interests dd { margin: 0; color: var(--ink-muted); font-size: var(--s-small); line-height: 1.5; }
+.interests dd { margin: 0; color: var(--ink-muted); line-height: 1.55; }
 
 /* Projects: booktabs-style table (heavier rules above and below, a light
    rule under the head, no vertical rules), as in journal tables

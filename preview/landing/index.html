@@ -45,9 +45,11 @@
       (network policy); see the PR description.
 
   Content sources (every fact is already on the site)
-    * Position, lab, programs, education, certifications: cv.md, which
-      transcribes Adithya_Subramanian_CV_SinghLab_v2.pdf (2026-12-17).
-    * Bio paragraphs, interests, publications, bookmarks: index.md.
+    * Education, certifications, publication [1] title: cv.md.
+    * Bio paragraphs, research interests and the project list: Adi's
+      ORIGINAL homepage and CV page (index.md and cv.md before commit
+      d3bc841), not the employer-tailored CV (Adi, 2026-12-17).
+    * Publications, bookmarks: index.md.
     * AACR numbers: _posts/2026-04-01-aacr-2026-lig4-protac-poster.md.
     * Phone number never shown (site rule since PR 3). The email is the one
       already public on /cv.
@@ -80,7 +82,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Adithya Subramanian Sahasranamam",
-      "jobTitle": "Research Technician (Computational Biology)",
+      "jobTitle": "Research Technician, Computational Biology",
       "affiliation": { "@type": "Organization", "name": "Memorial Sloan Kettering Cancer Center" },
       "alumniOf": ["New Jersey Institute of Technology", "Valparaiso University"],
       "url": "https://adithya.science",
@@ -116,8 +118,12 @@
             <img class="portrait" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 700px) 200px, 140px" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
             <div class="identity-text">
                 <h1 id="name">Adithya Subramanian Sahasranamam</h1>
-                <!-- Position as titled in cv.md (MSK entry). -->
-                <p class="position">Research Technician (Computational Biology)</p>
+                <!-- Position: the title from Adi's ORIGINAL CV page (cv.md before
+                     commit d3bc841), not the employer-tailored CV PDF, which
+                     dropped "Lead Computational Scientist". Adi, 2026-12-17:
+                     the profile must not take on a prospective employer's
+                     framing. -->
+                <p class="position">Research Technician, Computational Biology <span class="position-note">(Lead Computational Scientist)</span></p>
                 <p class="affiliation">Higginson Lab<br>Memorial Sloan Kettering Cancer Center<br>New York, NY</p>
                 <ul class="contact-list" aria-label="Contact and profiles">
                     <li><a href="mailto:adi.sahasranamam@gmail.com">Email</a></li>
@@ -129,47 +135,51 @@
         </section>
 
         <!-- ========================= ABOUT ========================== -->
-        <!-- Source: index.md paragraphs 2-4, lightly condensed. -->
+        <!-- Source: Adi's ORIGINAL homepage text, index.md before commit
+             d3bc841 ("Match CV page and homepage to the new CV"), verbatim.
+             The later rewrite borrowed wording from a CV tailored to one
+             employer's lab; Adi asked (2026-12-17) for his own words. -->
         <section class="block" id="about" aria-labelledby="about-h">
             <h2 id="about-h">About</h2>
             <div class="prose">
-                <p>I am a computational biologist, ML engineer and project manager in the Higginson Lab at Memorial Sloan Kettering, working where <strong>radiation oncology meets drug design</strong>: DNA repair as a target, not an afterthought.</p>
-                <p>My work is selective inhibitors and degraders against the DNA damage response kinases and repair proteins (ATR, ATM, DNA-PKcs, Ligase IV, Rad51, Ku70/80). I use <strong>physics-based simulation</strong> (molecular dynamics, alchemical free-energy calculations) to rank what binds, <strong>geometric deep learning</strong> (E(3)-equivariant networks, custom pocket-encoder transformers) to propose what to make next, and run the programs that take those designs from the screen to the bench.</p>
-                <p>I trained in computer science and biology together, so I still build like an engineer: GPU/HPC pipelines, equivariant and graph models for de novo design, and test-driven code that survives handoff to someone else. Collaborations and questions are welcome.</p>
+                <p>I'm a computational biologist in the Higginson Lab at <strong>Memorial Sloan Kettering</strong>, working where <strong>radiation oncology meets drug design</strong>: DNA repair as a target, not an afterthought. Most of my day is degraders and radiosensitizers (PROTACs, oligonucleotide conjugates) for nodes that resist small-molecule chemistry, plus the generative ML stack to propose and triage candidates before anything hits the bench.</p>
+                <p>Before biology, I came up through <strong>software architecture</strong>, so I still build like an engineer: SLURM pipelines, diffusion and graph models for de novo design, FastAPI services, and code that survives handoff to someone else.</p>
+                <p>Collaborations and questions welcome.</p>
             </div>
         </section>
 
         <!-- ======================= INTERESTS ======================== -->
-        <!-- Source: index.md "Research Interests", headings kept, detail
-             cut to the methods named there. -->
+        <!-- Source: Adi's ORIGINAL "Research Interests" (index.md before
+             commit d3bc841), all four items, wording unchanged; only the
+             bold lead-in became the term. The tailored-CV additions
+             (kinase conformational dynamics and allostery, E(3)-equivariant
+             networks, MD/FEP emphasis) are left out at Adi's request. -->
         <section class="block" id="research" aria-labelledby="research-h">
             <h2 id="research-h">Research interests</h2>
             <dl class="interests">
-                <div><dt>AI for drug development</dt><dd>Geometric deep learning, generative models (diffusion, RL) and ML-driven optimisation from target hypothesis to synthesizable candidate.</dd></div>
-                <div><dt>Physics-based design</dt><dd>Molecular dynamics, MM-GBSA/PBSA and alchemical FEP to rank binding free energies before synthesis.</dd></div>
-                <div><dt>Kinase dynamics and allostery</dt><dd>How DDR kinases (ATR, ATM, DNA-PKcs) move, and how to use that for selective, resistance-resilient binders.</dd></div>
-                <div><dt>DNA repair pathway choice</dt><dd>How cancer cells choose between NHEJ, HR and Alt-EJ under replication stress and after ionizing radiation.</dd></div>
-                <div><dt>Degraders and radiosensitization</dt><dd>PROTACs, RIPTACs, hydrophobic-tag peptide degraders, SMDCs, ADCs and AOCs against DNA repair targets.</dd></div>
-                <div><dt>Sequencing and bioinformatics</dt><dd>RNA-seq and NGS pipelines (Snakemake, Nextflow, STAR, Salmon, GATK) and classifiers that map readouts to phenotype.</dd></div>
+                <div><dt>AI for drug development</dt><dd>Generative models (diffusion, GNNs, RL), structure-based design, and ML-driven optimization from target hypothesis to synthesizable candidate.</dd></div>
+                <div><dt>DNA repair pathways</dt><dd>How cancer cells choose between <strong>NHEJ</strong>, <strong>HR</strong>, and <strong>Alt-EJ</strong> under replication stress and after ionizing radiation, and when they fail to compensate.</dd></div>
+                <div><dt>Degraders &amp; radiosensitization</dt><dd>PROTACs, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM); design for targeted pathway-specific suppression, not global repair collapse.</dd></div>
+                <div><dt>Sequencing &amp; bioinformatics</dt><dd>Snakemake/Nextflow pipelines for Illumina and Nanopore; unsupervised models to map repair phenotypes back to protein function.</dd></div>
             </dl>
         </section>
 
         <!-- ==================== CURRENT PROJECTS ==================== -->
-        <!-- Source: cv.md MSK "Project Management ... Across Oncology DDR
-             Programs", one row per sub-bullet, CV order. -->
+        <!-- Source: Adi's ORIGINAL CV page (cv.md before commit d3bc841),
+             MSK entry: the four named programs, in that order, condensed.
+             Not from the employer-tailored CV PDF. -->
         <section class="block" id="projects" aria-labelledby="projects-h">
             <h2 id="projects-h">Current projects</h2>
-            <p class="block-intro">Oncology DDR programs at MSK, where I am project manager.</p>
+            <p class="block-intro">Programs I lead at Memorial Sloan Kettering.</p>
             <table class="projects">
                 <thead>
-                    <tr><th scope="col">Target</th><th scope="col">Modality</th><th scope="col">Approach</th></tr>
+                    <tr><th scope="col">Target</th><th scope="col">Program</th><th scope="col">Approach</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">DNA-PKcs</th><td>PROTAC and RIPTAC</td><td>Automated 3D linker design and attachment-point optimisation for kinase selectivity (DiffDec transfer learning with RL/QSAR scoring).</td></tr>
-                    <tr><th scope="row">ATM / ATR</th><td>Dual-targeting ADC; ATM-SMDC</td><td>Payload and linker design across homologous DDR kinases; SMDC conjugates with K<sub>d</sub>&nbsp;&lt;&nbsp;1&nbsp;nM by SPR.</td></tr>
-                    <tr><th scope="row">RAD51</th><td>Small-molecule inhibitor</td><td>REINVENT de novo generation, ranked by docking, MD and free energy with ADMET/QSAR scoring.</td></tr>
-                    <tr><th scope="row">RAD51</th><td>HyT peptide degrader</td><td>Non-standard and cyclic peptides from RFdiffusion, ProteinMPNN and a custom EGNN.</td></tr>
-                    <tr><th scope="row">LIG4</th><td>AOC / oligo-PROTAC</td><td>HER2-targeted dsDNA PROTAC: ~10&nbsp;nM LIG4 degradation, NHEJ suppressed without HR activation.</td></tr>
+                    <tr><th scope="row">RAD51</th><td>PROTAC</td><td>Fragment-based drug discovery with diffusion and RNN generative models for de novo payload design; linker design for peptide and small-molecule degraders.</td></tr>
+                    <tr><th scope="row">DNA-PKcs</th><td>PROTAC</td><td>Structure-based design and HPC-driven optimization of targeted degraders.</td></tr>
+                    <tr><th scope="row">ATM</th><td>SMDC</td><td>Cleavable and uncleavable linker conjugates with SPR-validated binding (K<sub>d</sub>&nbsp;&lt;&nbsp;1&nbsp;nM).</td></tr>
+                    <tr><th scope="row">LIG4</th><td>AOC platform (t-NHEJ-P)</td><td>HER2-targeted antibody-oligonucleotide conjugate: near-complete LIG4 degradation at ~10&nbsp;nM in cancer cells, sparing normal cells; NHEJ suppressed without HR activation.</td></tr>
                 </tbody>
             </table>
         </section>
