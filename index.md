@@ -63,7 +63,7 @@ Collaborations and questions welcome.
 - **Kinase conformational dynamics & allostery** — how DDR kinases (ATR, ATM, DNA-PKcs) move, and how to use that for selective, resistance-resilient binders.
 - **DNA repair pathways** — how cancer cells choose between **NHEJ**, **HR**, and **Alt-EJ** under replication stress and after ionizing radiation — and when they fail to compensate.
 - **Degraders & radiosensitization** — PROTACs, RIPTACs, hydrophobic-tag peptide degraders, SMDCs, ADCs and AOCs against DNA repair targets (LIG4, Rad51, DNA-PKcs, ATM, ATR); design for targeted pathway-specific suppression, not global repair collapse.
-- **Sequencing & bioinformatics** — RNA-seq and NGS pipelines (STAR, Salmon, GATK variant calling) and ML classifiers that map molecular readouts back to phenotype.
+- **Sequencing & bioinformatics** — RNA-seq and NGS pipelines (Snakemake/Nextflow, STAR, Salmon, GATK variant calling) for Illumina and Nanopore, and ML classifiers that map molecular readouts back to phenotype.
 
 ## Latest on the blog
 

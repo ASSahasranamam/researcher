@@ -123,44 +123,82 @@ Memorial Sloan Kettering Cancer Center, 2022
 </div>
 
 {% comment %}
-  Source: CV section "TECHNICAL SKILLS" -- the PDF's four columns, in the
-  PDF's order, become the four sidebar groups. The previous page listed a
-  much longer inventory (databases, Kubernetes, phylogenetics, patch clamp,
-  etc.); the PDF trims that to what it highlights, and this list follows it.
-  The longer list is still in git history (cv.md before this commit) if any
-  of it should come back.
+  Skills sidebar = the previous site list (kept at Adi's request, 2026-12-17)
+  MERGED with the "TECHNICAL SKILLS" section of
+  Adithya_Subramanian_CV_SinghLab_v2.pdf. Items the CV adds or sharpens:
+    - Test-Driven Dev. (TDD)                        -> Programming & Development
+    - Hugging Face, scikit-learn, SciPy;
+      E(3)-Equivariant & Graph NNs;
+      Foundational Model Architecture;
+      Transformers, Diffusion & RL                  -> AI/ML & Geometric Deep Learning
+    - Molecular Dynamics & FEP; MM-GBSA/PBSA;
+      Pocket Selectivity & QSAR/ADMET;
+      De Novo Inhibitor/Degrader Design             -> Structural Biology & Drug Discovery
+    - Variant Calling (GATK) & NGS                  -> already listed under Bioinformatics
+    - Cell & Tissue Culture; ELISA & Immunoassays   -> Wet-Lab Techniques
+  Every other item is the pre-existing site list, unchanged.
 {% endcomment %}
 <div class="cv-sidebar" markdown="1">
 
 ## Technical Skills
 
-**Biophysics & Comp. Biology**
-- Molecular Dynamics & FEP
-- MM-GBSA/PBSA, Docking & HTVS
-- Pocket Selectivity & QSAR/ADMET
-- De Novo Inhibitor/Degrader Design
-- Variant Calling (GATK) & NGS
+**Programming & Development:**
+- Python, R, MATLAB
+- Java
+- HTML, CSS, JavaScript, TypeScript
+- CI/CD, Version Control (Git)
+- Test-Driven Development (TDD)
+- Bash, Shell Scripting
+- Linux/Unix, HPC (SLURM, PBS, SGE)
+- Cloud Computing (AWS, GCP)
+- Database Design & Management (MySQL, PostgreSQL, MongoDB)
+- Parallel Computing, GPU Programming (CUDA)
+- Containerization (Docker, Singularity & Kubernetes)
 
-**AI & Geometric Deep Learning**
-- PyTorch & TensorFlow
-- E(3)-Equivariant & Graph NNs
-- Foundational Model Architecture
-- Transformers, Diffusion & RL
+**AI/ML & Geometric Deep Learning:**
+- TensorFlow, PyTorch
 - Hugging Face, scikit-learn, SciPy
+- E(3)-Equivariant & Graph Neural Networks
+- Foundational Model Architecture
+- Generative AI & LLM development
+- Neural Networks, CNNs, RNNs, GANs, Diffusion Models & Transformers
+- Model Optimization & Hyperparameter Tuning
+- Reinforcement, Transfer & Few-Shot Learning
 
-**Scientific Software & HPC**
-- Python, R, MATLAB & Java
-- Test-Driven Dev. (TDD)
-- Git, CI/CD & Containers
-- CUDA/GPU & HPC (SLURM)
-- Bash, Linux/Unix & Cloud
+**Structural Biology & Drug Discovery:**
+- Protein Structure Prediction 
+- Protein-Protein & Protein-Ligand Docking
+- Molecular Dynamics, Alchemical FEP & MM-GBSA/PBSA
+- High-Throughput Virtual Screening
+- *De Novo* Inhibitor/Degrader Design (Small Molecule, Peptide, ADC/PROTAC/AOC)
+- Pocket Selectivity Analysis
+- QSAR/QSPR & ADMET Modeling
+- Binding Affinity Prediction
+- Pharmacophore Modeling
 
-**Wet-Lab Techniques**
+**Bioinformatics:**
+- Pipeline Development (Snakemake, Nextflow)
+- NGS Analysis (Illumina, Nanopore)
+- RNA-seq, ChIP-seq, ATAC-seq
+- Variant Calling (GATK, FreeBayes)
+- Genome Assembly, Annotation
+- Genomic, Transcriptomic & Proteomic analysis
+- Sequence Alignment (BLAST, HMMER, Clustal)
+- Phylogenetic Analysis
+- Single-Cell Sequencing Analysis
+
+**Data Analysis & Visualization:**
+- Statistical Analysis & Modeling
+- Data Mining & Pattern Recognition
+
+**Wet-Lab Techniques:**
 - Cell & Tissue Culture
 - ELISA & Immunoassays
+- Cell Adhesion & Migration Assays
+- Electrophysiology, Patch Clamp
+- PCR/qPCR, RPA
 - Western Blotting, IFC & IHC
-- Cell Adhesion & Migration
-- PCR & qPCR
+- Protein, DNA Purification
 
 </div>
 </div>
