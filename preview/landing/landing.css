@@ -1,84 +1,32 @@
-/*
- * landing.css -- academic homepage mockup (/preview/landing/), version 2
- * ===========================================================================
- * Plain CSS, served as a static file, so it skips the Ruby Sass 3.7 build
- * that compiles _sass/ for GitHub Pages and may use clamp(), custom
- * properties and grid.
- *
- * Direction: a research homepage on the site's own notebook paper. One
- * white sheet, centred; the quadrille paper, the particle network and the
- * background molecules stay visible either side of it, exactly as on the
- * live site, so nothing ever moves behind text. Inside the sheet the page
- * reads like the first page of a paper: name and affiliation, then
- * sections with small-caps labels, a booktabs table and numbered
- * references.
- *
- * Source keys used in the comments:
- *   [EMIL] Emil Kowalski skills, emilkowalski/skills (installed in
- *          ~/.claude/skills from the MIT mirror @jimioffice/dsh-emil-skills,
- *          pinned to upstream commit e8a175de, 2026-10-02):
- *          animate/SKILL.md, animate/RECIPES.md, review-animations/STANDARDS.md
- *   [IMP]  Impeccable, https://github.com/pbakaus/impeccable: detector CLI
- *          (`impeccable detect`, npm impeccable 4.13.16) and this repo's
- *          PRODUCT.md / DESIGN.md records
- *   [WCAG] WCAG 2.2, https://www.w3.org/TR/WCAG22/
- *   [LIVE] the live site's tokens, _sass/vars.scss and DESIGN.md
- * ===========================================================================
- */
-
-/* ---------- Tokens (copied from the live site [LIVE]) ------------------- */
 :root {
     --paper: #fbfcfc;
     --sheet: #ffffff;
     --grid-minor: rgba(22, 106, 142, 0.07);
     --grid-major: rgba(22, 106, 142, 0.14);
-    --ink: #17212b;          /* 16.3:1 on white [WCAG 1.4.3] */
-    --ink-muted: #4a5763;    /* 7.4:1 on white */
-    --link: #166a8e;         /* signature blue, 6.0:1 on white */
-    --link-strong: #0f4d68;  /* hover, 9.2:1 */
-    --margin-red: #d64a3e;   /* decorative rules only, never text */
-    --rule: #d9e2e7;
+    --ink: #17212b;    --ink-muted: #4a5763;    --link: #166a8e;    --link-strong: #0f4d68;    --margin-red: #d64a3e;    --rule: #d9e2e7;
 
     --f-read: "Literata", Georgia, "Times New Roman", serif;
     --f-label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     --f-sign: "rightmansignature", "Brush Script MT", cursive;
 
-    /* Type: the live 1.25 scale from a 17.6px body [LIVE DESIGN.md "Type"].
-       An academic page is long-form reading, so there is no slogan
-       headline: the name is the largest thing on the page. */
     --s-body: 1.1rem;
     --s-small: 0.95rem;
     --s-label: 0.8rem;
     --s-name: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
 
-    /* Strong ease-out for the few UI transitions [EMIL animate: "Built-in
-       CSS easings are too weak"]. */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-    /* Sheet width: at least 65% of the window (Adi, 2026-12-17), never
-       narrower than 50rem. Paragraph text inside is still capped at
-       --measure so lines stay readable; tables, the identity block and
-       the two-column lists use the full width.
-       Ref: Bringhurst, The Elements of Typographic Style, 2.1.2 (45-75
-       characters; up to ~85 acceptable for serif text);
-       Baymard Institute, https://baymard.com/blog/line-length-readability */
     --sheet-w: max(65vw, 50rem);
     --measure: 80ch;
 }
 
-/* Signature wordmark: the live site's local font file. */
 @font-face {
     font-family: "rightmansignature";
     src: url("/_fonts/rightmanSignature/RightmanSignature-mLdMV.otf") format("opentype");
-    font-display: swap; /* Ref: MDN font-display */
-}
+    font-display: swap;}
 
-/* Scale the whole page on big monitors instead of leaving a narrow strip:
-   same rule as the live site (1rem up to 2048px wide, then it grows with
-   the viewport, so a 2560px screen shows the same relative width). [LIVE] */
 html { font-size: max(1rem, 0.78125vw); }
 
-/* ---------- Base -------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 body {
     margin: 0;
@@ -86,10 +34,6 @@ body {
     font-family: var(--f-read);
     font-size: var(--s-body);
     line-height: 1.6;
-    /* Quadrille notebook paper: minor line every 24px, major every 120px,
-       kept from the live design as the site's identity [LIVE DESIGN.md
-       "World"]. Impeccable's detector lists hairline grids as an advisory
-       pattern; here the grid is the brand, so it stays. */
     background-color: var(--paper);
     background-image:
         linear-gradient(var(--grid-major) 1px, transparent 1px),
@@ -102,27 +46,21 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color 150ms ease; }
 a:hover { color: var(--link-strong); }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; } /* [WCAG 2.4.7] */
-::selection { background: rgba(255, 221, 87, 0.65); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }::selection { background: rgba(255, 221, 87, 0.65); color: var(--ink); }
 .skip-link {
     position: absolute; left: 1rem; top: -3rem; z-index: 10; background: var(--ink); color: #fff;
     padding: 0.5rem 0.9rem; font-family: var(--f-label); text-transform: uppercase; letter-spacing: 0.06em;
 }
 .skip-link:focus { top: 1rem; color: #fff; }
 
-/* Background layers sit under the sheet; the sheet is opaque white, so
-   the particles and molecules never pass behind text. */
 #tsparticles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-/* ---------- The sheet --------------------------------------------------- */
 .sheet {
     position: relative; z-index: 1;
     width: min(100% - 32px, var(--sheet-w));
     margin-inline: auto;
     background: var(--sheet);
     padding-inline: clamp(1.25rem, 5vw, 3.5rem);
-    /* Thin side rules instead of a shadow: a printed-page edge with
-       square corners [LIVE DESIGN.md: "square corners, no shadows"]. */
     border-inline: 1px solid var(--rule);
 }
 
@@ -131,7 +69,6 @@ a:hover { color: var(--link-strong); }
     padding-block: 1.6rem 1.2rem;
     margin-top: clamp(0px, 3vw, 2.5rem);
     border-top: 1px solid var(--rule);
-    /* Double ink rule under the masthead, from the live notebook header. */
     box-shadow: inset 0 -1px 0 var(--ink), inset 0 -4px 0 var(--sheet), inset 0 -5px 0 var(--ink);
 }
 .signature { font-family: var(--f-sign); font-size: 1.9rem; line-height: 1; color: var(--link); text-decoration: none; white-space: nowrap; }
@@ -144,14 +81,12 @@ a:hover { color: var(--link-strong); }
 
 main.sheet { padding-block: 2.5rem 1rem; }
 
-/* ---------- Identity block ---------------------------------------------- */
 .identity {
     display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.25rem; align-items: start;
     padding-bottom: 2.25rem; border-bottom: 1px solid var(--rule);
 }
 .portrait {
     width: 100%;
-    /* "Taped-in" frame from the live portrait [LIVE DESIGN.md "Portrait"]. */
     outline: 1px solid var(--ink); outline-offset: 5px;
 }
 .identity h1 {
@@ -162,21 +97,13 @@ main.sheet { padding-block: 2.5rem 1rem; }
 .affiliation { color: var(--ink-muted); margin: 0 0 1.25rem; line-height: 1.5; }
 .contact-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
 .contact-list a {
-    display: inline-flex; align-items: center; min-height: 40px; /* [WCAG 2.5.8] target size */
-    padding: 0.35rem 0.95rem; border: 1px solid var(--ink); border-radius: 2px;
+    display: inline-flex; align-items: center; min-height: 40px;    padding: 0.35rem 0.95rem; border: 1px solid var(--ink); border-radius: 2px;
     font-family: var(--f-label); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em;
     color: var(--ink); text-decoration: none;
-    /* Exact properties, never `transition: all` [EMIL Never Ship]. Colour
-       change uses `ease`; the press uses the strong ease-out at 160ms
-       [EMIL animate step 5; button press 100-160ms]. */
     transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
 }
 .contact-list a:hover { background: var(--ink); color: #fff; }
-.contact-list a:active { transform: scale(0.97); } /* [EMIL: press feedback] */
-
-/* ---------- Sections ---------------------------------------------------- */
-/* Each section label sits on a short red tab rule, the live site's margin
-   red reused as a structural mark, like a journal section heading. */
+.contact-list a:active { transform: scale(0.97); }
 .block { padding-block: 2.25rem; border-bottom: 1px solid var(--rule); }
 .block:last-child { border-bottom: 0; }
 .block h2 {
@@ -190,15 +117,10 @@ main.sheet { padding-block: 2.5rem 1rem; }
 .prose p { margin: 0 0 1em; max-width: var(--measure); text-wrap: pretty; }
 .prose p:last-child { margin-bottom: 0; }
 
-/* Research interests: term + definition, two columns on wide screens. */
 .interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin: 0; }
 .interests dt { font-weight: 600; margin-bottom: 0.2rem; }
 .interests dd { margin: 0; color: var(--ink-muted); line-height: 1.55; }
 
-/* Projects: booktabs-style table (heavier rules above and below, a light
-   rule under the head, no vertical rules), as in journal tables
-   [LIVE DESIGN.md "Tables"]. Ref: booktabs package documentation,
-   https://ctan.org/pkg/booktabs */
 .projects { width: 100%; border-collapse: collapse; font-size: var(--s-small); line-height: 1.45; }
 .projects thead th {
     font-family: var(--f-label); font-weight: 600; font-size: var(--s-label); text-transform: uppercase; letter-spacing: 0.1em;
@@ -211,7 +133,6 @@ main.sheet { padding-block: 2.5rem 1rem; }
 .projects td:nth-child(2) { font-weight: 600; width: 11rem; }
 .projects td:last-child { color: var(--ink-muted); }
 
-/* News: date column + text. Tabular figures keep the dates aligned. */
 .news { list-style: none; margin: 0; padding: 0; }
 .news li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.45rem 0; }
 .news time {
@@ -219,8 +140,6 @@ main.sheet { padding-block: 2.5rem 1rem; }
     color: var(--ink-muted); font-variant-numeric: tabular-nums; padding-top: 0.15rem;
 }
 
-/* Publications: bracketed [n] markers [PRODUCT.md brand commitment];
-   authors, title and venue on separate lines, as in a reference list. */
 .pubs { list-style: none; margin: 0; padding: 0; counter-reset: pub; }
 .pubs li { counter-increment: pub; position: relative; padding-left: 2.6rem; margin-bottom: 1.4rem; }
 .pubs li:last-child { margin-bottom: 0; }
@@ -233,19 +152,16 @@ main.sheet { padding-block: 2.5rem 1rem; }
 .pub-links a { font-family: var(--f-label); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
 .pub-links a:hover { text-decoration: underline; }
 
-/* Education. */
 .edu { list-style: none; margin: 0; padding: 0; }
 .edu li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.35rem 0; }
 .edu-degree { font-weight: 600; }
 .edu-where { color: var(--ink-muted); }
 
-/* Reading list. */
 .bookmarks { margin: 0 0 1.25rem; padding-left: 1.2rem; font-size: var(--s-small); }
 .bookmarks li { margin-bottom: 0.45rem; }
 .bookmarks li::marker { color: var(--ink-muted); }
 .aside { font-style: italic; color: var(--ink-muted); margin: 0; }
 
-/* ---------- Footer ------------------------------------------------------ */
 .site-footer {
     padding-block: 1.4rem 1.6rem; margin-bottom: clamp(0px, 3vw, 2.5rem);
     border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
@@ -254,24 +170,16 @@ main.sheet { padding-block: 2.5rem 1rem; }
 .site-footer p { margin: 0; }
 .site-footer .fineprint { margin-top: 0.35rem; font-size: 0.8rem; }
 
-/* ---------- Reduced motion ---------------------------------------------- */
-/* The particles and molecules do not start at all (landing.js and
-   molecules.js both check the media query). The only other motion is the
-   0.97 press scale; drop it too [EMIL animate step 7; WCAG 2.3.3].
-   Ref: MDN prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     .contact-list a:active { transform: none; }
 }
 
-/* ---------- Small screens ----------------------------------------------- */
 @media (max-width: 700px) {
     .sheet { width: 100%; border-inline: 0; }
     .masthead { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 0.6rem; border-top: 0; }
     .identity { grid-template-columns: 1fr; gap: 1.5rem; }
     .portrait { width: 9rem; }
     .interests { grid-template-columns: 1fr; }
-    /* The 3-column table becomes stacked rows so nothing scrolls sideways
-       [WCAG 1.4.10 Reflow]. */
     .projects thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .projects tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
     .projects tbody tr:first-child { border-top: 1.5px solid var(--ink); }

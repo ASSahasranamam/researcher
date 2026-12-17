@@ -1,82 +1,19 @@
 <!DOCTYPE html>
-<!--
-  ============================================================================
-  LANDING PAGE MOCKUP, VERSION 2: ACADEMIC HOMEPAGE (preview only)
-  ----------------------------------------------------------------------------
-  What this is
-    A redesign of adithya.science's homepage as an academic page, for Adi to
-    compare with the live "Lab notebook" homepage (index.md). Version 1 (a
-    dark marketing-style hero) is in git history, commit b05adec; Adi asked
-    for an academic page instead (2026-12-17).
-    The page does NOT use _layouts/default.html and changes nothing on the
-    live site: merged, it would only appear at /preview/landing/, and the
-    robots meta below keeps it out of search.
-
-  Structure: the conventions of a faculty / researcher homepage
-    Identity block (name, position, affiliation, contact), short bio,
-    research interests, current projects, news, publications and
-    presentations, education, then writing and reading lists. This is the
-    order used by most academic personal pages and by the Jekyll "academic"
-    templates, which put identity and publications ahead of narrative.
-      Ref: academicpages template, https://academicpages.github.io/
-      Ref: al-folio template, https://github.com/alshedivat/al-folio
-    Citations use author-date order with DOI links and bracketed [n]
-    numbers (a brand commitment since PR 1, see PRODUCT.md).
-      Ref: DOI Handbook, "Displaying DOIs" (https://doi.org/ prefix),
-      https://www.doi.org/the-identifier/resources/factsheets/doi-display-guidelines
-
-  Why plain HTML (no front matter)
-    Jekyll copies a file without front matter unchanged, so this preview
-    needs no build step and cannot break the Ruby Sass 3.7 build GitHub
-    Pages uses. Ref: https://jekyllrb.com/docs/static-files/
-
-  Design skills applied (details next to the code, in landing.css/.js)
-    * Emil Kowalski skills (emilkowalski/skills, installed from the MIT
-      mirror pinned to upstream e8a175de): an academic page is read, not
-      "experienced", so no scroll reveals ("Marketing surfaces only" in
-      animate/RECIPES.md); motion is limited to hover colour, press feedback
-      and the existing background, all reduced-motion safe.
-    * Impeccable (pbakaus/impeccable): its detector CLI was run on this page
-      (`impeccable detect <url>`); one accent hue; research leads.
-    * GSAP skills (greensock/gsap-skills): installed, not used. Nothing here
-      needs a timeline or ScrollTrigger, and the skill's own performance
-      guidance prefers CSS for simple transitions.
-    * Taste and transitions.dev: could not be installed in this session
-      (network policy); see the PR description.
-
-  Content sources (every fact is already on the site)
-    * Education, certifications, publication [1] title: cv.md.
-    * Bio paragraphs, research interests and the project list: Adi's
-      ORIGINAL homepage and CV page (index.md and cv.md before commit
-      d3bc841), not the employer-tailored CV (Adi, 2026-12-17).
-    * Publications, bookmarks: index.md.
-    * AACR numbers: _posts/2026-04-01-aacr-2026-lig4-protac-poster.md.
-    * Phone number never shown (site rule since PR 3). The email is the one
-      already public on /cv.
-  ============================================================================
--->
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adithya S. Sahasranamam · Computational biology, Memorial Sloan Kettering</title>
-    <!-- Preview page: keep out of search. Ref: Google Search Central,
-         https://developers.google.com/search/docs/crawling-indexing/block-indexing -->
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Adithya Subramanian Sahasranamam, computational biologist at Memorial Sloan Kettering: DNA repair as a drug target, degraders and radiosensitizers, and the generative ML that designs them.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#fbfcfc">
 
-    <!-- Same families as the live site (Literata, Barlow Condensed).
-         Ref: https://web.dev/articles/optimize-webfont-loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="landing.css">
 
-    <!-- Structured data: tells search engines this is a person's page and
-         who they work for. Ref: schema.org/Person, https://schema.org/Person
-         (Inert while the page is noindex; ready for a real homepage.) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,13 +30,8 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Decorative particle network, fixed behind the page; visible only on
-         the paper either side of the white sheet. aria-hidden: decoration. -->
     <div id="tsparticles" aria-hidden="true"></div>
 
-    <!-- Masthead. Class "page" on <header> and id "main" below are what
-         /assets/js/molecules.js measures to keep the molecules off the
-         text, so the live molecule layer works here unchanged. -->
     <header class="page sheet masthead">
         <a class="signature" href="/">Adithya S. Sahasranamam</a>
         <nav aria-label="Main">
@@ -113,16 +45,10 @@
     </header>
 
     <main id="main" class="sheet">
-        <!-- ======================= IDENTITY ========================= -->
         <section class="identity" aria-labelledby="name">
             <img class="portrait" src="/photo-640.jpg" srcset="/photo-640.jpg 640w, /photo-960.jpg 960w" sizes="(min-width: 700px) 200px, 140px" width="640" height="816" alt="Portrait of Adithya Sahasranamam">
             <div class="identity-text">
                 <h1 id="name">Adithya Subramanian Sahasranamam</h1>
-                <!-- Position: the title from Adi's ORIGINAL CV page (cv.md before
-                     commit d3bc841), not the employer-tailored CV PDF, which
-                     dropped "Lead Computational Scientist". Adi, 2026-12-17:
-                     the profile must not take on a prospective employer's
-                     framing. -->
                 <p class="position">Research Technician, Computational Biology <span class="position-note">(Lead Computational Scientist)</span></p>
                 <p class="affiliation">Higginson Lab<br>Memorial Sloan Kettering Cancer Center<br>New York, NY</p>
                 <ul class="contact-list" aria-label="Contact and profiles">
@@ -134,11 +60,6 @@
             </div>
         </section>
 
-        <!-- ========================= ABOUT ========================== -->
-        <!-- Source: Adi's ORIGINAL homepage text, index.md before commit
-             d3bc841 ("Match CV page and homepage to the new CV"), verbatim.
-             The later rewrite borrowed wording from a CV tailored to one
-             employer's lab; Adi asked (2026-12-17) for his own words. -->
         <section class="block" id="about" aria-labelledby="about-h">
             <h2 id="about-h">About</h2>
             <div class="prose">
@@ -148,12 +69,6 @@
             </div>
         </section>
 
-        <!-- ======================= INTERESTS ======================== -->
-        <!-- Source: Adi's ORIGINAL "Research Interests" (index.md before
-             commit d3bc841), all four items, wording unchanged; only the
-             bold lead-in became the term. The tailored-CV additions
-             (kinase conformational dynamics and allostery, E(3)-equivariant
-             networks, MD/FEP emphasis) are left out at Adi's request. -->
         <section class="block" id="research" aria-labelledby="research-h">
             <h2 id="research-h">Research interests</h2>
             <dl class="interests">
@@ -164,10 +79,6 @@
             </dl>
         </section>
 
-        <!-- ==================== CURRENT PROJECTS ==================== -->
-        <!-- Source: Adi's ORIGINAL CV page (cv.md before commit d3bc841),
-             MSK entry: the four named programs, in that order, condensed.
-             Not from the employer-tailored CV PDF. -->
         <section class="block" id="projects" aria-labelledby="projects-h">
             <h2 id="projects-h">Current projects</h2>
             <p class="block-intro">Programs I lead at Memorial Sloan Kettering.</p>
@@ -184,8 +95,6 @@
             </table>
         </section>
 
-        <!-- ========================== NEWS =========================== -->
-        <!-- Dates: blog post date (2026-04-01) and cv.md entry dates. -->
         <section class="block" id="news" aria-labelledby="news-h">
             <h2 id="news-h">News</h2>
             <ul class="news">
@@ -196,9 +105,6 @@
             </ul>
         </section>
 
-        <!-- ============== PUBLICATIONS AND PRESENTATIONS ============= -->
-        <!-- Source: cv.md "Publications" for [1]-[2] (full AACR title);
-             index.md for the thesis [3]. -->
         <section class="block" id="publications" aria-labelledby="pubs-h">
             <h2 id="pubs-h">Publications and presentations</h2>
             <ol class="pubs">
@@ -221,8 +127,6 @@
             </ol>
         </section>
 
-        <!-- ======================== EDUCATION ======================== -->
-        <!-- Source: cv.md "Education". -->
         <section class="block" id="education" aria-labelledby="edu-h">
             <h2 id="edu-h">Education</h2>
             <ul class="edu">
@@ -231,7 +135,6 @@
             </ul>
         </section>
 
-        <!-- ================== WRITING AND READING ==================== -->
         <section class="block" id="reading" aria-labelledby="reading-h">
             <h2 id="reading-h">Writing and reading</h2>
             <p class="block-intro"><a href="/blog">Blog</a>: research write-ups, starting with the AACR 2026 poster. Below, the references I reopen most (from the homepage bookmarks).</p>
@@ -243,7 +146,6 @@
                 <li>Welch J, Welch S. <i>Winning</i>. <a href="https://www.penguinrandomhouse.com/books/159037/winning-by-jack-welch-and-suzy-welch/">Publisher</a></li>
                 <li>Raymond ES. <i>The Cathedral and the Bazaar</i>. <a href="http://www.catb.org/~esr/writings/cathedral-bazaar/">Online</a></li>
             </ul>
-            <!-- Source: index.md personal paragraph. -->
             <p class="aside">Outside the lab: pour-over coffee, the water and the mountains, chess, and NASCAR and F1.</p>
         </section>
     </main>
@@ -253,8 +155,6 @@
         <p class="fineprint">Mockup for review, not the live homepage.</p>
     </footer>
 
-    <!-- tsParticles 2.12.0 (same version as the live site) and the live
-         molecule layer, both deferred and both off under reduced motion. -->
     <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script defer src="/assets/js/molecules.js"></script>
     <script defer src="landing.js"></script>
